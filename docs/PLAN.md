@@ -1,12 +1,12 @@
 # InvoiceFlow AI: plan
 
-Budget about 110 hours at 8-10 h/week, so about 12 weeks. A milestone is done only when every done criterion holds and CI is green. Check off criteria in this file as they are met.
+A milestone is done only when every done criterion holds and CI is green. Check off criteria in this file as they are met.
 
 Order: API first (tested with Postman), UI later. Local LLM by default (Ollama + Qwen), hosted model for comparison. Deploy target not chosen; keep everything env-configured.
 
-Week numbers are targets, not deadlines. If a milestone runs over by more than 50%, stop and cut scope rather than slide the whole plan.
+If a milestone grows well beyond its scope, cut scope rather than slide the whole plan.
 
-## M0. Skeleton (about 6 h, week 1)
+## M0. Skeleton
 
 - [ ] `uv` project, `src/invoiceflow` package, ruff, mypy strict, pytest configured
 - [ ] Docker Compose: Postgres + MinIO + api; app reaches Ollama on the host (`host.docker.internal`, `host-gateway` on Linux)
@@ -15,11 +15,10 @@ Week numbers are targets, not deadlines. If a milestone runs over by more than 5
 - [ ] Alembic with an empty first migration, run as a separate command
 - [ ] GitHub Actions: lint, types, tests on push and PR
 - [ ] `.gitignore`, MIT license, README stub stating it is a portfolio project in progress
-- [ ] `git config user.email` checked to be the personal address
 
 Done when: fresh clone, `docker compose up`, `/ready` returns ok with Ollama running, CI green.
 
-## M1. Dataset and eval harness (about 12 h, weeks 1-2)
+## M1. Dataset and eval harness
 
 - [ ] Ground truth schema (Pydantic) for the fields in `CLAUDE.md`
 - [ ] Generator: at least 4 layouts, 2+ currencies, 1-15 line items, renders PDF plus JSON truth
@@ -30,7 +29,7 @@ Done when: fresh clone, `docker compose up`, `/ready` returns ok with Ollama run
 
 Done when: `evals.run` on a perfect and a deliberately broken predictions file gives the expected numbers.
 
-## M2. Extraction v1 and first quality report (about 16 h, weeks 3-5)
+## M2. Extraction v1 and first quality report
 
 - [ ] PDF text extraction (text PDFs only)
 - [ ] `Provider` interface: OpenAI-compatible (Ollama default), hosted implementation, fake provider for tests
@@ -41,9 +40,9 @@ Done when: `evals.run` on a perfect and a deliberately broken predictions file g
 - [ ] Error analysis: the 10 worst documents per model, grouped by cause
 - [ ] **Quality report v1** committed in `evals/reports/`
 
-Done when: report v1 is committed with real numbers for all three models side by side, including cost and latency. A first Upwork portfolio item can go live here, described as "in progress" with the measured numbers.
+Done when: report v1 is committed with real numbers for all three models side by side, including cost and latency.
 
-## M3. API, storage, queue, worker, Postman (about 19 h, weeks 5-7)
+## M3. API, storage, queue, worker, Postman
 
 - [ ] Users and tenants tables; `invoiceflow create-user` CLI prints an API key; Bearer auth on the API; roles `admin` and `viewer`
 - [ ] Storage adapter (S3 API; MinIO locally), random keys, presigned download URLs
@@ -56,7 +55,7 @@ Done when: report v1 is committed with real numbers for all three models side by
 
 Done when: the full upload, process, inspect flow works from Postman against `docker compose up` with local Qwen, and integration tests prove no double processing, retry then DLQ, idempotent re-upload, and tenant isolation.
 
-## M4. Business checks (about 10 h, week 8)
+## M4. Business checks
 
 - [ ] Arithmetic checks with rounding tolerance
 - [ ] PO match: supplier, totals, line quantities and prices within configurable tolerance
@@ -67,7 +66,7 @@ Done when: the full upload, process, inspect flow works from Postman against `do
 
 Done when: checks are unit tested and their recall on injected problems is in a committed report.
 
-## M5. Review and audit, API first (about 8 h, week 9)
+## M5. Review and audit, API first
 
 - [ ] Routing rules from `CLAUDE.md`; every review item lists its reasons
 - [ ] API: review queue, correct fields, approve, reject (admin only); Postman requests added
@@ -76,7 +75,7 @@ Done when: checks are unit tested and their recall on injected problems is in a 
 
 Done when: review works end to end from Postman and routing metrics are reported.
 
-## M6. Web app (about 16 h, weeks 10-11)
+## M6. Web app
 
 - [ ] Session login for users from the CLI; CSRF; login rate limit
 - [ ] "View demo" button: read-only `viewer` session on the seeded demo tenant
@@ -87,7 +86,7 @@ Done when: review works end to end from Postman and routing metrics are reported
 
 Done when: a visitor goes from landing page to a sample invoice's extracted data and checks in under a minute, and an admin can upload and review in the browser.
 
-## M7. Demo hardening and deploy readiness (about 9 h, week 12)
+## M7. Demo hardening and deploy readiness
 
 - [ ] Global daily LLM spend cap with a clear "demo paused" message; hard limit also set on the hosted provider account
 - [ ] Optional visitor upload behind `DEMO_UPLOADS_ENABLED` (sandbox tenant, small per-session and per-IP limits, 24 h retention, banner); each guard tested
@@ -97,18 +96,15 @@ Done when: a visitor goes from landing page to a sample invoice's extracted data
 
 Done when: the prod compose file runs from a clean machine with only env vars changed, and the spend cap stops processing in a test.
 
-## M8. Improve, finish, publish (about 14 h, weeks 12-13)
+## M8. Improve, finish, publish
 
 - [ ] One measured improvement attempt (for example prompt v2, a re-check pass, or a small local model with review fallback), kept only if the report shows it helps
 - [ ] Optional: OCR path for scanned PDFs, reported separately
 - [ ] **Quality report v2** with v1 vs v2 comparison, per model
 - [ ] README final: demo link (if deployed), GIF, metrics table per model, architecture diagram, quick start with Ollama, Postman section, ADR links, limitations, "What production would add" (SSO, password reset, per-tenant encryption, ERP connectors, backups)
-- [ ] Upwork portfolio item: cover image, demo link, 3-4 sentence description with measured numbers only
 
 Done when: a stranger can run it locally with Ollama or open the demo, and find every README number in a report.
 
-## Hour total
+## Scope priority
 
-M0 6 + M1 12 + M2 16 + M3 19 + M4 10 + M5 8 + M6 16 + M7 9 + M8 14 = 110 h.
-
-If time gets tight, cut in this order: OCR, visitor upload, Newman in CI, CSV export.
+If scope must shrink, cut in this order: OCR, visitor upload, Newman in CI, CSV export.
