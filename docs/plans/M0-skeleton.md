@@ -21,7 +21,7 @@ Each task is one small commit. Tests ship with the code.
 - `LICENSE` (MIT).
 - First commit with `CLAUDE.md` and `docs/`.
 
-### T2. Python project and tooling
+### T2. Python project and tooling (done)
 - `uv init --package`, Python 3.12 pinned in `.python-version` and `pyproject.toml`.
 - Layout: `src/invoiceflow/__init__.py`, `tests/unit/`, `tests/integration/`.
 - Dependencies: `fastapi`, `uvicorn`, `pydantic-settings`, `sqlalchemy`, `psycopg[binary]`, `alembic`, `boto3`, `httpx`.
@@ -29,13 +29,13 @@ Each task is one small commit. Tests ship with the code.
 - Config in `pyproject.toml`: ruff (lint + format), `mypy --strict` on `src`, pytest paths and an `integration` marker. Async tests use the `anyio` pytest plugin (already installed with FastAPI), so no `pytest-asyncio`.
 - Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy src && uv run pytest` passes on the empty package.
 
-### T3. Settings
+### T3. Settings (done)
 - `src/invoiceflow/settings.py`: `Settings(BaseSettings)` with `DATABASE_URL`, `S3_ENDPOINT_URL`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_REGION`, `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `LOG_LEVEL`.
 - Secrets use `SecretStr`. Cached `get_settings()`.
 - `.env.example` with local defaults: Postgres and MinIO dev credentials (clearly dev-only), `LLM_PROVIDER=openai_compatible`, `LLM_BASE_URL=http://host.docker.internal:11434/v1`, `LLM_MODEL` set to a placeholder with a comment to use the Qwen tag pulled in Ollama.
 - Tests: defaults load from env, missing required value fails, secrets are not shown in `repr`.
 
-### T4. API app, `/health`, `/ready`
+### T4. API app, `/health`, `/ready` (done)
 - `src/invoiceflow/api/app.py`: `create_app()` factory. JSON logs to stdout.
 - `GET /health`: process only, always `200 {"status": "ok"}`.
 - `GET /ready`: runs three probes (`db`, `storage`, `llm`) with short timeouts. Returns `200` if all pass, `503` if any fail. Body lists each probe with `ok` and a short error text. No secrets or URLs with credentials in the output.
@@ -45,7 +45,7 @@ Each task is one small commit. Tests ship with the code.
 
 ### T5. Alembic
 - `alembic init -t async` under `src/invoiceflow/db/migrations`, `alembic.ini` reads the URL from settings (no URL in the file).
-- `src/invoiceflow/db/session.py`: async engine, `async_sessionmaker`, and a `get_session` FastAPI dependency.
+- `src/invoiceflow/db/session.py` (the engine factory already exists from T4): add `async_sessionmaker` and a `get_session` FastAPI dependency.
 - One empty first migration (`0001_initial`), no tables.
 - Run as a separate command: `uv run alembic upgrade head`, and as a one-off Compose service.
 - Integration test (real Postgres): `upgrade head` then `downgrade base` works, `alembic_version` exists.

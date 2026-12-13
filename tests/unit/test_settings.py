@@ -13,7 +13,14 @@ REQUIRED_ENV = {
     "LLM_BASE_URL": "http://localhost:11434/v1",
     "LLM_MODEL": "qwen3.5:9b",
 }
-OPTIONAL_ENV = ["S3_ENDPOINT_URL", "S3_REGION", "LLM_PROVIDER", "LLM_API_KEY", "LOG_LEVEL"]
+OPTIONAL_ENV = [
+    "S3_ENDPOINT_URL",
+    "S3_REGION",
+    "LLM_PROVIDER",
+    "LLM_API_KEY",
+    "LOG_LEVEL",
+    "READINESS_TIMEOUT_SECONDS",
+]
 
 
 @pytest.fixture(autouse=True)
@@ -42,6 +49,15 @@ def test_loads_required_values_and_defaults() -> None:
     assert settings.s3_region == "us-east-1"
     assert settings.llm_api_key is None
     assert settings.log_level == "INFO"
+    assert settings.readiness_timeout_seconds == 2.0
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "31"])
+def test_readiness_timeout_out_of_range_fails(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+    monkeypatch.setenv("READINESS_TIMEOUT_SECONDS", value)
+
+    with pytest.raises(ValidationError, match="readiness_timeout_seconds"):
+        load()
 
 
 def test_secret_values_are_readable_on_purpose() -> None:

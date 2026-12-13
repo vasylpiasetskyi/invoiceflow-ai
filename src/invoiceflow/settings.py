@@ -31,6 +31,9 @@ class Settings(BaseSettings):
 
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
+    # Max time for each /ready probe (DB, storage, LLM), in seconds.
+    readiness_timeout_seconds: float = Field(default=2.0, gt=0, le=30)
+
     @field_validator("llm_base_url", "s3_endpoint_url")
     @classmethod
     def _strip_trailing_slash(cls, value: str | None) -> str | None:
