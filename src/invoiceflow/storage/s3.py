@@ -5,14 +5,14 @@ from typing import TYPE_CHECKING
 import boto3
 from botocore.config import Config
 
-from invoiceflow.settings import Settings
+from invoiceflow.settings import StorageSettings
 
 if TYPE_CHECKING:
     from mypy_boto3_s3 import S3Client
 
 
 def create_s3_client(
-    settings: Settings, *, timeout_seconds: float = 10.0, max_attempts: int = 3
+    settings: StorageSettings, *, timeout_seconds: float = 10.0, max_attempts: int = 3
 ) -> "S3Client":
     config = Config(
         connect_timeout=timeout_seconds,

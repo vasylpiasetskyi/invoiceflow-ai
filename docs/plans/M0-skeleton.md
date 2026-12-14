@@ -50,14 +50,14 @@ Each task is one small commit. Tests ship with the code.
 - Run as a separate command: `uv run alembic upgrade head`, and as a one-off Compose service.
 - Integration test (real Postgres): `upgrade head` then `downgrade base` works, `alembic_version` exists.
 
-### T6. Docker image and Compose
+### T6. Docker image and Compose (done)
 - `Dockerfile`: multi-stage with `uv`, non-root user, one image for api (worker later). No secrets baked in.
 - `docker-compose.yml` services:
   - `db`: Postgres 16, healthcheck, volume.
-  - `minio`: with healthcheck, volume.
-  - `minio-init`: creates the bucket, then exits.
+  - `minio`: MinIO server from the Chainguard image, pinned by digest (official MinIO images are no longer published on Docker Hub), volume.
+  - `storage-init`: one-off, our own image runs `python -m invoiceflow.storage.ensure_bucket`: waits for storage, creates the bucket if missing (S3 API only, no `mc`).
   - `migrate`: one-off, runs `alembic upgrade head` after `db` is healthy.
-  - `api`: depends on `migrate` finished and `minio-init` finished. Gets `extra_hosts: ["host.docker.internal:host-gateway"]`. Port from env.
+  - `api`: depends on `migrate` finished and `storage-init` finished. Gets `extra_hosts: ["host.docker.internal:host-gateway"]`. Port from env.
 - All values come from `.env` (copied from `.env.example`). No hardcoded hosts in the image.
 - Manual check: `docker compose up`, `curl /health`, `curl /ready` is `200` with Ollama running and `503` with a clear `llm` error when Ollama is stopped.
 

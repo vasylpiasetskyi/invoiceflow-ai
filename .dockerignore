@@ -1,0 +1,18 @@
+# Only pyproject.toml, uv.lock, LICENSE, src/ and alembic.ini are needed in the image.
+.git
+.github
+.claude
+.venv
+.env
+.env.*
+**/__pycache__
+.ruff_cache
+.mypy_cache
+.pytest_cache
+docs
+tests
+evals
+postman
+*.md
+Dockerfile
+docker-compose*.yml
