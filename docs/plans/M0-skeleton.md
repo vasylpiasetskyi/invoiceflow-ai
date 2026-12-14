@@ -61,7 +61,7 @@ Each task is one small commit. Tests ship with the code.
 - All values come from `.env` (copied from `.env.example`). No hardcoded hosts in the image.
 - Manual check: `docker compose up`, `curl /health`, `curl /ready` is `200` with Ollama running and `503` with a clear `llm` error when Ollama is stopped.
 
-### T7. GitHub Actions CI
+### T7. GitHub Actions CI (done locally; green run on GitHub needs a push)
 - `.github/workflows/ci.yml`, on push and pull request.
 - Job `lint`: `ruff check`, `ruff format --check`.
 - Job `types`: `mypy src`.
