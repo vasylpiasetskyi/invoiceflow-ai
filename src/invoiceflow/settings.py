@@ -7,14 +7,18 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseSettings):
-    """All deploy-specific config. Nothing here has a hardcoded host."""
+class DatabaseSettings(BaseSettings):
+    """Only what migrations need, so `alembic upgrade` does not require S3 or LLM config."""
 
     # env_ignore_empty: `LLM_API_KEY=` in .env means "not set", not an empty secret.
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", env_ignore_empty=True)
 
-    # Database. The URL holds a password, so it is a secret.
+    # The URL holds a password, so it is a secret.
     database_url: SecretStr
+
+
+class Settings(DatabaseSettings):
+    """All deploy-specific config. Nothing here has a hardcoded host."""
 
     # S3-compatible storage. No endpoint means the provider's default (e.g. AWS S3).
     s3_endpoint_url: str | None = None
@@ -43,4 +47,4 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     """Settings for the running process, read once."""
-    return Settings()
+    return Settings()  # pyright: ignore[reportCallIssue]  # values come from the environment

@@ -10,7 +10,7 @@ import httpx
 from fastapi import FastAPI
 
 from invoiceflow.api.routes import health
-from invoiceflow.db.session import create_engine
+from invoiceflow.db.session import create_engine, create_sessionmaker
 from invoiceflow.health.probes import DatabaseProbe, LLMProbe, Probe, StorageProbe
 from invoiceflow.logs import configure_logging
 from invoiceflow.settings import Settings, get_settings
@@ -36,6 +36,7 @@ def create_app(
             timeout = settings.readiness_timeout_seconds
             engine = create_engine(settings)
             stack.push_async_callback(engine.dispose)
+            app.state.sessionmaker = create_sessionmaker(engine)
             http = await stack.enter_async_context(httpx.AsyncClient(timeout=timeout))
             # One attempt and a short timeout: readiness should answer fast, not retry.
             s3 = create_s3_client(settings, timeout_seconds=timeout, max_attempts=1)

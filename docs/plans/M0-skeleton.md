@@ -43,7 +43,7 @@ Each task is one small commit. Tests ship with the code.
 - Probes live in `src/invoiceflow/health/probes.py` behind a small `Probe` protocol so tests can swap them.
 - Tests (unit, no network): `/health` ok; `/ready` all ok -> 200; one failing probe -> 503 with the right body; probe timeout is handled. LLM probe tested with `httpx.MockTransport`.
 
-### T5. Alembic
+### T5. Alembic (done)
 - `alembic init -t async` under `src/invoiceflow/db/migrations`, `alembic.ini` reads the URL from settings (no URL in the file).
 - `src/invoiceflow/db/session.py` (the engine factory already exists from T4): add `async_sessionmaker` and a `get_session` FastAPI dependency.
 - One empty first migration (`0001_initial`), no tables.
@@ -65,7 +65,7 @@ Each task is one small commit. Tests ship with the code.
 - `.github/workflows/ci.yml`, on push and pull request.
 - Job `lint`: `ruff check`, `ruff format --check`.
 - Job `types`: `mypy src`.
-- Job `tests`: Postgres 16 service container, runs unit and integration tests. No real LLM and no MinIO needed (probes tested with fakes and mock transport).
+- Job `tests`: runs unit and integration tests; testcontainers starts Postgres 16 (Docker is available on GitHub runners). No real LLM and no MinIO needed (probes tested with fakes and mock transport).
 - Use `astral-sh/setup-uv` with cache. Pin action versions.
 - Not in M0: compose smoke test in CI (needs a fake LLM endpoint). Can be added later if useful.
 
