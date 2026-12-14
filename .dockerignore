@@ -16,3 +16,5 @@ postman
 *.md
 Dockerfile
 docker-compose*.yml
+
+temp/

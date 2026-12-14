@@ -28,3 +28,5 @@ htmlcov/
 .idea/
 *.swp
 .DS_Store
+
+temp/
