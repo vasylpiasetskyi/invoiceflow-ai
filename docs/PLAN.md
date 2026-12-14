@@ -8,13 +8,13 @@ If a milestone grows well beyond its scope, cut scope rather than slide the whol
 
 ## M0. Skeleton
 
-- [ ] `uv` project, `src/invoiceflow` package, ruff, mypy strict, pytest configured
-- [ ] Docker Compose: Postgres + MinIO + api; app reaches Ollama on the host (`host.docker.internal`, `host-gateway` on Linux)
-- [ ] Settings from env (pydantic-settings), `.env.example` with the local Ollama + Qwen defaults
-- [ ] `/health` (process) and `/ready` (DB, storage, LLM endpoint reachable)
-- [ ] Alembic with an empty first migration, run as a separate command
+- [x] `uv` project, `src/invoiceflow` package, ruff, mypy strict, pytest configured
+- [x] Docker Compose: Postgres + MinIO + api; app reaches Ollama on the host (`host.docker.internal`, `host-gateway` on Linux)
+- [x] Settings from env (pydantic-settings), `.env.example` with the local Ollama + Qwen defaults
+- [x] `/health` (process) and `/ready` (DB, storage, LLM endpoint reachable)
+- [x] Alembic with an empty first migration, run as a separate command
 - [ ] GitHub Actions: lint, types, tests on push and PR
-- [ ] `.gitignore`, MIT license, README stub stating it is a portfolio project in progress
+- [x] `.gitignore`, MIT license, README stub stating it is a reference implementation in progress
 
 Done when: fresh clone, `docker compose up`, `/ready` returns ok with Ollama running, CI green.
 

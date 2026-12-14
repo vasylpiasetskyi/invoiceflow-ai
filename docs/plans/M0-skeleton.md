@@ -69,17 +69,17 @@ Each task is one small commit. Tests ship with the code.
 - Use `astral-sh/setup-uv` with cache. Pin action versions.
 - Not in M0: compose smoke test in CI (needs a fake LLM endpoint). Can be added later if useful.
 
-### T8. README stub and plan update
-- `README.md`: one sentence on what it will do, a clear "portfolio project in progress" line, quick start (`cp .env.example .env`, `docker compose up`, `/ready`), pointer to `docs/PLAN.md`. No numbers, no claims.
+### T8. README stub and plan update (done)
+- `README.md`: one sentence on what it will do, a clear "reference implementation, in progress" line, quick start (`cp .env.example .env`, `docker compose up`, `/ready`), pointer to `docs/PLAN.md`. No numbers, no claims.
 - Tick the M0 boxes in `docs/PLAN.md` only after each criterion is verified.
 
 ## Verification before calling M0 done
 
-- [ ] Local: ruff, mypy, pytest all green, with output checked.
-- [ ] Fresh clone in a temp dir: `cp .env.example .env`, `docker compose up`, `/ready` returns `200` with Ollama running.
-- [ ] `/ready` returns `503` with the `llm` probe failing when Ollama is stopped.
+- [x] Local: ruff, mypy, pytest all green, with output checked.
+- [x] Fresh clone in a temp dir: `cp .env.example .env`, `docker compose up`, `/ready` returns `200` with Ollama running.
+- [x] `/ready` returns `503` with the `llm` probe failing when Ollama is stopped.
 - [ ] CI green on GitHub (needs a remote and a push).
-- [ ] No secrets, no real company names, no `.env` in git.
+- [x] No secrets, no real company names, no `.env` in git.
 
 ## Risks and notes
 
