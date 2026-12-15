@@ -1,4 +1,4 @@
-"""Generate the synthetic invoice dataset from a seed.
+"""Generate the synthetic invoice dataset (PDFs and ground truth) from a seed.
 
 Everything is invented: supplier names are built from made-up words, tax IDs are
 random digits in a plausible format, and all amounts are computed here. The same
@@ -11,13 +11,14 @@ import argparse
 import math
 import random
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
 from pydantic import TypeAdapter
 
+from evals.dataset.layouts import render_pdf
 from evals.dataset.models import (
     LAYOUTS,
     Address,
@@ -29,13 +30,9 @@ from evals.dataset.models import (
     PurchaseOrderLine,
     Supplier,
 )
+from evals.dataset.selfcheck import missing_snippets
 from invoiceflow.extraction.normalize import round_money
 from invoiceflow.extraction.schema import Invoice, LineItem
-
-BUYER_NAME = "Larkspur Facility Services Ltd"
-BUYER_ADDRESS = Address(
-    street="4 Kestrel Yard", city="Ambleford", postcode="AF2 7QX", country="United Kingdom"
-)
 
 DEFAULT_PROBLEM_SHARE = 0.2
 MISSABLE_FIELDS = ("invoice_number", "invoice_date", "due_date", "po_number", "supplier_tax_id")
@@ -93,6 +90,9 @@ _PAYMENT_TERMS_DAYS = (14, 30, 45, 60)
 _INVOICE_NUMBER_FORMATS = ("INV-{year}-{n:04d}", "{year}/{n:04d}", "A{n:06d}", "SI-{n:05d}", "{n}")
 _LINE_COUNT_WEIGHTS = (8, 10, 10, 9, 8, 7, 6, 5, 4, 3, 3, 2, 2, 2, 2)  # 1 to 15 lines
 MAX_LINES = len(_LINE_COUNT_WEIGHTS)
+# Long invoices: monthly statements with one line per delivery note, often over two pages.
+LONG_SHARE = 0.05
+LONG_LINES = (25, 40)
 _FIRST_INVOICE_DATE = date(2026, 1, 5)
 _INVOICE_DATE_SPAN_DAYS = 170
 
@@ -206,12 +206,18 @@ def generate(seed: int, count: int, problem_share: float = DEFAULT_PROBLEM_SHARE
     state = _State(rng=rng, profiles=_make_suppliers(rng))
     state.next_po = rng.randint(1000, 9000)
 
-    for index, kind in enumerate(_plan_problems(rng, count, problem_share), start=1):
-        doc_id = f"inv-{index:04d}"
+    plan = _plan_problems(rng, count, problem_share)
+    # A duplicate copies its original, so only new documents are picked to be long.
+    candidates = [i for i, kind in enumerate(plan) if kind is not ProblemKind.DUPLICATE]
+    long_documents = set(rng.sample(candidates, min(round(count * LONG_SHARE), len(candidates))))
+
+    for index, kind in enumerate(plan):
+        doc_id = f"inv-{index + 1:04d}"
         if kind is ProblemKind.DUPLICATE:
             state.documents.append(_duplicate(state, doc_id))
         else:
-            state.documents.append(_new_document(state, doc_id, kind))
+            long = index in long_documents
+            state.documents.append(_new_document(state, doc_id, kind, long=long))
 
     return Dataset(
         seed=seed,
@@ -286,13 +292,15 @@ def _tax_id(rng: random.Random, country_code: str) -> str:
     return f"{country_code}{digits(9)}"
 
 
-def _new_document(state: _State, doc_id: str, kind: ProblemKind | None) -> DocumentTruth:
+def _new_document(
+    state: _State, doc_id: str, kind: ProblemKind | None, *, long: bool = False
+) -> DocumentTruth:
     rng = state.rng
     # Layout first, so every layout gets about the same share of documents.
     layout = rng.choice(LAYOUTS)
     profile = rng.choice([p for p in state.profiles if p.layout == layout])
     invoice_date = _FIRST_INVOICE_DATE + timedelta(days=rng.randint(0, _INVOICE_DATE_SPAN_DAYS))
-    po = _make_purchase_order(state, profile, invoice_date)
+    po = _make_purchase_order(state, profile, invoice_date, long=long)
     tax_rate = rng.choice(profile.tax_rates)
     lines = [
         LineItem(
@@ -333,17 +341,29 @@ def _new_document(state: _State, doc_id: str, kind: ProblemKind | None) -> Docum
         doc_id=doc_id,
         layout=profile.layout,
         supplier_id=profile.supplier.supplier_id,
+        tax_rate=tax_rate,
         invoice=invoice,
         problems=problems,
     )
 
 
 def _make_purchase_order(
-    state: _State, profile: _SupplierProfile, invoice_date: date
+    state: _State, profile: _SupplierProfile, invoice_date: date, *, long: bool = False
 ) -> PurchaseOrder:
     rng = state.rng
-    line_count = rng.choices(range(1, MAX_LINES + 1), weights=_LINE_COUNT_WEIGHTS)[0]
-    items = rng.sample(_CATALOG[profile.category], line_count)
+    catalog = _CATALOG[profile.category]
+    if long:
+        # A statement: catalog items repeat, one line per delivery note, one price per item.
+        first_note = rng.randint(10000, 89000)
+        bases = rng.choices(catalog, k=rng.randint(*LONG_LINES))
+        prices = {base: _unit_price(rng, base) for base in dict.fromkeys(bases)}
+        priced = [
+            (replace(base, description=f"{base.description}, DN {first_note + n}"), prices[base])
+            for n, base in enumerate(bases)
+        ]
+    else:
+        line_count = rng.choices(range(1, MAX_LINES + 1), weights=_LINE_COUNT_WEIGHTS)[0]
+        priced = [(item, _unit_price(rng, item)) for item in rng.sample(catalog, line_count)]
     po = PurchaseOrder(
         po_number=f"PO-{invoice_date.year}-{state.next_po:05d}",
         supplier_id=profile.supplier.supplier_id,
@@ -351,18 +371,18 @@ def _make_purchase_order(
         currency=profile.supplier.currency,
         lines=[
             PurchaseOrderLine(
-                description=item.description,
-                quantity=_quantity(rng, item),
-                unit_price=Decimal(rng.randint(item.price_low * 100, item.price_high * 100)).scaleb(
-                    -2
-                ),
+                description=item.description, quantity=_quantity(rng, item), unit_price=price
             )
-            for item in items
+            for item, price in priced
         ],
     )
     state.next_po += 1
     state.purchase_orders.append(po)
     return po
+
+
+def _unit_price(rng: random.Random, item: _Item) -> Decimal:
+    return Decimal(rng.randint(item.price_low * 100, item.price_high * 100)).scaleb(-2)
 
 
 def _quantity(rng: random.Random, item: _Item) -> Decimal:
@@ -461,10 +481,32 @@ def _duplicate(state: _State, doc_id: str) -> DocumentTruth:
     )
 
 
+class SelfCheckError(RuntimeError):
+    """A rendered PDF does not show its ground truth: a generator or layout bug."""
+
+
+def render_documents(dataset: Dataset) -> dict[str, bytes]:
+    """Render every document and self-check it. Raises before anything is written."""
+    suppliers = {supplier.supplier_id: supplier for supplier in dataset.suppliers}
+    pdfs = {}
+    for document in dataset.documents:
+        pdf = render_pdf(document, suppliers[document.supplier_id])
+        missing = missing_snippets(pdf, document)
+        if missing:
+            raise SelfCheckError(f"{document.doc_id} ({document.layout}) does not show: {missing}")
+        pdfs[document.doc_id] = pdf
+    return pdfs
+
+
 def write_dataset(dataset: Dataset, out_dir: Path) -> None:
-    """Write master data and one truth file per document. Refuses a non-empty folder."""
+    """Write master data, and a PDF and a truth file per document.
+
+    Refuses a non-empty folder. All PDFs are rendered and self-checked first, so a
+    failing check leaves nothing half-written.
+    """
     if out_dir.exists() and any(out_dir.iterdir()):
         raise FileExistsError(f"{out_dir} is not empty; a new dataset needs a new folder")
+    pdfs = render_documents(dataset)
     (out_dir / "documents").mkdir(parents=True, exist_ok=True)
     _write_json(
         out_dir / "suppliers.json",
@@ -475,6 +517,7 @@ def write_dataset(dataset: Dataset, out_dir: Path) -> None:
         TypeAdapter(list[PurchaseOrder]).dump_json(dataset.purchase_orders, indent=2),
     )
     for document in dataset.documents:
+        (out_dir / "documents" / f"{document.doc_id}.pdf").write_bytes(pdfs[document.doc_id])
         _write_json(
             out_dir / "documents" / f"{document.doc_id}.json",
             document.model_dump_json(indent=2).encode(),

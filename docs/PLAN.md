@@ -21,7 +21,7 @@ Done when: fresh clone, `docker compose up`, `/ready` returns ok with Ollama run
 ## M1. Dataset and eval harness
 
 - [ ] Ground truth schema (Pydantic) for the fields in `CLAUDE.md`
-- [ ] Generator: at least 4 layouts, 2+ currencies, 1-15 line items, renders PDF plus JSON truth
+- [ ] Generator: at least 4 layouts, 2+ currencies, 1-15 line items plus about 5% long invoices (25-40 lines, can run onto a second page), renders PDF plus JSON truth
 - [ ] Injected problems with labels: wrong total, PO mismatch, duplicate, missing field (about 20% of docs)
 - [ ] Dataset v1: about 150 documents, fixed seed, plus a small PO and supplier master table
 - [ ] `evals/run.py` computes all metrics in `CLAUDE.md` from a predictions file, grouped by model; tested on hand-made predictions

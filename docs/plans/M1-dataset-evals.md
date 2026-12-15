@@ -36,6 +36,7 @@ Each task is one small commit. Tests ship with the code.
 ### T3. Master data and invoice generator
 - `evals/dataset/generate.py`: from a seed, build suppliers (name, tax ID, currency, address), purchase orders (supplier, lines, amounts), and invoices that mostly match a PO.
 - Variety: 2+ currencies (EUR, USD, GBP), 1-15 line items, several tax rates, number and date formats that follow the layout's locale.
+- Long invoices: about 5% of documents have 25-40 lines, like a monthly statement with one line per delivery note. They can run onto a second page, where totals follow a page break: a common case in accounts payable that short invoices do not test.
 - Injected problems on about 20% of documents, each labelled: `wrong_total`, `po_mismatch` (amount or quantity outside tolerance, or wrong supplier), `duplicate` (same supplier and invoice number as an earlier document), `missing_field` (a required field left off the document).
 - Output per document: `<id>.pdf` and `<id>.json` (truth: the `Invoice` as printed, plus `problems` labels and `layout`). Master data: `suppliers.json`, `purchase_orders.json`.
 - Tests: same seed gives identical output; totals add up on clean documents; every injected problem is present and labelled; problem share within the target range.

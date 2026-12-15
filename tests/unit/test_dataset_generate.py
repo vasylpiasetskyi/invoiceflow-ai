@@ -6,6 +6,8 @@ import pytest
 
 from evals.dataset.generate import (
     _CATALOG,
+    LONG_LINES,
+    LONG_SHARE,
     MAX_LINES,
     MISSABLE_FIELDS,
     Dataset,
@@ -45,10 +47,10 @@ def test_same_seed_gives_identical_files(tmp_path: Path) -> None:
     write_dataset(generate(seed=SEED, count=40), tmp_path / "a")
     write_dataset(generate(seed=SEED, count=40), tmp_path / "b")
 
-    files_a = sorted(p.relative_to(tmp_path / "a") for p in (tmp_path / "a").rglob("*.json"))
-    files_b = sorted(p.relative_to(tmp_path / "b") for p in (tmp_path / "b").rglob("*.json"))
+    files_a = sorted(p.relative_to(tmp_path / "a") for p in (tmp_path / "a").rglob("*.*"))
+    files_b = sorted(p.relative_to(tmp_path / "b") for p in (tmp_path / "b").rglob("*.*"))
     assert files_a == files_b
-    assert len(files_a) == 42  # 40 documents + suppliers + purchase orders
+    assert len(files_a) == 82  # 40 PDFs + 40 truth files + suppliers + purchase orders
     for relative in files_a:
         assert (tmp_path / "a" / relative).read_bytes() == (tmp_path / "b" / relative).read_bytes()
 
@@ -207,6 +209,27 @@ def test_european_layout_is_used_only_for_euro_suppliers(dataset: Dataset) -> No
     for doc in dataset.documents:
         if doc.layout == "european":
             assert doc.invoice.currency in {"EUR", None}
+
+
+def test_long_invoices(dataset: Dataset) -> None:
+    low, high = LONG_LINES
+    long_docs = [doc for doc in dataset.documents if len(doc.invoice.line_items) > MAX_LINES]
+    originals = [
+        doc for doc in long_docs if not doc.problems or doc.problems[0].kind != "duplicate"
+    ]
+
+    assert len(originals) == round(COUNT * LONG_SHARE)
+    for doc in long_docs:
+        assert low <= len(doc.invoice.line_items) <= high
+        descriptions = [line.description for line in doc.invoice.line_items]
+        assert len(set(descriptions)) == len(descriptions), doc.doc_id
+        if doc.problems:
+            continue  # a PO mismatch may change one price on purpose
+        price_per_item: dict[str, set[Decimal | None]] = {}
+        for line in doc.invoice.line_items:
+            item = line.description.rsplit(", DN ", 1)[0]
+            price_per_item.setdefault(item, set()).add(line.unit_price)
+        assert all(len(prices) == 1 for prices in price_per_item.values()), doc.doc_id
 
 
 def test_write_refuses_a_non_empty_folder(tmp_path: Path) -> None:

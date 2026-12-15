@@ -40,6 +40,25 @@ class Address(BaseModel):
     country: str
 
 
+class Buyer(BaseModel):
+    """The invented company that receives every invoice in the dataset."""
+
+    model_config = _CONFIG
+
+    name: str
+    tax_id: str
+    address: Address
+
+
+BUYER = Buyer(
+    name="Larkspur Facility Services Ltd",
+    tax_id="GB418229057",
+    address=Address(
+        street="4 Kestrel Yard", city="Ambleford", postcode="AF2 7QX", country="United Kingdom"
+    ),
+)
+
+
 class Supplier(BaseModel):
     """A supplier as the buyer's vendor master knows it."""
 
@@ -78,5 +97,6 @@ class DocumentTruth(BaseModel):
     doc_id: str
     layout: Layout
     supplier_id: str
+    tax_rate: Decimal  # percent, as printed next to the tax line
     invoice: Invoice
     problems: list[Problem]
