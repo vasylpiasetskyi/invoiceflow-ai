@@ -82,7 +82,7 @@ docker compose up            # api + worker + Postgres + MinIO; LLM = Ollama on 
 uv run invoiceflow create-user --email ... --role admin   # prints an API key for Postman
 uv run invoiceflow seed-demo --reset
 uv run python -m evals.dataset.build --version v1 --verify   # dataset files match manifest
-uv run python -m evals.run --dataset v1 --model <name>   # writes evals/reports/
+uv run python -m evals.run --dataset v1 --predictions <file.jsonl>   # writes evals/reports/
 ```
 
 ## Do not

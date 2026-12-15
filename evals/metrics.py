@@ -1,18 +1,6 @@
 """Quality metrics for one model's predictions against ground truth. Pure functions.
 
-Rules that decide the numbers (the report repeats them):
-
-- A document without a prediction, or with a failed extraction, is wrong on every
-  field and line item. It is never skipped.
-- A field that is not on the document (truth `None`) is correct only if the
-  prediction is also `None`. A value for a missing field is a hallucination.
-- Exact match compares typed values (`1234.5 == 1234.50`, text as is). Normalized
-  match uses the normalizers in `invoiceflow.extraction.normalize`.
-- Line items: each predicted row pairs one-to-one with the first unpaired truth row
-  whose normalized description is the same. A pair is correct when quantity, unit
-  price and amount also match. Precision and recall are summed over all rows.
-- Every proportion has a Wilson 95% interval. A metric with no data is `None`
-  ("not available"), never 0.
+The rules that decide the numbers are in `SCORING_RULES`; every report repeats them.
 """
 
 import math
@@ -27,6 +15,25 @@ from invoiceflow.extraction.normalize import normalize_id, normalize_name, round
 from invoiceflow.extraction.schema import Invoice, LineItem
 
 Z_95 = 1.959963984540054
+
+SCORING_RULES: tuple[str, ...] = (
+    "A document without a prediction, or with a failed extraction, is wrong on every field "
+    "and line item. It is never skipped.",
+    "A field that is not on the document is correct only if the prediction also leaves it "
+    "empty. A value for a missing field counts as wrong.",
+    "Exact match compares typed values (1234.5 equals 1234.50; text as is). Normalized match "
+    "ignores case and punctuation in names, separators in IDs, and rounds money to cents.",
+    "Line items: each predicted row pairs one-to-one with the first unpaired truth row that "
+    "has the same normalized description. A pair is correct when quantity, unit price and "
+    "amount also match. Precision and recall are summed over all rows.",
+    "A document is fully correct when every header field matches (normalized) and its line "
+    "items match exactly, with no missing or extra rows.",
+    "Checks: a problem type is flagged per document; precision and recall per type.",
+    "Routing: a document without a route counts as failed (never auto-approved). A wrong "
+    "extraction is caught when it is not auto-approved.",
+    "Intervals are Wilson 95%. Latency percentiles are nearest-rank. 'n/a' means the "
+    "predictions do not include that data; it is never shown as 0.",
+)
 
 FIELDS: tuple[str, ...] = tuple(name for name in Invoice.model_fields if name != "line_items")
 
