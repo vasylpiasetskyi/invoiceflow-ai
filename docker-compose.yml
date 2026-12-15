@@ -1,0 +1,114 @@
+# Local development stack: docker compose up
+#   db            Postgres 16
+#   minio         S3-compatible storage (MinIO server, image built by Chainguard);
+#                 web console on http://localhost:9001 (login: S3_ACCESS_KEY / S3_SECRET_KEY)
+#   migrate       one-off: alembic upgrade head
+#   storage-init  one-off: creates the bucket if missing
+#   api           FastAPI on http://localhost:8000 (/health, /ready, /docs)
+#   adminer       database UI on http://localhost:8080
+# Data lives in named volumes (pgdata, miniodata): it survives restarts, `down` and reboots.
+# Only `docker compose down -v` deletes it. Long-running services restart with Docker
+# (e.g. after a reboot) unless stopped with `docker compose stop` or `down`.
+# The LLM is not a container: Ollama runs on the host (see README).
+# All values come from .env (cp .env.example .env). Ports bind to 127.0.0.1 only.
+
+name: invoiceflow
+
+x-app: &app
+  image: invoiceflow:dev
+  build: .
+  env_file: .env
+  environment:
+    # Inside the Compose network, services are reached by name. These override .env,
+    # whose values point at localhost for running the app directly on the host.
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    S3_ENDPOINT_URL: http://minio:9000
+    LLM_BASE_URL: ${LLM_BASE_URL_IN_DOCKER:-http://host.docker.internal:11434/v1}
+  extra_hosts:
+    # Makes host.docker.internal resolve to the host on Linux (built in on Mac and Windows).
+    - "host.docker.internal:host-gateway"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      # -h 127.0.0.1 checks over TCP: during first start Postgres runs a temporary
+      # socket-only server, and a socket check would pass too early.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  minio:
+    # Official MinIO images are no longer published on Docker Hub; Chainguard builds
+    # the MinIO server from source. Only "latest" is free, so it is pinned by digest.
+    image: cgr.dev/chainguard/minio@sha256:a5d54a78afeaed84a5e8b58e68bb19257945156cecf1ed3bf463e9301a514ac4
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:?set S3_ACCESS_KEY in .env}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}
+    volumes:
+      - miniodata:/data
+    ports:
+      - "127.0.0.1:${MINIO_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  storage-init:
+    <<: *app
+    # Waits for MinIO itself (the image has no curl for a healthcheck).
+    command: ["python", "-m", "invoiceflow.storage.ensure_bucket"]
+    depends_on:
+      - minio
+    restart: "no"
+
+  adminer:
+    # Database UI for development: http://localhost:8080 (server "db", user/password/db from .env).
+    image: adminer:5
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8080}:8080"
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      # Liveness only. /ready is for humans and load balancers, not for restarts.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  miniodata:

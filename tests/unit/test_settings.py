@@ -1,0 +1,119 @@
+from collections.abc import Iterator
+
+import pytest
+from pydantic import ValidationError
+
+from invoiceflow.settings import Settings, get_settings
+
+REQUIRED_ENV = {
+    "DATABASE_URL": "postgresql+psycopg://app:db-secret@localhost:5432/invoiceflow",
+    "S3_BUCKET": "invoices",
+    "S3_ACCESS_KEY": "access-secret",
+    "S3_SECRET_KEY": "s3-secret",
+    "LLM_BASE_URL": "http://localhost:11434/v1",
+    "LLM_MODEL": "qwen3.5:9b",
+}
+OPTIONAL_ENV = [
+    "S3_ENDPOINT_URL",
+    "S3_REGION",
+    "LLM_PROVIDER",
+    "LLM_API_KEY",
+    "LOG_LEVEL",
+    "READINESS_TIMEOUT_SECONDS",
+]
+
+
+@pytest.fixture(autouse=True)
+def clean_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Start every test from the required values only, ignoring the real shell env."""
+    for name in OPTIONAL_ENV:
+        monkeypatch.delenv(name, raising=False)
+    for name, value in REQUIRED_ENV.items():
+        monkeypatch.setenv(name, value)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
+
+
+def load() -> Settings:
+    return Settings(_env_file=None)  # type: ignore[call-arg]  # never read a local .env in tests
+
+
+def test_loads_required_values_and_defaults() -> None:
+    settings = load()
+
+    assert settings.s3_bucket == "invoices"
+    assert settings.llm_model == "qwen3.5:9b"
+    assert settings.llm_provider == "openai_compatible"
+    assert settings.s3_endpoint_url is None
+    assert settings.s3_region == "us-east-1"
+    assert settings.llm_api_key is None
+    assert settings.log_level == "INFO"
+    assert settings.readiness_timeout_seconds == 2.0
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "31"])
+def test_readiness_timeout_out_of_range_fails(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+    monkeypatch.setenv("READINESS_TIMEOUT_SECONDS", value)
+
+    with pytest.raises(ValidationError, match="readiness_timeout_seconds"):
+        load()
+
+
+def test_secret_values_are_readable_on_purpose() -> None:
+    settings = load()
+
+    assert settings.database_url.get_secret_value() == REQUIRED_ENV["DATABASE_URL"]
+    assert settings.s3_secret_key.get_secret_value() == "s3-secret"
+
+
+@pytest.mark.parametrize("name", sorted(REQUIRED_ENV))
+def test_missing_required_value_fails(monkeypatch: pytest.MonkeyPatch, name: str) -> None:
+    monkeypatch.delenv(name)
+
+    with pytest.raises(ValidationError, match=name.lower()):
+        load()
+
+
+@pytest.mark.parametrize("name", ["S3_BUCKET", "LLM_BASE_URL", "LLM_MODEL"])
+def test_empty_required_value_fails(monkeypatch: pytest.MonkeyPatch, name: str) -> None:
+    monkeypatch.setenv(name, "")
+
+    with pytest.raises(ValidationError, match=name.lower()):
+        load()
+
+
+def test_secrets_are_hidden_in_repr_and_dump() -> None:
+    settings = load()
+    text = repr(settings) + str(settings.model_dump())
+
+    for secret in ("db-secret", "access-secret", "s3-secret"):
+        assert secret not in text
+
+
+@pytest.mark.parametrize("name", ["LLM_API_KEY", "S3_ENDPOINT_URL"])
+def test_empty_optional_value_means_not_set(monkeypatch: pytest.MonkeyPatch, name: str) -> None:
+    monkeypatch.setenv(name, "")
+
+    assert getattr(load(), name.lower()) is None
+
+
+def test_unknown_provider_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_PROVIDER", "something_else")
+
+    with pytest.raises(ValidationError, match="llm_provider"):
+        load()
+
+
+def test_trailing_slash_is_removed_from_urls(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_BASE_URL", "http://localhost:11434/v1/")
+    monkeypatch.setenv("S3_ENDPOINT_URL", "http://localhost:9000/")
+
+    settings = load()
+
+    assert settings.llm_base_url == "http://localhost:11434/v1"
+    assert settings.s3_endpoint_url == "http://localhost:9000"
+
+
+def test_get_settings_is_cached() -> None:
+    assert get_settings() is get_settings()
