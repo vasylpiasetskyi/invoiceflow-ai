@@ -47,7 +47,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
       - run: uv sync --locked
-      - run: uv run mypy src
+      - run: uv run mypy
 
   tests:
     name: Tests (pytest, Postgres via testcontainers)

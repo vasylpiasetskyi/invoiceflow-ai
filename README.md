@@ -59,7 +59,7 @@ Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync
 uv run ruff check . && uv run ruff format --check .
-uv run mypy src
+uv run mypy                  # checks src and evals
 uv run pytest            # integration tests start a throwaway Postgres in Docker
 ```
 
