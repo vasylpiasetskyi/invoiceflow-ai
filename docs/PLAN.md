@@ -13,7 +13,7 @@ If a milestone grows well beyond its scope, cut scope rather than slide the whol
 - [x] Settings from env (pydantic-settings), `.env.example` with the local Ollama + Qwen defaults
 - [x] `/health` (process) and `/ready` (DB, storage, LLM endpoint reachable)
 - [x] Alembic with an empty first migration, run as a separate command
-- [ ] GitHub Actions: lint, types, tests on push and PR
+- [x] GitHub Actions: lint, types, tests on push and PR
 - [x] `.gitignore`, MIT license, README stub stating it is a reference implementation in progress
 
 Done when: fresh clone, `docker compose up`, `/ready` returns ok with Ollama running, CI green.
