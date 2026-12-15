@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0122",
+  "layout": "modern",
+  "supplier_id": "sup-02",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Wrenfield IT Equipment Ltd",
+    "supplier_tax_id": "GB063608377",
+    "invoice_number": "SI-02483",
+    "invoice_date": "2026-01-07",
+    "due_date": "2026-02-06",
+    "currency": "GBP",
+    "po_number": "PO-2026-07158",
+    "subtotal": "867.30",
+    "tax": "173.46",
+    "total": "1040.76",
+    "line_items": [
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "15",
+        "unit_price": "57.82",
+        "amount": "867.30"
+      }
+    ]
+  },
+  "problems": []
+}

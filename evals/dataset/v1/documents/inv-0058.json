@@ -1,0 +1,111 @@
+{
+  "doc_id": "inv-0058",
+  "layout": "european",
+  "supplier_id": "sup-12",
+  "tax_rate": "9",
+  "invoice": {
+    "supplier_name": "Velloway IT Equipment B.V.",
+    "supplier_tax_id": "NL027868387B38",
+    "invoice_number": "SI-00585",
+    "invoice_date": "2026-04-15",
+    "due_date": "2026-05-30",
+    "currency": "EUR",
+    "po_number": "PO-2026-07096",
+    "subtotal": "10420.23",
+    "tax": "937.82",
+    "total": "11358.05",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "3",
+        "unit_price": "370.94",
+        "amount": "1112.82"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "2",
+        "unit_price": "108.60",
+        "amount": "217.20"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "10",
+        "unit_price": "119.45",
+        "amount": "1194.50"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "2",
+        "unit_price": "387.86",
+        "amount": "775.72"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "7",
+        "unit_price": "53.72",
+        "amount": "376.04"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "45",
+        "unit_price": "11.67",
+        "amount": "525.15"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "4",
+        "unit_price": "413.62",
+        "amount": "1654.48"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "51",
+        "unit_price": "7.56",
+        "amount": "385.56"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "48",
+        "unit_price": "6.42",
+        "amount": "308.16"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "5",
+        "unit_price": "253.86",
+        "amount": "1269.30"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "20",
+        "unit_price": "69.57",
+        "amount": "1391.40"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "12",
+        "unit_price": "35.27",
+        "amount": "423.24"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "1",
+        "unit_price": "165.32",
+        "amount": "165.32"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "3",
+        "unit_price": "61.62",
+        "amount": "184.86"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "8",
+        "unit_price": "54.56",
+        "amount": "436.48"
+      }
+    ]
+  },
+  "problems": []
+}

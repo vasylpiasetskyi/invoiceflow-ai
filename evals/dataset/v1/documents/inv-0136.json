@@ -1,0 +1,44 @@
+{
+  "doc_id": "inv-0136",
+  "layout": "european",
+  "supplier_id": "sup-11",
+  "tax_rate": "9",
+  "invoice": {
+    "supplier_name": "Sorrelby Office Supplies B.V.",
+    "supplier_tax_id": "NL046563414B83",
+    "invoice_number": "SI-01307",
+    "invoice_date": "2026-04-20",
+    "due_date": "2026-05-04",
+    "currency": "EUR",
+    "po_number": "PO-2026-07171",
+    "subtotal": "816.26",
+    "tax": "73.46",
+    "total": "889.72",
+    "line_items": [
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "20",
+        "unit_price": "24.58",
+        "amount": "491.60"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "3",
+        "unit_price": "8.82",
+        "amount": "26.46"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "30",
+        "unit_price": "9.94",
+        "amount": "298.20"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "po_mismatch",
+      "detail": "line 3 unit price 9.94, PO says 7.95"
+    }
+  ]
+}

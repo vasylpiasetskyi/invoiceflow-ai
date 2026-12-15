@@ -1,0 +1,242 @@
+{
+  "doc_id": "inv-0007",
+  "layout": "european",
+  "supplier_id": "sup-11",
+  "tax_rate": "9",
+  "invoice": {
+    "supplier_name": "Sorrelby Office Supplies B.V.",
+    "supplier_tax_id": "NL046563414B83",
+    "invoice_number": "SI-01299",
+    "invoice_date": "2026-04-29",
+    "due_date": "2026-05-13",
+    "currency": "EUR",
+    "po_number": "PO-2026-07047",
+    "subtotal": "10817.85",
+    "tax": "973.61",
+    "total": "11801.46",
+    "line_items": [
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 32017",
+        "quantity": "1",
+        "unit_price": "14.49",
+        "amount": "14.49"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad, DN 32018",
+        "quantity": "22",
+        "unit_price": "7.72",
+        "amount": "169.84"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 32019",
+        "quantity": "13",
+        "unit_price": "6.61",
+        "amount": "85.93"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 32020",
+        "quantity": "19",
+        "unit_price": "16.07",
+        "amount": "305.33"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue, DN 32021",
+        "quantity": "14",
+        "unit_price": "10.72",
+        "amount": "150.08"
+      },
+      {
+        "description": "Toner cartridge, magenta, DN 32022",
+        "quantity": "7",
+        "unit_price": "94.22",
+        "amount": "659.54"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 32023",
+        "quantity": "22",
+        "unit_price": "28.58",
+        "amount": "628.76"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 32024",
+        "quantity": "28",
+        "unit_price": "6.61",
+        "amount": "185.08"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 32025",
+        "quantity": "40",
+        "unit_price": "28.58",
+        "amount": "1143.20"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted, DN 32026",
+        "quantity": "19",
+        "unit_price": "9.18",
+        "amount": "174.42"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 32027",
+        "quantity": "24",
+        "unit_price": "18.25",
+        "amount": "438.00"
+      },
+      {
+        "description": "Desk organiser, bamboo, DN 32028",
+        "quantity": "12",
+        "unit_price": "15.97",
+        "amount": "191.64"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 32029",
+        "quantity": "29",
+        "unit_price": "6.61",
+        "amount": "191.69"
+      },
+      {
+        "description": "Desk organiser, bamboo, DN 32030",
+        "quantity": "12",
+        "unit_price": "15.97",
+        "amount": "191.64"
+      },
+      {
+        "description": "Toner cartridge, black, DN 32031",
+        "quantity": "2",
+        "unit_price": "81.81",
+        "amount": "163.62"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 32032",
+        "quantity": "16",
+        "unit_price": "18.25",
+        "amount": "292.00"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 32033",
+        "quantity": "24",
+        "unit_price": "16.07",
+        "amount": "385.68"
+      },
+      {
+        "description": "Toner cartridge, magenta, DN 32034",
+        "quantity": "4",
+        "unit_price": "94.22",
+        "amount": "376.88"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 32035",
+        "quantity": "21",
+        "unit_price": "18.25",
+        "amount": "383.25"
+      },
+      {
+        "description": "Toner cartridge, yellow, DN 32036",
+        "quantity": "5",
+        "unit_price": "95.79",
+        "amount": "478.95"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 32037",
+        "quantity": "21",
+        "unit_price": "18.25",
+        "amount": "383.25"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white, DN 32038",
+        "quantity": "2",
+        "unit_price": "31.69",
+        "amount": "63.38"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 32039",
+        "quantity": "14",
+        "unit_price": "14.49",
+        "amount": "202.86"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 32040",
+        "quantity": "5",
+        "unit_price": "14.49",
+        "amount": "72.45"
+      },
+      {
+        "description": "Toner cartridge, magenta, DN 32041",
+        "quantity": "7",
+        "unit_price": "94.22",
+        "amount": "659.54"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue, DN 32042",
+        "quantity": "9",
+        "unit_price": "10.72",
+        "amount": "96.48"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 32043",
+        "quantity": "28",
+        "unit_price": "6.61",
+        "amount": "185.08"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow, DN 32044",
+        "quantity": "6",
+        "unit_price": "10.43",
+        "amount": "62.58"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 32045",
+        "quantity": "3",
+        "unit_price": "14.49",
+        "amount": "43.47"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow, DN 32046",
+        "quantity": "25",
+        "unit_price": "10.43",
+        "amount": "260.75"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue, DN 32047",
+        "quantity": "20",
+        "unit_price": "10.72",
+        "amount": "214.40"
+      },
+      {
+        "description": "Toner cartridge, cyan, DN 32048",
+        "quantity": "1",
+        "unit_price": "61.16",
+        "amount": "61.16"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white, DN 32049",
+        "quantity": "23",
+        "unit_price": "31.69",
+        "amount": "728.87"
+      },
+      {
+        "description": "Toner cartridge, magenta, DN 32050",
+        "quantity": "5",
+        "unit_price": "94.22",
+        "amount": "471.10"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 32051",
+        "quantity": "26",
+        "unit_price": "16.07",
+        "amount": "417.82"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 32052",
+        "quantity": "12",
+        "unit_price": "23.72",
+        "amount": "284.64"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "wrong_total",
+      "detail": "total 11801.46 is not subtotal + tax 11791.46"
+    }
+  ]
+}

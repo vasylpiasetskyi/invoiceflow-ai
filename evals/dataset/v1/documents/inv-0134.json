@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv-0134",
+  "layout": "modern",
+  "supplier_id": "sup-02",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Wrenfield IT Equipment Ltd",
+    "supplier_tax_id": "GB063608377",
+    "invoice_number": "SI-02484",
+    "invoice_date": "2026-03-15",
+    "due_date": "2026-04-14",
+    "currency": "GBP",
+    "po_number": "PO-2026-07169",
+    "subtotal": "2965.40",
+    "tax": "593.08",
+    "total": "3558.48",
+    "line_items": [
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "4",
+        "unit_price": "431.51",
+        "amount": "1726.04"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "20",
+        "unit_price": "47.23",
+        "amount": "944.60"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "73",
+        "unit_price": "3.31",
+        "amount": "241.63"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "1",
+        "unit_price": "53.13",
+        "amount": "53.13"
+      }
+    ]
+  },
+  "problems": []
+}

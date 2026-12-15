@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0036",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4891",
+    "invoice_date": "2026-05-31",
+    "due_date": "2026-06-30",
+    "currency": "EUR",
+    "po_number": "PO-2026-07074",
+    "subtotal": "400.16",
+    "tax": "54.02",
+    "total": "454.18",
+    "line_items": [
+      {
+        "description": "Pallet transport, national",
+        "quantity": "4",
+        "unit_price": "100.04",
+        "amount": "400.16"
+      }
+    ]
+  },
+  "problems": []
+}

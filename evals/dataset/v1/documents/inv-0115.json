@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0115",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03032",
+    "invoice_date": "2026-01-26",
+    "due_date": "2026-03-27",
+    "currency": "EUR",
+    "po_number": "PO-2026-07151",
+    "subtotal": "3230.08",
+    "tax": "436.06",
+    "total": "3666.14",
+    "line_items": [
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "13",
+        "unit_price": "41.63",
+        "amount": "541.19"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "11",
+        "unit_price": "145.84",
+        "amount": "1604.24"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "15",
+        "unit_price": "72.31",
+        "amount": "1084.65"
+      }
+    ]
+  },
+  "problems": []
+}

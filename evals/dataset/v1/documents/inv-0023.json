@@ -1,0 +1,93 @@
+{
+  "doc_id": "inv-0023",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4888",
+    "invoice_date": "2026-02-08",
+    "due_date": "2026-03-10",
+    "currency": "EUR",
+    "po_number": "PO-2026-07062",
+    "subtotal": "8097.42",
+    "tax": "1093.15",
+    "total": "9190.57",
+    "line_items": [
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "14",
+        "unit_price": "17.47",
+        "amount": "244.58"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "1",
+        "unit_price": "91.78",
+        "amount": "91.78"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "161",
+        "unit_price": "9.84",
+        "amount": "1584.24"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "6",
+        "unit_price": "63.12",
+        "amount": "378.72"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "8",
+        "unit_price": "72.51",
+        "amount": "580.08"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "10",
+        "unit_price": "97.86",
+        "amount": "978.60"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "8",
+        "unit_price": "225.10",
+        "amount": "1800.80"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "29",
+        "unit_price": "17.96",
+        "amount": "520.84"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "61",
+        "unit_price": "6.22",
+        "amount": "379.42"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "10",
+        "unit_price": "72.69",
+        "amount": "726.90"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "262",
+        "unit_price": "2.88",
+        "amount": "754.56"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "56.90",
+        "amount": "56.90"
+      }
+    ]
+  },
+  "problems": []
+}

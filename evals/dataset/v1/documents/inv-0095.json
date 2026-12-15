@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0095",
+  "layout": "european",
+  "supplier_id": "sup-10",
+  "tax_rate": "7",
+  "invoice": {
+    "supplier_name": "Tarnwick Consulting GmbH",
+    "supplier_tax_id": "DE541224824",
+    "invoice_number": "SI-01039",
+    "invoice_date": "2026-03-28",
+    "due_date": "2026-05-27",
+    "currency": "EUR",
+    "po_number": "PO-2026-07131",
+    "subtotal": "5660.92",
+    "tax": "396.26",
+    "total": "6057.18",
+    "line_items": [
+      {
+        "description": "Training session, half day",
+        "quantity": "2",
+        "unit_price": "1348.16",
+        "amount": "2696.32"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "1033.95",
+        "amount": "1033.95"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "3",
+        "unit_price": "118.89",
+        "amount": "356.67"
+      },
+      {
+        "description": "Requirements workshop, follow-up",
+        "quantity": "1",
+        "unit_price": "761.11",
+        "amount": "761.11"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "812.87",
+        "amount": "812.87"
+      }
+    ]
+  },
+  "problems": []
+}

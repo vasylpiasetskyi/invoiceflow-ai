@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0131",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4899",
+    "invoice_date": "2026-01-06",
+    "due_date": "2026-02-05",
+    "currency": "EUR",
+    "po_number": "PO-2026-07166",
+    "subtotal": "2264.18",
+    "tax": "305.66",
+    "total": "2569.84",
+    "line_items": [
+      {
+        "description": "Customs clearance, export",
+        "quantity": "3",
+        "unit_price": "92.52",
+        "amount": "277.56"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "228",
+        "unit_price": "2.65",
+        "amount": "604.20"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "169",
+        "unit_price": "8.18",
+        "amount": "1382.42"
+      }
+    ]
+  },
+  "problems": []
+}

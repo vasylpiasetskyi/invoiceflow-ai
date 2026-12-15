@@ -1,0 +1,56 @@
+{
+  "doc_id": "inv-0062",
+  "layout": "classic",
+  "supplier_id": "sup-01",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Marrowgate Office Supplies Ltd",
+    "supplier_tax_id": "GB706690743",
+    "invoice_number": "INV-2026-4536",
+    "invoice_date": "2026-01-26",
+    "due_date": "2026-02-09",
+    "currency": "GBP",
+    "po_number": "PO-2026-07100",
+    "subtotal": "1636.07",
+    "tax": "327.21",
+    "total": "1963.28",
+    "line_items": [
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "6",
+        "unit_price": "81.28",
+        "amount": "487.68"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "26",
+        "unit_price": "23.91",
+        "amount": "621.66"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "21",
+        "unit_price": "16.97",
+        "amount": "356.37"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "2",
+        "unit_price": "85.18",
+        "amount": "170.36"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "7",
+        "unit_price": "6.59",
+        "amount": "46.13"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "wrong_total",
+      "detail": "subtotal 1636.07 is not the sum of the lines 1682.20"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "doc_id": "inv-0085",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "161",
+    "invoice_date": "2026-04-14",
+    "due_date": "2026-05-29",
+    "currency": "USD",
+    "po_number": "PO-2026-07121",
+    "subtotal": "11019.94",
+    "tax": "0.00",
+    "total": "11019.94",
+    "line_items": [
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 48106",
+        "quantity": "23",
+        "unit_price": "4.26",
+        "amount": "97.98"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48107",
+        "quantity": "5",
+        "unit_price": "82.15",
+        "amount": "410.75"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 48108",
+        "quantity": "21",
+        "unit_price": "15.10",
+        "amount": "317.10"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48109",
+        "quantity": "10",
+        "unit_price": "82.15",
+        "amount": "821.50"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 48110",
+        "quantity": "13",
+        "unit_price": "4.26",
+        "amount": "55.38"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 48111",
+        "quantity": "11",
+        "unit_price": "19.67",
+        "amount": "216.37"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 48112",
+        "quantity": "28",
+        "unit_price": "4.26",
+        "amount": "119.28"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 48113",
+        "quantity": "19",
+        "unit_price": "29.47",
+        "amount": "559.93"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48114",
+        "quantity": "3",
+        "unit_price": "22.17",
+        "amount": "66.51"
+      },
+      {
+        "description": "Toner cartridge, cyan, DN 48115",
+        "quantity": "2",
+        "unit_price": "67.94",
+        "amount": "135.88"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad, DN 48116",
+        "quantity": "16",
+        "unit_price": "6.03",
+        "amount": "96.48"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48117",
+        "quantity": "6",
+        "unit_price": "6.14",
+        "amount": "36.84"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48118",
+        "quantity": "8",
+        "unit_price": "22.17",
+        "amount": "177.36"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 48119",
+        "quantity": "10",
+        "unit_price": "29.47",
+        "amount": "294.70"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white, DN 48120",
+        "quantity": "30",
+        "unit_price": "25.93",
+        "amount": "777.90"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48121",
+        "quantity": "4",
+        "unit_price": "6.14",
+        "amount": "24.56"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48122",
+        "quantity": "9",
+        "unit_price": "22.17",
+        "amount": "199.53"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48123",
+        "quantity": "4",
+        "unit_price": "6.14",
+        "amount": "24.56"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 48124",
+        "quantity": "18",
+        "unit_price": "19.67",
+        "amount": "354.06"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48125",
+        "quantity": "6",
+        "unit_price": "82.15",
+        "amount": "492.90"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 48126",
+        "quantity": "11",
+        "unit_price": "19.67",
+        "amount": "216.37"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue, DN 48127",
+        "quantity": "16",
+        "unit_price": "10.98",
+        "amount": "175.68"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48128",
+        "quantity": "11",
+        "unit_price": "22.17",
+        "amount": "243.87"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted, DN 48129",
+        "quantity": "18",
+        "unit_price": "9.56",
+        "amount": "172.08"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48130",
+        "quantity": "11",
+        "unit_price": "6.14",
+        "amount": "67.54"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48131",
+        "quantity": "10",
+        "unit_price": "82.15",
+        "amount": "821.50"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48132",
+        "quantity": "6",
+        "unit_price": "82.15",
+        "amount": "492.90"
+      },
+      {
+        "description": "Desk organiser, bamboo, DN 48133",
+        "quantity": "9",
+        "unit_price": "21.35",
+        "amount": "192.15"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 48134",
+        "quantity": "19",
+        "unit_price": "15.10",
+        "amount": "286.90"
+      },
+      {
+        "description": "Toner cartridge, cyan, DN 48135",
+        "quantity": "8",
+        "unit_price": "67.94",
+        "amount": "543.52"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 48136",
+        "quantity": "11",
+        "unit_price": "4.26",
+        "amount": "46.86"
+      },
+      {
+        "description": "Toner cartridge, cyan, DN 48137",
+        "quantity": "8",
+        "unit_price": "67.94",
+        "amount": "543.52"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48138",
+        "quantity": "13",
+        "unit_price": "6.14",
+        "amount": "79.82"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48139",
+        "quantity": "14",
+        "unit_price": "22.17",
+        "amount": "310.38"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 48140",
+        "quantity": "35",
+        "unit_price": "32.42",
+        "amount": "1134.70"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 48141",
+        "quantity": "14",
+        "unit_price": "29.47",
+        "amount": "412.58"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "po_mismatch",
+      "detail": "line 35 unit price 32.42, PO says 29.47"
+    }
+  ]
+}

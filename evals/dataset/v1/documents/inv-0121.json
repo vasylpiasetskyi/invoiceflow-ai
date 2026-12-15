@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0121",
+  "layout": "european",
+  "supplier_id": "sup-12",
+  "tax_rate": "9",
+  "invoice": {
+    "supplier_name": "Velloway IT Equipment B.V.",
+    "supplier_tax_id": "NL027868387B38",
+    "invoice_number": "SI-00588",
+    "invoice_date": "2026-04-02",
+    "due_date": "2026-05-17",
+    "currency": "EUR",
+    "po_number": "PO-2026-07157",
+    "subtotal": "2030.58",
+    "tax": "182.75",
+    "total": "2213.33",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "9",
+        "unit_price": "225.62",
+        "amount": "2030.58"
+      }
+    ]
+  },
+  "problems": []
+}

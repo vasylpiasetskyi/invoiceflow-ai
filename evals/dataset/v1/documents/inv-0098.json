@@ -1,0 +1,92 @@
+{
+  "doc_id": "inv-0098",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": null,
+    "invoice_date": "2026-04-05",
+    "due_date": "2026-06-04",
+    "currency": "EUR",
+    "po_number": "PO-2026-07134",
+    "subtotal": "9386.85",
+    "tax": "1267.22",
+    "total": "10654.07",
+    "line_items": [
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "59",
+        "unit_price": "7.42",
+        "amount": "437.78"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "14",
+        "unit_price": "85.04",
+        "amount": "1190.56"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "3",
+        "unit_price": "245.03",
+        "amount": "735.09"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "6",
+        "unit_price": "245.52",
+        "amount": "1473.12"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "9",
+        "unit_price": "109.12",
+        "amount": "982.08"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "15",
+        "unit_price": "111.51",
+        "amount": "1672.65"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "3",
+        "unit_price": "112.24",
+        "amount": "336.72"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "3",
+        "unit_price": "240.70",
+        "amount": "722.10"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "33",
+        "unit_price": "5.19",
+        "amount": "171.27"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "4",
+        "unit_price": "402.48",
+        "amount": "1609.92"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "2",
+        "unit_price": "27.78",
+        "amount": "55.56"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "missing_field",
+      "detail": "invoice_number is not on the document"
+    }
+  ]
+}

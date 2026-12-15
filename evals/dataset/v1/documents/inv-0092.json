@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0092",
+  "layout": "classic",
+  "supplier_id": "sup-01",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Marrowgate Office Supplies Ltd",
+    "supplier_tax_id": "GB706690743",
+    "invoice_number": "INV-2026-4540",
+    "invoice_date": "2026-04-05",
+    "due_date": "2026-04-19",
+    "currency": "GBP",
+    "po_number": "PO-2026-07128",
+    "subtotal": "70.57",
+    "tax": "14.11",
+    "total": "84.68",
+    "line_items": [
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "3",
+        "unit_price": "13.06",
+        "amount": "39.18"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "1",
+        "unit_price": "31.39",
+        "amount": "31.39"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,201 @@
+{
+  "doc_id": "inv-0003",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03022",
+    "invoice_date": "2026-03-29",
+    "due_date": "2026-05-28",
+    "currency": "EUR",
+    "po_number": "PO-2026-07043",
+    "subtotal": "28777.41",
+    "tax": "6618.80",
+    "total": "35396.21",
+    "line_items": [
+      {
+        "description": "USB-C docking station, single display, DN 20106",
+        "quantity": "12",
+        "unit_price": "233.98",
+        "amount": "2807.76"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 20107",
+        "quantity": "6",
+        "unit_price": "233.98",
+        "amount": "1403.88"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 20108",
+        "quantity": "10",
+        "unit_price": "233.98",
+        "amount": "2339.80"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 20109",
+        "quantity": "22",
+        "unit_price": "11.71",
+        "amount": "257.62"
+      },
+      {
+        "description": "Keyboard and mouse set, wired, DN 20110",
+        "quantity": "19",
+        "unit_price": "79.07",
+        "amount": "1502.33"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m, DN 20111",
+        "quantity": "21",
+        "unit_price": "7.64",
+        "amount": "160.44"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 20112",
+        "quantity": "22",
+        "unit_price": "11.71",
+        "amount": "257.62"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 20113",
+        "quantity": "3",
+        "unit_price": "67.12",
+        "amount": "201.36"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 20114",
+        "quantity": "5",
+        "unit_price": "233.98",
+        "amount": "1169.90"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 20115",
+        "quantity": "7",
+        "unit_price": "219.66",
+        "amount": "1537.62"
+      },
+      {
+        "description": "Network switch, 8 ports, DN 20116",
+        "quantity": "4",
+        "unit_price": "281.95",
+        "amount": "1127.80"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m, DN 20117",
+        "quantity": "27",
+        "unit_price": "7.64",
+        "amount": "206.28"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 20118",
+        "quantity": "83",
+        "unit_price": "4.75",
+        "amount": "394.25"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 20119",
+        "quantity": "16",
+        "unit_price": "11.71",
+        "amount": "187.36"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 20120",
+        "quantity": "2",
+        "unit_price": "67.12",
+        "amount": "134.24"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 20121",
+        "quantity": "4",
+        "unit_price": "229.06",
+        "amount": "916.24"
+      },
+      {
+        "description": "Network switch, 8 ports, DN 20122",
+        "quantity": "1",
+        "unit_price": "281.95",
+        "amount": "281.95"
+      },
+      {
+        "description": "Headset, stereo, DN 20123",
+        "quantity": "3",
+        "unit_price": "119.59",
+        "amount": "358.77"
+      },
+      {
+        "description": "Headset, stereo, DN 20124",
+        "quantity": "9",
+        "unit_price": "119.59",
+        "amount": "1076.31"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 20125",
+        "quantity": "6",
+        "unit_price": "219.66",
+        "amount": "1317.96"
+      },
+      {
+        "description": "Keyboard and mouse set, wired, DN 20126",
+        "quantity": "17",
+        "unit_price": "79.07",
+        "amount": "1344.19"
+      },
+      {
+        "description": "Network switch, 8 ports, DN 20127",
+        "quantity": "4",
+        "unit_price": "281.95",
+        "amount": "1127.80"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 20128",
+        "quantity": "11",
+        "unit_price": "187.99",
+        "amount": "2067.89"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 20129",
+        "quantity": "86",
+        "unit_price": "11.71",
+        "amount": "1007.06"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 20130",
+        "quantity": "12",
+        "unit_price": "219.66",
+        "amount": "2635.92"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 20131",
+        "quantity": "33",
+        "unit_price": "4.75",
+        "amount": "156.75"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 20132",
+        "quantity": "2",
+        "unit_price": "229.06",
+        "amount": "458.12"
+      },
+      {
+        "description": "Laptop stand, adjustable, DN 20133",
+        "quantity": "11",
+        "unit_price": "59.13",
+        "amount": "650.43"
+      },
+      {
+        "description": "Laptop stand, fixed, DN 20134",
+        "quantity": "16",
+        "unit_price": "26.54",
+        "amount": "424.64"
+      },
+      {
+        "description": "Keyboard and mouse set, wired, DN 20135",
+        "quantity": "16",
+        "unit_price": "79.07",
+        "amount": "1265.12"
+      }
+    ]
+  },
+  "problems": []
+}

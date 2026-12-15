@@ -1,0 +1,68 @@
+{
+  "doc_id": "inv-0147",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": "81-2865707",
+    "invoice_number": "2026/1490",
+    "invoice_date": "2026-01-09",
+    "due_date": "2026-03-10",
+    "currency": "USD",
+    "po_number": "PO-2026-07180",
+    "subtotal": "10851.73",
+    "tax": "0.00",
+    "total": "10861.73",
+    "line_items": [
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "321.58",
+        "amount": "643.16"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "550.19",
+        "amount": "550.19"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "14",
+        "unit_price": "83.03",
+        "amount": "1162.42"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "3",
+        "unit_price": "195.54",
+        "amount": "586.62"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "40",
+        "unit_price": "85.00",
+        "amount": "3400.00"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "18",
+        "unit_price": "203.08",
+        "amount": "3655.44"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "853.90",
+        "amount": "853.90"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "wrong_total",
+      "detail": "total 10861.73 is not subtotal + tax 10851.73"
+    }
+  ]
+}

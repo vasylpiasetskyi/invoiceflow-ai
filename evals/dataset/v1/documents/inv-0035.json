@@ -1,0 +1,44 @@
+{
+  "doc_id": "inv-0035",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03023",
+    "invoice_date": "2026-04-12",
+    "due_date": "2026-06-11",
+    "currency": "EUR",
+    "po_number": "PO-2026-07052",
+    "subtotal": "800.95",
+    "tax": "184.22",
+    "total": "985.17",
+    "line_items": [
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "1",
+        "unit_price": "189.41",
+        "amount": "189.41"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "17",
+        "unit_price": "26.18",
+        "amount": "445.06"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "2",
+        "unit_price": "83.24",
+        "amount": "166.48"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "duplicate",
+      "detail": "same supplier and invoice number as inv-0012"
+    }
+  ]
+}

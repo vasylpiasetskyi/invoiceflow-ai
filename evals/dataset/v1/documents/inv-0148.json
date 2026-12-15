@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0148",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4902",
+    "invoice_date": "2026-06-15",
+    "due_date": "2026-07-15",
+    "currency": "EUR",
+    "po_number": "PO-2026-07181",
+    "subtotal": "1554.88",
+    "tax": "357.62",
+    "total": "1912.50",
+    "line_items": [
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "4",
+        "unit_price": "60.98",
+        "amount": "243.92"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "9",
+        "unit_price": "72.50",
+        "amount": "652.50"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "22",
+        "unit_price": "29.93",
+        "amount": "658.46"
+      }
+    ]
+  },
+  "problems": []
+}

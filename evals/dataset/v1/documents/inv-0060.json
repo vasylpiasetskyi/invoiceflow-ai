@@ -1,0 +1,75 @@
+{
+  "doc_id": "inv-0060",
+  "layout": "modern",
+  "supplier_id": "sup-02",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Wrenfield IT Equipment Ltd",
+    "supplier_tax_id": "GB063608377",
+    "invoice_number": "SI-02476",
+    "invoice_date": "2026-04-28",
+    "due_date": "2026-05-28",
+    "currency": "GBP",
+    "po_number": "PO-2026-07098",
+    "subtotal": "8657.63",
+    "tax": "1731.53",
+    "total": "10389.16",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "5",
+        "unit_price": "240.41",
+        "amount": "1202.05"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "8",
+        "unit_price": "244.69",
+        "amount": "1957.52"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "7",
+        "unit_price": "54.07",
+        "amount": "378.49"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "2",
+        "unit_price": "34.40",
+        "amount": "68.80"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "51",
+        "unit_price": "9.01",
+        "amount": "459.51"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "8",
+        "unit_price": "132.61",
+        "amount": "1060.88"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "3",
+        "unit_price": "444.51",
+        "amount": "1333.53"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "15",
+        "unit_price": "122.94",
+        "amount": "1844.10"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "83",
+        "unit_price": "4.25",
+        "amount": "352.75"
+      }
+    ]
+  },
+  "problems": []
+}

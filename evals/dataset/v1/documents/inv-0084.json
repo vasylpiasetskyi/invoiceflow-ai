@@ -1,0 +1,44 @@
+{
+  "doc_id": "inv-0084",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4890",
+    "invoice_date": "2026-02-03",
+    "due_date": "2026-03-05",
+    "currency": "EUR",
+    "po_number": "PO-2026-07072",
+    "subtotal": "410.40",
+    "tax": "94.39",
+    "total": "504.79",
+    "line_items": [
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "1",
+        "unit_price": "66.05",
+        "amount": "66.05"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "20",
+        "unit_price": "3.57",
+        "amount": "71.40"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "5",
+        "unit_price": "54.59",
+        "amount": "272.95"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "duplicate",
+      "detail": "same supplier and invoice number as inv-0033"
+    }
+  ]
+}

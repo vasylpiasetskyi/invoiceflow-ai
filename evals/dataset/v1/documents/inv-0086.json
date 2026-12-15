@@ -1,0 +1,236 @@
+{
+  "doc_id": "inv-0086",
+  "layout": "modern",
+  "supplier_id": "sup-02",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Wrenfield IT Equipment Ltd",
+    "supplier_tax_id": "GB063608377",
+    "invoice_number": "SI-02480",
+    "invoice_date": "2026-03-28",
+    "due_date": "2026-04-27",
+    "currency": "GBP",
+    "po_number": "PO-2026-07122",
+    "subtotal": "28906.28",
+    "tax": "5781.26",
+    "total": "34787.54",
+    "line_items": [
+      {
+        "description": "Laptop stand, fixed, DN 18065",
+        "quantity": "4",
+        "unit_price": "52.88",
+        "amount": "211.52"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 18066",
+        "quantity": "8",
+        "unit_price": "227.26",
+        "amount": "1818.08"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18067",
+        "quantity": "19",
+        "unit_price": "65.76",
+        "amount": "1249.44"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 18068",
+        "quantity": "2",
+        "unit_price": "346.39",
+        "amount": "692.78"
+      },
+      {
+        "description": "Headset, mono, DN 18069",
+        "quantity": "7",
+        "unit_price": "93.33",
+        "amount": "653.31"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 18070",
+        "quantity": "22",
+        "unit_price": "8.55",
+        "amount": "188.10"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 18071",
+        "quantity": "6",
+        "unit_price": "180.82",
+        "amount": "1084.92"
+      },
+      {
+        "description": "Headset, mono, DN 18072",
+        "quantity": "10",
+        "unit_price": "93.33",
+        "amount": "933.30"
+      },
+      {
+        "description": "Headset, stereo, DN 18073",
+        "quantity": "13",
+        "unit_price": "74.17",
+        "amount": "964.21"
+      },
+      {
+        "description": "Headset, mono, DN 18074",
+        "quantity": "12",
+        "unit_price": "93.33",
+        "amount": "1119.96"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18075",
+        "quantity": "11",
+        "unit_price": "65.76",
+        "amount": "723.36"
+      },
+      {
+        "description": "Headset, stereo, DN 18076",
+        "quantity": "10",
+        "unit_price": "74.17",
+        "amount": "741.70"
+      },
+      {
+        "description": "Laptop stand, fixed, DN 18077",
+        "quantity": "5",
+        "unit_price": "52.88",
+        "amount": "264.40"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 18078",
+        "quantity": "7",
+        "unit_price": "4.98",
+        "amount": "34.86"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 18079",
+        "quantity": "6",
+        "unit_price": "227.26",
+        "amount": "1363.56"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 18080",
+        "quantity": "2",
+        "unit_price": "163.79",
+        "amount": "327.58"
+      },
+      {
+        "description": "Headset, stereo, DN 18081",
+        "quantity": "4",
+        "unit_price": "74.17",
+        "amount": "296.68"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18082",
+        "quantity": "8",
+        "unit_price": "65.76",
+        "amount": "526.08"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 18083",
+        "quantity": "93",
+        "unit_price": "4.98",
+        "amount": "463.14"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 18084",
+        "quantity": "4",
+        "unit_price": "346.39",
+        "amount": "1385.56"
+      },
+      {
+        "description": "Headset, mono, DN 18085",
+        "quantity": "10",
+        "unit_price": "93.33",
+        "amount": "933.30"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 18086",
+        "quantity": "8",
+        "unit_price": "180.82",
+        "amount": "1446.56"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 18087",
+        "quantity": "9",
+        "unit_price": "8.55",
+        "amount": "76.95"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18088",
+        "quantity": "3",
+        "unit_price": "65.76",
+        "amount": "197.28"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 18089",
+        "quantity": "3",
+        "unit_price": "180.82",
+        "amount": "542.46"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 18090",
+        "quantity": "73",
+        "unit_price": "8.55",
+        "amount": "624.15"
+      },
+      {
+        "description": "Monitor 27 inch, 4K, DN 18091",
+        "quantity": "8",
+        "unit_price": "233.98",
+        "amount": "1871.84"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 18092",
+        "quantity": "10",
+        "unit_price": "227.26",
+        "amount": "2272.60"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18093",
+        "quantity": "5",
+        "unit_price": "65.76",
+        "amount": "328.80"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 18094",
+        "quantity": "31",
+        "unit_price": "4.98",
+        "amount": "154.38"
+      },
+      {
+        "description": "Headset, stereo, DN 18095",
+        "quantity": "6",
+        "unit_price": "74.17",
+        "amount": "445.02"
+      },
+      {
+        "description": "Monitor 27 inch, 4K, DN 18096",
+        "quantity": "12",
+        "unit_price": "233.98",
+        "amount": "2807.76"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 18097",
+        "quantity": "22",
+        "unit_price": "4.98",
+        "amount": "109.56"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 18098",
+        "quantity": "40",
+        "unit_price": "8.55",
+        "amount": "342.00"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 18099",
+        "quantity": "12",
+        "unit_price": "142.59",
+        "amount": "1711.08"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "wrong_total",
+      "detail": "total 34787.54 is not subtotal + tax 34687.54"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "doc_id": "inv-0005",
+  "layout": "classic",
+  "supplier_id": "sup-01",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Marrowgate Office Supplies Ltd",
+    "supplier_tax_id": "GB706690743",
+    "invoice_number": "INV-2026-4535",
+    "invoice_date": "2026-06-09",
+    "due_date": "2026-06-23",
+    "currency": "GBP",
+    "po_number": "PO-2026-07045",
+    "subtotal": "3701.11",
+    "tax": "740.22",
+    "total": "4441.33",
+    "line_items": [
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "28",
+        "unit_price": "8.32",
+        "amount": "232.96"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "4",
+        "unit_price": "58.50",
+        "amount": "234.00"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "14",
+        "unit_price": "10.66",
+        "amount": "149.24"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "7",
+        "unit_price": "87.94",
+        "amount": "615.58"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "14",
+        "unit_price": "6.92",
+        "amount": "96.88"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "7",
+        "unit_price": "111.18",
+        "amount": "778.26"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "6",
+        "unit_price": "17.22",
+        "amount": "103.32"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "21",
+        "unit_price": "30.87",
+        "amount": "648.27"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "15",
+        "unit_price": "7.03",
+        "amount": "105.45"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "3",
+        "unit_price": "66.91",
+        "amount": "200.73"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "20",
+        "unit_price": "5.85",
+        "amount": "117.00"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "30",
+        "unit_price": "8.91",
+        "amount": "267.30"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "16",
+        "unit_price": "6.42",
+        "amount": "102.72"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "4",
+        "unit_price": "12.35",
+        "amount": "49.40"
+      }
+    ]
+  },
+  "problems": []
+}

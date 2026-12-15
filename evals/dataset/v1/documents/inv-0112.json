@@ -1,0 +1,75 @@
+{
+  "doc_id": "inv-0112",
+  "layout": "european",
+  "supplier_id": "sup-09",
+  "tax_rate": "7",
+  "invoice": {
+    "supplier_name": "Corrisand Cleaning GmbH",
+    "supplier_tax_id": "DE218401107",
+    "invoice_number": "1617",
+    "invoice_date": "2026-02-12",
+    "due_date": "2026-02-26",
+    "currency": "EUR",
+    "po_number": "PO-2026-07148",
+    "subtotal": "5588.92",
+    "tax": "391.22",
+    "total": "5980.14",
+    "line_items": [
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "9.5",
+        "unit_price": "49.19",
+        "amount": "467.31"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "69.5",
+        "unit_price": "26.41",
+        "amount": "1835.50"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "6",
+        "unit_price": "168.56",
+        "amount": "1011.36"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "14",
+        "unit_price": "34.58",
+        "amount": "484.12"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "19",
+        "unit_price": "24.17",
+        "amount": "459.23"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "8",
+        "unit_price": "10.29",
+        "amount": "82.32"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "161.64",
+        "amount": "323.28"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "230.72",
+        "amount": "461.44"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "13",
+        "unit_price": "35.72",
+        "amount": "464.36"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,81 @@
+{
+  "doc_id": "inv-0078",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004919",
+    "invoice_date": "2026-05-16",
+    "due_date": "2026-06-30",
+    "currency": "GBP",
+    "po_number": "PO-2026-07115",
+    "subtotal": "4214.12",
+    "tax": "842.82",
+    "total": "5056.94",
+    "line_items": [
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "22",
+        "unit_price": "13.73",
+        "amount": "302.06"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "188",
+        "unit_price": "5.67",
+        "amount": "1065.96"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "2",
+        "unit_price": "79.78",
+        "amount": "159.56"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "3",
+        "unit_price": "144.45",
+        "amount": "433.35"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "15",
+        "unit_price": "27.06",
+        "amount": "405.90"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "19.03",
+        "amount": "19.03"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "10",
+        "unit_price": "84.17",
+        "amount": "841.70"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "11",
+        "unit_price": "41.51",
+        "amount": "456.61"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "3",
+        "unit_price": "26.75",
+        "amount": "80.25"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "5",
+        "unit_price": "89.94",
+        "amount": "449.70"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0030",
+  "layout": "european",
+  "supplier_id": "sup-11",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Sorrelby Office Supplies B.V.",
+    "supplier_tax_id": "NL046563414B83",
+    "invoice_number": "SI-01301",
+    "invoice_date": "2026-01-19",
+    "due_date": "2026-02-02",
+    "currency": "EUR",
+    "po_number": "PO-2026-07069",
+    "subtotal": "1218.53",
+    "tax": "255.89",
+    "total": "1474.42",
+    "line_items": [
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "3",
+        "unit_price": "29.80",
+        "amount": "89.40"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "3",
+        "unit_price": "67.49",
+        "amount": "202.47"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "9",
+        "unit_price": "5.38",
+        "amount": "48.42"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "13",
+        "unit_price": "32.46",
+        "amount": "421.98"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "7",
+        "unit_price": "65.18",
+        "amount": "456.26"
+      }
+    ]
+  },
+  "problems": []
+}

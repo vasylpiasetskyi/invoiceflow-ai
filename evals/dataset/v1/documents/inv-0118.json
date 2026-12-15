@@ -1,0 +1,110 @@
+{
+  "doc_id": "inv-0118",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": "81-2865707",
+    "invoice_number": "2026/1488",
+    "invoice_date": "2026-05-17",
+    "due_date": "2026-07-16",
+    "currency": "USD",
+    "po_number": "PO-2026-07154",
+    "subtotal": "35810.79",
+    "tax": "3178.21",
+    "total": "38989.00",
+    "line_items": [
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "3",
+        "unit_price": "324.82",
+        "amount": "974.46"
+      },
+      {
+        "description": "Workshop facilitation, days, on site",
+        "quantity": "4",
+        "unit_price": "812.33",
+        "amount": "3249.32"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "69.5",
+        "unit_price": "196.08",
+        "amount": "13627.56"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "2",
+        "unit_price": "155.10",
+        "amount": "310.20"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "1012.12",
+        "amount": "1012.12"
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": "3",
+        "unit_price": "1116.91",
+        "amount": "3350.73"
+      },
+      {
+        "description": "Training session, full day",
+        "quantity": "2",
+        "unit_price": "1469.10",
+        "amount": "2938.20"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "382.79",
+        "amount": "765.58"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "36.5",
+        "unit_price": "111.33",
+        "amount": "4063.55"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "675.11",
+        "amount": "675.11"
+      },
+      {
+        "description": "Requirements workshop, follow-up",
+        "quantity": "1",
+        "unit_price": "770.65",
+        "amount": "770.65"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "3",
+        "unit_price": "131.30",
+        "amount": "393.90"
+      },
+      {
+        "description": "Process review report, draft",
+        "quantity": "1",
+        "unit_price": "930.86",
+        "amount": "930.86"
+      },
+      {
+        "description": "Consulting, hours, junior",
+        "quantity": "18.5",
+        "unit_price": "148.57",
+        "amount": "2748.55"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "po_mismatch",
+      "detail": "line 3 quantity 69.5, PO says 57.5"
+    }
+  ]
+}

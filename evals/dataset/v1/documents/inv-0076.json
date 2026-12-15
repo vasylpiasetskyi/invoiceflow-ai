@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0076",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03028",
+    "invoice_date": "2026-02-21",
+    "due_date": "2026-04-22",
+    "currency": "EUR",
+    "po_number": "PO-2026-07113",
+    "subtotal": "8116.63",
+    "tax": "1866.82",
+    "total": "9983.45",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "11",
+        "unit_price": "296.65",
+        "amount": "3263.15"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "6",
+        "unit_price": "299.95",
+        "amount": "1799.70"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "48",
+        "unit_price": "8.19",
+        "amount": "393.12"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "11",
+        "unit_price": "206.42",
+        "amount": "2270.62"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "1",
+        "unit_price": "390.04",
+        "amount": "390.04"
+      }
+    ]
+  },
+  "problems": []
+}

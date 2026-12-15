@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv-0020",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "148",
+    "invoice_date": "2026-01-29",
+    "due_date": "2026-03-15",
+    "currency": "USD",
+    "po_number": "PO-2026-07059",
+    "subtotal": "1689.81",
+    "tax": "149.97",
+    "total": "1839.78",
+    "line_items": [
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "6",
+        "unit_price": "69.61",
+        "amount": "417.66"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "12",
+        "unit_price": "22.92",
+        "amount": "275.04"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "18",
+        "unit_price": "24.42",
+        "amount": "439.56"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "21",
+        "unit_price": "26.55",
+        "amount": "557.55"
+      }
+    ]
+  },
+  "problems": []
+}

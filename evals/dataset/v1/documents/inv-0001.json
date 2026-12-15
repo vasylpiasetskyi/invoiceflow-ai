@@ -1,0 +1,93 @@
+{
+  "doc_id": "inv-0001",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004913",
+    "invoice_date": "2026-01-21",
+    "due_date": "2026-03-07",
+    "currency": "GBP",
+    "po_number": "PO-2026-07041",
+    "subtotal": "6869.38",
+    "tax": "1373.88",
+    "total": "8243.26",
+    "line_items": [
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "10",
+        "unit_price": "64.36",
+        "amount": "643.60"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "183",
+        "unit_price": "3.06",
+        "amount": "559.98"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "8",
+        "unit_price": "135.35",
+        "amount": "1082.80"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "13",
+        "unit_price": "28.31",
+        "amount": "368.03"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "10",
+        "unit_price": "32.18",
+        "amount": "321.80"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "44.52",
+        "amount": "44.52"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "177",
+        "unit_price": "2.41",
+        "amount": "426.57"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "2",
+        "unit_price": "107.17",
+        "amount": "214.34"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "91",
+        "unit_price": "6.87",
+        "amount": "625.17"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "26",
+        "unit_price": "19.32",
+        "amount": "502.32"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "158",
+        "unit_price": "11.71",
+        "amount": "1850.18"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "3",
+        "unit_price": "76.69",
+        "amount": "230.07"
+      }
+    ]
+  },
+  "problems": []
+}

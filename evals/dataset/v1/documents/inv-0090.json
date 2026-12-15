@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0090",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3700",
+    "invoice_date": "2026-02-07",
+    "due_date": "2026-03-24",
+    "currency": "USD",
+    "po_number": "PO-2026-07126",
+    "subtotal": "2088.57",
+    "tax": "0.00",
+    "total": "2088.57",
+    "line_items": [
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "79",
+        "unit_price": "23.09",
+        "amount": "1824.11"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "14",
+        "unit_price": "18.89",
+        "amount": "264.46"
+      }
+    ]
+  },
+  "problems": []
+}

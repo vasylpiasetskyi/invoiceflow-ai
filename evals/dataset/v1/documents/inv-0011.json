@@ -1,0 +1,207 @@
+{
+  "doc_id": "inv-0011",
+  "layout": "european",
+  "supplier_id": "sup-12",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Velloway IT Equipment B.V.",
+    "supplier_tax_id": "NL027868387B38",
+    "invoice_number": "SI-00581",
+    "invoice_date": "2026-03-09",
+    "due_date": "2026-04-23",
+    "currency": "EUR",
+    "po_number": "PO-2026-07051",
+    "subtotal": "21692.66",
+    "tax": "4555.46",
+    "total": "26248.12",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, 4K, DN 45270",
+        "quantity": "5",
+        "unit_price": "380.92",
+        "amount": "1904.60"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m, DN 45271",
+        "quantity": "64",
+        "unit_price": "7.52",
+        "amount": "481.28"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 45272",
+        "quantity": "75",
+        "unit_price": "6.50",
+        "amount": "487.50"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 45273",
+        "quantity": "4",
+        "unit_price": "239.94",
+        "amount": "959.76"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 45274",
+        "quantity": "2",
+        "unit_price": "239.94",
+        "amount": "479.88"
+      },
+      {
+        "description": "Headset, mono, DN 45275",
+        "quantity": "8",
+        "unit_price": "59.34",
+        "amount": "474.72"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 45276",
+        "quantity": "12",
+        "unit_price": "146.58",
+        "amount": "1758.96"
+      },
+      {
+        "description": "Headset, stereo, DN 45277",
+        "quantity": "5",
+        "unit_price": "55.60",
+        "amount": "278.00"
+      },
+      {
+        "description": "Laptop stand, adjustable, DN 45278",
+        "quantity": "11",
+        "unit_price": "43.19",
+        "amount": "475.09"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 45279",
+        "quantity": "8",
+        "unit_price": "146.58",
+        "amount": "1172.64"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 45280",
+        "quantity": "80",
+        "unit_price": "7.09",
+        "amount": "567.20"
+      },
+      {
+        "description": "Headset, mono, DN 45281",
+        "quantity": "2",
+        "unit_price": "59.34",
+        "amount": "118.68"
+      },
+      {
+        "description": "Laptop stand, adjustable, DN 45282",
+        "quantity": "7",
+        "unit_price": "43.19",
+        "amount": "302.33"
+      },
+      {
+        "description": "Keyboard and mouse set, wired, DN 45283",
+        "quantity": "3",
+        "unit_price": "54.10",
+        "amount": "162.30"
+      },
+      {
+        "description": "Laptop stand, fixed, DN 45284",
+        "quantity": "2",
+        "unit_price": "65.55",
+        "amount": "131.10"
+      },
+      {
+        "description": "Monitor 27 inch, 4K, DN 45285",
+        "quantity": "1",
+        "unit_price": "380.92",
+        "amount": "380.92"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 45286",
+        "quantity": "1",
+        "unit_price": "237.39",
+        "amount": "237.39"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 45287",
+        "quantity": "4",
+        "unit_price": "307.65",
+        "amount": "1230.60"
+      },
+      {
+        "description": "Monitor 27 inch, 4K, DN 45288",
+        "quantity": "6",
+        "unit_price": "380.92",
+        "amount": "2285.52"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 45289",
+        "quantity": "7",
+        "unit_price": "237.39",
+        "amount": "1661.73"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 45290",
+        "quantity": "19",
+        "unit_price": "48.81",
+        "amount": "927.39"
+      },
+      {
+        "description": "Headset, mono, DN 45291",
+        "quantity": "5",
+        "unit_price": "59.34",
+        "amount": "296.70"
+      },
+      {
+        "description": "Headset, stereo, DN 45292",
+        "quantity": "15",
+        "unit_price": "55.60",
+        "amount": "834.00"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 45293",
+        "quantity": "4",
+        "unit_price": "255.92",
+        "amount": "1023.68"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 45294",
+        "quantity": "56",
+        "unit_price": "7.09",
+        "amount": "397.04"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 45295",
+        "quantity": "3",
+        "unit_price": "255.92",
+        "amount": "767.76"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 45296",
+        "quantity": "87",
+        "unit_price": "7.09",
+        "amount": "616.83"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 45297",
+        "quantity": "2",
+        "unit_price": "307.65",
+        "amount": "615.30"
+      },
+      {
+        "description": "Laptop stand, adjustable, DN 45298",
+        "quantity": "1",
+        "unit_price": "43.19",
+        "amount": "43.19"
+      },
+      {
+        "description": "Network switch, 8 ports, DN 45299",
+        "quantity": "1",
+        "unit_price": "214.49",
+        "amount": "214.49"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m, DN 45300",
+        "quantity": "54",
+        "unit_price": "7.52",
+        "amount": "406.08"
+      }
+    ]
+  },
+  "problems": []
+}

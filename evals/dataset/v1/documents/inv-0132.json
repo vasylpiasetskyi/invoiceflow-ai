@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0132",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3705",
+    "invoice_date": "2026-01-18",
+    "due_date": "2026-03-04",
+    "currency": "USD",
+    "po_number": "PO-2026-07167",
+    "subtotal": "1415.54",
+    "tax": "88.47",
+    "total": "1504.01",
+    "line_items": [
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "1",
+        "unit_price": "97.58",
+        "amount": "97.58"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "16",
+        "unit_price": "13.95",
+        "amount": "223.20"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "17",
+        "unit_price": "30.40",
+        "amount": "516.80"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "233.71",
+        "amount": "233.71"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "8.5",
+        "unit_price": "40.50",
+        "amount": "344.25"
+      }
+    ]
+  },
+  "problems": []
+}

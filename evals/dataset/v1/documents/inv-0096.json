@@ -1,0 +1,81 @@
+{
+  "doc_id": "inv-0096",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3701",
+    "invoice_date": "2026-03-12",
+    "due_date": "2026-04-26",
+    "currency": "USD",
+    "po_number": "PO-2026-07132",
+    "subtotal": "5546.13",
+    "tax": "0.00",
+    "total": "5546.13",
+    "line_items": [
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "3",
+        "unit_price": "33.25",
+        "amount": "99.75"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "8",
+        "unit_price": "136.94",
+        "amount": "1095.52"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "10",
+        "unit_price": "15.67",
+        "amount": "156.70"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "2",
+        "unit_price": "52.19",
+        "amount": "104.38"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "241.66",
+        "amount": "483.32"
+      },
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "68",
+        "unit_price": "27.12",
+        "amount": "1844.16"
+      },
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "13",
+        "unit_price": "30.59",
+        "amount": "397.67"
+      },
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "1",
+        "unit_price": "26.25",
+        "amount": "26.25"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "372.19",
+        "amount": "744.38"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "18",
+        "unit_price": "33.00",
+        "amount": "594.00"
+      }
+    ]
+  },
+  "problems": []
+}

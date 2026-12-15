@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv-0129",
+  "layout": "european",
+  "supplier_id": "sup-11",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Sorrelby Office Supplies B.V.",
+    "supplier_tax_id": "NL046563414B83",
+    "invoice_number": "SI-01306",
+    "invoice_date": "2026-05-02",
+    "due_date": "2026-05-16",
+    "currency": "EUR",
+    "po_number": "PO-2026-07164",
+    "subtotal": "678.94",
+    "tax": "142.58",
+    "total": "821.52",
+    "line_items": [
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "1",
+        "unit_price": "13.97",
+        "amount": "13.97"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "6",
+        "unit_price": "55.29",
+        "amount": "331.74"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "23",
+        "unit_price": "10.21",
+        "amount": "234.83"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "15",
+        "unit_price": "6.56",
+        "amount": "98.40"
+      }
+    ]
+  },
+  "problems": []
+}

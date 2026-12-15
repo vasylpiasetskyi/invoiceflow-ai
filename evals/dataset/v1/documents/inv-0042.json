@@ -1,0 +1,62 @@
+{
+  "doc_id": "inv-0042",
+  "layout": "european",
+  "supplier_id": "sup-11",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Sorrelby Office Supplies B.V.",
+    "supplier_tax_id": null,
+    "invoice_number": "SI-01302",
+    "invoice_date": "2026-06-22",
+    "due_date": "2026-07-06",
+    "currency": "EUR",
+    "po_number": "PO-2026-07080",
+    "subtotal": "1564.15",
+    "tax": "328.47",
+    "total": "1892.62",
+    "line_items": [
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "40",
+        "unit_price": "24.01",
+        "amount": "960.40"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "17",
+        "unit_price": "18.98",
+        "amount": "322.66"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "5",
+        "unit_price": "10.51",
+        "amount": "52.55"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "2",
+        "unit_price": "8.08",
+        "amount": "16.16"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "11",
+        "unit_price": "7.58",
+        "amount": "83.38"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "2",
+        "unit_price": "64.50",
+        "amount": "129.00"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "missing_field",
+      "detail": "supplier_tax_id is not on the document"
+    }
+  ]
+}

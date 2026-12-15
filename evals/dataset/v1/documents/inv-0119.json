@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0119",
+  "layout": "european",
+  "supplier_id": "sup-11",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Sorrelby Office Supplies B.V.",
+    "supplier_tax_id": "NL046563414B83",
+    "invoice_number": "SI-01304",
+    "invoice_date": "2026-05-10",
+    "due_date": "2026-05-24",
+    "currency": "EUR",
+    "po_number": "PO-2026-07155",
+    "subtotal": "40.56",
+    "tax": "8.52",
+    "total": "49.08",
+    "line_items": [
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "3",
+        "unit_price": "13.52",
+        "amount": "40.56"
+      }
+    ]
+  },
+  "problems": []
+}

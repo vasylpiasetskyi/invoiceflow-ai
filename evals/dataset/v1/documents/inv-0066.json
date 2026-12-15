@@ -1,0 +1,105 @@
+{
+  "doc_id": "inv-0066",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "160",
+    "invoice_date": "2026-05-19",
+    "due_date": "2026-07-03",
+    "currency": "USD",
+    "po_number": "PO-2026-07104",
+    "subtotal": "4859.13",
+    "tax": "303.70",
+    "total": "5162.83",
+    "line_items": [
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "9",
+        "unit_price": "95.94",
+        "amount": "863.46"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "6",
+        "unit_price": "57.45",
+        "amount": "344.70"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "17",
+        "unit_price": "13.37",
+        "amount": "227.29"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "8",
+        "unit_price": "21.25",
+        "amount": "170.00"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "11",
+        "unit_price": "19.37",
+        "amount": "213.07"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "39",
+        "unit_price": "18.02",
+        "amount": "702.78"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "4",
+        "unit_price": "8.14",
+        "amount": "32.56"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "19",
+        "unit_price": "6.27",
+        "amount": "119.13"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "21",
+        "unit_price": "22.19",
+        "amount": "465.99"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "19",
+        "unit_price": "21.49",
+        "amount": "408.31"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "9",
+        "unit_price": "100.31",
+        "amount": "902.79"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "9",
+        "unit_price": "7.49",
+        "amount": "67.41"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "7",
+        "unit_price": "47.55",
+        "amount": "332.85"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "1",
+        "unit_price": "8.79",
+        "amount": "8.79"
+      }
+    ]
+  },
+  "problems": []
+}

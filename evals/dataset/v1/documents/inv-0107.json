@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0107",
+  "layout": "european",
+  "supplier_id": "sup-11",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Sorrelby Office Supplies B.V.",
+    "supplier_tax_id": "NL046563414B83",
+    "invoice_number": "SI-01303",
+    "invoice_date": "2026-03-19",
+    "due_date": "2026-04-02",
+    "currency": "EUR",
+    "po_number": "PO-2026-07143",
+    "subtotal": "894.07",
+    "tax": "187.75",
+    "total": "1081.82",
+    "line_items": [
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "29",
+        "unit_price": "30.83",
+        "amount": "894.07"
+      }
+    ]
+  },
+  "problems": []
+}

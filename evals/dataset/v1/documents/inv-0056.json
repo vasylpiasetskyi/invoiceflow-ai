@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0056",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03026",
+    "invoice_date": "2026-04-16",
+    "due_date": "2026-06-15",
+    "currency": "EUR",
+    "po_number": "PO-2026-07094",
+    "subtotal": "869.70",
+    "tax": "117.41",
+    "total": "987.11",
+    "line_items": [
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "78",
+        "unit_price": "11.15",
+        "amount": "869.70"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0150",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "166",
+    "invoice_date": "2026-03-11",
+    "due_date": "2026-04-25",
+    "currency": "USD",
+    "po_number": "PO-2026-07183",
+    "subtotal": "429.10",
+    "tax": "38.08",
+    "total": "467.18",
+    "line_items": [
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "28",
+        "unit_price": "12.85",
+        "amount": "359.80"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "5",
+        "unit_price": "13.86",
+        "amount": "69.30"
+      }
+    ]
+  },
+  "problems": []
+}

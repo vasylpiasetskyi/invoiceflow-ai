@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0100",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3702",
+    "invoice_date": "2026-03-25",
+    "due_date": "2026-05-09",
+    "currency": "USD",
+    "po_number": "PO-2026-07136",
+    "subtotal": "1125.11",
+    "tax": "99.85",
+    "total": "1224.96",
+    "line_items": [
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "1",
+        "unit_price": "94.16",
+        "amount": "94.16"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "7",
+        "unit_price": "81.75",
+        "amount": "572.25"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "15",
+        "unit_price": "30.58",
+        "amount": "458.70"
+      }
+    ]
+  },
+  "problems": []
+}

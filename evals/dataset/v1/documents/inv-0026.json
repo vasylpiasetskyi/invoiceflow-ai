@@ -1,0 +1,32 @@
+{
+  "doc_id": "inv-0026",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": null,
+    "invoice_number": "2026/1483",
+    "invoice_date": "2026-02-11",
+    "due_date": "2026-04-12",
+    "currency": "USD",
+    "po_number": "PO-2026-07065",
+    "subtotal": "7925.26",
+    "tax": "0.00",
+    "total": "7925.26",
+    "line_items": [
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "56.5",
+        "unit_price": "140.27",
+        "amount": "7925.26"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "missing_field",
+      "detail": "supplier_tax_id is not on the document"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "doc_id": "inv-0124",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3703",
+    "invoice_date": "2026-04-03",
+    "due_date": "2026-05-18",
+    "currency": "USD",
+    "po_number": "PO-2026-07160",
+    "subtotal": "3436.10",
+    "tax": "0.00",
+    "total": "3436.10",
+    "line_items": [
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "11",
+        "unit_price": "46.05",
+        "amount": "506.55"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "6",
+        "unit_price": "24.09",
+        "amount": "144.54"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "1",
+        "unit_price": "155.64",
+        "amount": "155.64"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "25",
+        "unit_price": "36.29",
+        "amount": "907.25"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "18",
+        "unit_price": "10.99",
+        "amount": "197.82"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "20",
+        "unit_price": "32.34",
+        "amount": "646.80"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "8.5",
+        "unit_price": "46.63",
+        "amount": "396.36"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "6",
+        "unit_price": "80.19",
+        "amount": "481.14"
+      }
+    ]
+  },
+  "problems": []
+}

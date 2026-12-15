@@ -1,0 +1,105 @@
+{
+  "doc_id": "inv-0044",
+  "layout": "european",
+  "supplier_id": "sup-10",
+  "tax_rate": "19",
+  "invoice": {
+    "supplier_name": "Tarnwick Consulting GmbH",
+    "supplier_tax_id": "DE541224824",
+    "invoice_number": "SI-01036",
+    "invoice_date": "2026-02-13",
+    "due_date": "2026-04-14",
+    "currency": "EUR",
+    "po_number": "PO-2026-07082",
+    "subtotal": "30093.55",
+    "tax": "5717.77",
+    "total": "35811.32",
+    "line_items": [
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "724.44",
+        "amount": "724.44"
+      },
+      {
+        "description": "Consulting, hours, junior",
+        "quantity": "46.5",
+        "unit_price": "133.36",
+        "amount": "6201.24"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "5",
+        "unit_price": "699.68",
+        "amount": "3498.40"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "46",
+        "unit_price": "107.73",
+        "amount": "4955.58"
+      },
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "3",
+        "unit_price": "165.08",
+        "amount": "495.24"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "792.41",
+        "amount": "792.41"
+      },
+      {
+        "description": "Workshop facilitation, days, on site",
+        "quantity": "2",
+        "unit_price": "1367.23",
+        "amount": "2734.46"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "2",
+        "unit_price": "64.13",
+        "amount": "128.26"
+      },
+      {
+        "description": "Training session, full day",
+        "quantity": "4",
+        "unit_price": "1122.55",
+        "amount": "4490.20"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "9.5",
+        "unit_price": "87.76",
+        "amount": "833.72"
+      },
+      {
+        "description": "Requirements workshop, follow-up",
+        "quantity": "1",
+        "unit_price": "780.11",
+        "amount": "780.11"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "204.44",
+        "amount": "408.88"
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": "1",
+        "unit_price": "1491.23",
+        "amount": "1491.23"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "37.5",
+        "unit_price": "68.25",
+        "amount": "2559.38"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,62 @@
+{
+  "doc_id": "inv-0002",
+  "layout": "european",
+  "supplier_id": "sup-09",
+  "tax_rate": "7",
+  "invoice": {
+    "supplier_name": "Corrisand Cleaning GmbH",
+    "supplier_tax_id": "DE218401107",
+    "invoice_number": "1612",
+    "invoice_date": null,
+    "due_date": "2026-06-07",
+    "currency": "EUR",
+    "po_number": "PO-2026-07042",
+    "subtotal": "3344.87",
+    "tax": "234.14",
+    "total": "3579.01",
+    "line_items": [
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "2",
+        "unit_price": "99.93",
+        "amount": "199.86"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "1",
+        "unit_price": "34.45",
+        "amount": "34.45"
+      },
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "5",
+        "unit_price": "24.96",
+        "amount": "124.80"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "207.83",
+        "amount": "415.66"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "6",
+        "unit_price": "150.30",
+        "amount": "901.80"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "67",
+        "unit_price": "24.90",
+        "amount": "1668.30"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "missing_field",
+      "detail": "invoice_date is not on the document"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "doc_id": "inv-0089",
+  "layout": "classic",
+  "supplier_id": "sup-01",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Marrowgate Office Supplies Ltd",
+    "supplier_tax_id": "GB706690743",
+    "invoice_number": "INV-2026-4539",
+    "invoice_date": "2026-02-18",
+    "due_date": "2026-03-04",
+    "currency": "GBP",
+    "po_number": "PO-2026-07125",
+    "subtotal": "2409.27",
+    "tax": "481.85",
+    "total": "2891.12",
+    "line_items": [
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "24",
+        "unit_price": "26.49",
+        "amount": "635.76"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "10",
+        "unit_price": "23.00",
+        "amount": "230.00"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "2",
+        "unit_price": "11.99",
+        "amount": "23.98"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "12",
+        "unit_price": "7.82",
+        "amount": "93.84"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "2",
+        "unit_price": "48.87",
+        "amount": "97.74"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "27",
+        "unit_price": "6.59",
+        "amount": "177.93"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "4",
+        "unit_price": "82.23",
+        "amount": "328.92"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "2",
+        "unit_price": "55.58",
+        "amount": "111.16"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "7",
+        "unit_price": "101.42",
+        "amount": "709.94"
+      }
+    ]
+  },
+  "problems": []
+}

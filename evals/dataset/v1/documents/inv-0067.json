@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0067",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03027",
+    "invoice_date": "2026-05-10",
+    "due_date": "2026-07-09",
+    "currency": "EUR",
+    "po_number": "PO-2026-07105",
+    "subtotal": "455.61",
+    "tax": "104.79",
+    "total": "560.40",
+    "line_items": [
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "8",
+        "unit_price": "46.68",
+        "amount": "373.44"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "11",
+        "unit_price": "7.47",
+        "amount": "82.17"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,57 @@
+{
+  "doc_id": "inv-0048",
+  "layout": "european",
+  "supplier_id": "sup-12",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Velloway IT Equipment B.V.",
+    "supplier_tax_id": "NL027868387B38",
+    "invoice_number": "SI-00584",
+    "invoice_date": "2026-03-17",
+    "due_date": "2026-05-01",
+    "currency": "EUR",
+    "po_number": "PO-2026-07086",
+    "subtotal": "5556.15",
+    "tax": "1166.79",
+    "total": "6722.94",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "9",
+        "unit_price": "203.08",
+        "amount": "1827.72"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "8",
+        "unit_price": "155.01",
+        "amount": "1240.08"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "7",
+        "unit_price": "128.96",
+        "amount": "902.72"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "7",
+        "unit_price": "70.16",
+        "amount": "491.12"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "2",
+        "unit_price": "168.58",
+        "amount": "337.16"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "85",
+        "unit_price": "8.91",
+        "amount": "757.35"
+      }
+    ]
+  },
+  "problems": []
+}

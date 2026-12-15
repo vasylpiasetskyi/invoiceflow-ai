@@ -1,0 +1,99 @@
+{
+  "doc_id": "inv-0027",
+  "layout": "european",
+  "supplier_id": "sup-12",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Velloway IT Equipment B.V.",
+    "supplier_tax_id": "NL027868387B38",
+    "invoice_number": "SI-00583",
+    "invoice_date": "2026-03-12",
+    "due_date": "2026-04-26",
+    "currency": "EUR",
+    "po_number": "PO-2026-07066",
+    "subtotal": "6674.08",
+    "tax": "1401.56",
+    "total": "8075.64",
+    "line_items": [
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "2",
+        "unit_price": "119.88",
+        "amount": "239.76"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "5",
+        "unit_price": "3.65",
+        "amount": "18.25"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "3",
+        "unit_price": "35.60",
+        "amount": "106.80"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "7",
+        "unit_price": "73.77",
+        "amount": "516.39"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "20",
+        "unit_price": "47.25",
+        "amount": "945.00"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "11",
+        "unit_price": "5.34",
+        "amount": "58.74"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "18",
+        "unit_price": "37.14",
+        "amount": "668.52"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "7",
+        "unit_price": "33.45",
+        "amount": "234.15"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "9",
+        "unit_price": "172.97",
+        "amount": "1556.73"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "7",
+        "unit_price": "65.51",
+        "amount": "458.57"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "3",
+        "unit_price": "374.43",
+        "amount": "1123.29"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "1",
+        "unit_price": "124.84",
+        "amount": "124.84"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "88",
+        "unit_price": "7.08",
+        "amount": "623.04"
+      }
+    ]
+  },
+  "problems": []
+}

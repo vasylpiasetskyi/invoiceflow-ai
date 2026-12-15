@@ -1,0 +1,75 @@
+{
+  "doc_id": "inv-0141",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": "81-2865707",
+    "invoice_number": "2026/1489",
+    "invoice_date": "2026-03-13",
+    "due_date": "2026-05-12",
+    "currency": "USD",
+    "po_number": "PO-2026-07175",
+    "subtotal": "13945.45",
+    "tax": "871.59",
+    "total": "14817.04",
+    "line_items": [
+      {
+        "description": "Process review report, draft",
+        "quantity": "1",
+        "unit_price": "351.86",
+        "amount": "351.86"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "41.5",
+        "unit_price": "85.39",
+        "amount": "3543.69"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "3",
+        "unit_price": "1363.93",
+        "amount": "4091.79"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "569.67",
+        "amount": "569.67"
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": "1",
+        "unit_price": "865.46",
+        "amount": "865.46"
+      },
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "2",
+        "unit_price": "83.48",
+        "amount": "166.96"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "1",
+        "unit_price": "392.68",
+        "amount": "392.68"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "700.19",
+        "amount": "700.19"
+      },
+      {
+        "description": "Workshop facilitation, days, on site",
+        "quantity": "5",
+        "unit_price": "652.63",
+        "amount": "3263.15"
+      }
+    ]
+  },
+  "problems": []
+}

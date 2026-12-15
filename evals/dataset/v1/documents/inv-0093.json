@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0093",
+  "layout": "modern",
+  "supplier_id": "sup-02",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Wrenfield IT Equipment Ltd",
+    "supplier_tax_id": "GB063608377",
+    "invoice_number": "SI-02481",
+    "invoice_date": "2026-03-24",
+    "due_date": "2026-04-23",
+    "currency": "GBP",
+    "po_number": "PO-2026-07129",
+    "subtotal": "6632.64",
+    "tax": "1326.53",
+    "total": "7959.17",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "10",
+        "unit_price": "308.46",
+        "amount": "3084.60"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "4",
+        "unit_price": "471.57",
+        "amount": "1886.28"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "15",
+        "unit_price": "28.35",
+        "amount": "425.25"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "2",
+        "unit_price": "450.09",
+        "amount": "900.18"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "9",
+        "unit_price": "37.37",
+        "amount": "336.33"
+      }
+    ]
+  },
+  "problems": []
+}

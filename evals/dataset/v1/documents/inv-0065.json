@@ -1,0 +1,69 @@
+{
+  "doc_id": "inv-0065",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3697",
+    "invoice_date": "2026-05-23",
+    "due_date": "2026-07-07",
+    "currency": "USD",
+    "po_number": "PO-2026-07103",
+    "subtotal": "3918.46",
+    "tax": "244.90",
+    "total": "4163.36",
+    "line_items": [
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "8",
+        "unit_price": "18.34",
+        "amount": "146.72"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "1",
+        "unit_price": "28.46",
+        "amount": "28.46"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "27",
+        "unit_price": "26.91",
+        "amount": "726.57"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "17",
+        "unit_price": "17.71",
+        "amount": "301.07"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "10",
+        "unit_price": "81.03",
+        "amount": "810.30"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "12",
+        "unit_price": "42.05",
+        "amount": "504.60"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "6",
+        "unit_price": "127.11",
+        "amount": "762.66"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "319.04",
+        "amount": "638.08"
+      }
+    ]
+  },
+  "problems": []
+}
