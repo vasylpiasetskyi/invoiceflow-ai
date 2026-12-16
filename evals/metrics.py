@@ -100,7 +100,9 @@ def field_matches(name: str, truth: Any, predicted: Any) -> tuple[bool, bool]:
     return truth == predicted, normalize(truth) == normalize(predicted)
 
 
-def _same_row(truth: LineItem, predicted: LineItem) -> bool:
+def row_matches(truth: LineItem, predicted: LineItem) -> bool:
+    """Quantity, unit price and amount of a paired row are all right."""
+
     def money(value: Decimal | None) -> Decimal | None:
         return None if value is None else round_money(value)
 
@@ -111,18 +113,32 @@ def _same_row(truth: LineItem, predicted: LineItem) -> bool:
     )
 
 
-def correct_line_items(truth: Sequence[LineItem], predicted: Sequence[LineItem]) -> int:
-    """Number of predicted rows that pair with a truth row and match it fully."""
+@dataclass(frozen=True)
+class RowPairing:
+    pairs: list[tuple[LineItem, LineItem]]  # (truth row, predicted row)
+    missing: list[LineItem]  # truth rows no prediction paired with
+    extra: list[LineItem]  # predicted rows with no truth row
+
+
+def pair_line_items(truth: Sequence[LineItem], predicted: Sequence[LineItem]) -> RowPairing:
+    """Pair each predicted row with the first unpaired truth row of the same description."""
     unpaired = list(truth)
-    correct = 0
+    pairs: list[tuple[LineItem, LineItem]] = []
+    extra: list[LineItem] = []
     for row in predicted:
         key = normalize_name(row.description)
         for index, candidate in enumerate(unpaired):
             if normalize_name(candidate.description) == key:
-                del unpaired[index]
-                correct += _same_row(candidate, row)
+                pairs.append((unpaired.pop(index), row))
                 break
-    return correct
+        else:
+            extra.append(row)
+    return RowPairing(pairs, unpaired, extra)
+
+
+def correct_line_items(truth: Sequence[LineItem], predicted: Sequence[LineItem]) -> int:
+    """Number of predicted rows that pair with a truth row and match it fully."""
+    return sum(row_matches(t, p) for t, p in pair_line_items(truth, predicted).pairs)
 
 
 @dataclass(frozen=True)
