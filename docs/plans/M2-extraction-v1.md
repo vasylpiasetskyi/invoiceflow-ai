@@ -2,7 +2,7 @@
 
 Source of truth: `docs/PLAN.md`, section M2. This file only breaks M2 into tasks. It does not change scope.
 
-**Done when (from PLAN.md):** report v1 is committed with real numbers for all three models side by side, including cost and latency.
+**Done when (from PLAN.md):** report v1 is committed with real numbers for both local models side by side, including cost and latency. The hosted model run moved to M8 (see PLAN.md).
 
 M2 is the first real extraction: PDF text goes to an LLM, the answer is validated against the `Invoice` schema, and the batch runner writes a predictions file that the M1 harness scores. The extractor is a library function in `src/invoiceflow/extraction/`; the API and worker that call it come in M3. Checks and routing are not part of M2, so the report shows them as not available.
 
@@ -57,9 +57,8 @@ Each task is one small commit. Tests ship with the code. Unit tests never call a
 - Smoke run with `--limit 10` on both sizes; fix prompt or code problems found, before any full run.
 - Full runs on dataset v1 with `qwen3.5:4b` and `qwen3.5:9b` through Ollama. Predictions committed in `evals/runs/`.
 
-### T6. Hosted run
-- Smoke run with `--limit 10`, then the expected cost for 150 documents from the measured tokens, before the full run.
-- Full run on dataset v1. The API key lives only in the local `.env`.
+### T6. Hosted run (moved to M8)
+- Moved to M8 by a scope change in PLAN.md. When it runs: a smoke run with `--limit 10` and `--max-cost`, then the expected cost for 150 documents from the measured tokens, before the full run. The API key lives only in a local, git-ignored env file.
 
 ### T7. Error analysis
 - `evals/analyze.py`: per document and model, which fields and rows are wrong, with truth and predicted values side by side; the 10 worst documents per model; counts by error type (wrong value, missing value, invented value, line rows missing or extra, failed extraction).
@@ -67,21 +66,21 @@ Each task is one small commit. Tests ship with the code. Unit tests never call a
 - Tests: error types on hand-made predictions.
 
 ### T8. Quality report v1
-- `evals.run` over the three predictions files; report v1 committed in `evals/reports/` with the error analysis section.
+- `evals.run` over the two local predictions files; report v1 committed in `evals/reports/` with the error analysis section.
 - README: key metrics table that links to the report, naming dataset v1 (synthetic) and each model.
 - Tag `v0.1.0` on the commit that adds report v1, after review.
 
 ## Verification before calling M2 done
 
 - [ ] ruff, mypy, pytest green; CI green on the branch; no test calls a real LLM.
-- [ ] Report v1 committed with all three models side by side, including cost and latency.
+- [ ] Report v1 committed with both local models side by side, including cost and latency.
 - [ ] Every number in the README comes from report v1.
 - [ ] The predictions files in `evals/runs/` reproduce report v1 with `evals.run`.
 - [ ] No API key or document content in logs, commits or reports.
 
 ## Open questions
 
-1. **Which OpenAI model?** Chosen before T6. The smoke run measures tokens first, so the full-run cost is known before it starts.
+1. **Which OpenAI model?** Chosen before the hosted run in M8. The smoke run measures tokens first, so the full-run cost is known before it starts.
 2. **Is a 6 GB GPU enough for `qwen3.5:9b`?** It may run partly on the CPU. That is acceptable for an eval run; the report states the hardware and the measured latency.
 
 ## Risks and notes

@@ -36,11 +36,13 @@ Done when: `evals.run` on a perfect and a deliberately broken predictions file g
 - [ ] Extraction prompt v1 with structured output, Pydantic validation, one retry with the validation error, normalization (dates, amounts)
 - [ ] Token, cost, latency logged per call
 - [ ] Batch runner over the dataset writes predictions
-- [ ] Runs with 2 local Qwen sizes and 1 hosted model on dataset v1
+- [ ] Runs with 2 local Qwen sizes on dataset v1 (the hosted model run moved to M8, see below)
 - [ ] Error analysis: the 10 worst documents per model, grouped by cause
 - [ ] **Quality report v1** committed in `evals/reports/`
 
-Done when: report v1 is committed with real numbers for all three models side by side, including cost and latency.
+Done when: report v1 is committed with real numbers for both local models side by side, including cost and latency.
+
+Scope change: the hosted model run moved from M2 to M8. Hosted runs cost money and there is no hosted API budget at this point. The hosted provider is built and tested in M2, so the later run needs no code changes. Until then, report v1 and the README name only the local models.
 
 ## M3. API, storage, queue, worker, Postman
 
@@ -98,6 +100,7 @@ Done when: the prod compose file runs from a clean machine with only env vars ch
 
 ## M8. Improve, finish, publish
 
+- [ ] Hosted model run on dataset v1 (moved from M2), reported side by side with the local models
 - [ ] One measured improvement attempt (for example prompt v2, a re-check pass, or a small local model with review fallback), kept only if the report shows it helps
 - [ ] Optional: OCR path for scanned PDFs, reported separately
 - [ ] **Quality report v2** with v1 vs v2 comparison, per model
