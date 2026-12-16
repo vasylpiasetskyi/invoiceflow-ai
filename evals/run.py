@@ -27,6 +27,9 @@ from evals.predictions import Prediction
 from evals.report import ReportHeader, Run, render_markdown, report_to_dict
 
 REPORTS = REPO / "evals" / "reports"
+RUNS = REPO / "evals" / "runs"
+# Outputs of runs and reports, not code: they never make the tree count as changed.
+OUTPUT_DIRS = ("evals/runs", "evals/reports")
 
 
 class PredictionsError(ValueError):
@@ -79,8 +82,11 @@ def score_runs(truths: list[DocumentTruth], predictions: list[Prediction]) -> li
     ]
 
 
-def git_describe(repo: Path) -> str:
-    """The current commit, marked `-dirty` when the tree has uncommitted changes."""
+def git_describe(repo: Path, ignore: Sequence[str] = OUTPUT_DIRS) -> str:
+    """The current commit, marked `-dirty` when the tree has uncommitted changes.
+
+    Changes under `ignore` (run and report outputs) do not count.
+    """
 
     def git(*args: str) -> str:
         result = subprocess.run(  # noqa: S603
@@ -93,7 +99,8 @@ def git_describe(repo: Path) -> str:
         return result.stdout.strip()
 
     commit = git("rev-parse", "HEAD")
-    return f"{commit}-dirty" if git("status", "--porcelain") else commit
+    excluded = [f":(exclude){path}" for path in ignore]
+    return f"{commit}-dirty" if git("status", "--porcelain", "--", ".", *excluded) else commit
 
 
 def hardware_from_meta(predictions_path: Path) -> str | None:

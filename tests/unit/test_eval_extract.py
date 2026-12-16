@@ -344,3 +344,18 @@ async def test_ollama_context_length_is_none_when_the_server_cannot_tell() -> No
 
     assert await ollama_context_length("http://localhost:8000/v1", "m", not_ollama) is None
     assert await ollama_context_length("http://localhost:8000/v1", "m", garbage) is None
+
+
+async def test_runs_for_the_repo_need_committed_code(tmp_path: Path) -> None:
+    runs_dir = tmp_path / "runs"
+    replies = [perfect_reply("inv-0001")]
+
+    with pytest.raises(RunError, match="uncommitted changes"):
+        await extract(tmp_path, replies, limit=1, git_commit="abc123-dirty", runs_dir=runs_dir)
+    assert not runs_dir.exists()
+
+    experiment = tmp_path / "temp" / "try.jsonl"
+    await extract(
+        tmp_path, replies, limit=1, git_commit="abc123-dirty", runs_dir=runs_dir, out=experiment
+    )
+    assert meta(experiment)["git_commits"] == ["abc123-dirty"]

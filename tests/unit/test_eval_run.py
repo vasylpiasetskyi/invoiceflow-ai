@@ -1,6 +1,7 @@
 """The M1 "done when": evals.run on perfect and deliberately broken predictions."""
 
 import json
+import subprocess
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -10,7 +11,14 @@ import pytest
 from evals.dataset.build import DATASETS
 from evals.dataset.models import DocumentTruth
 from evals.predictions import Prediction
-from evals.run import PredictionsError, load_truths, main, report_name, write_report
+from evals.run import (
+    PredictionsError,
+    git_describe,
+    load_truths,
+    main,
+    report_name,
+    write_report,
+)
 
 TRUTHS = load_truths(DATASETS / "v1")
 COMMIT = "a" * 40
@@ -277,3 +285,23 @@ def test_cli_reports_errors_without_a_traceback(
 
     assert exit_info.value.code == 2
     assert "line 1" in capsys.readouterr().err
+
+
+def test_run_and_report_outputs_do_not_make_the_tree_dirty(tmp_path: Path) -> None:
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)  # noqa: S603, S607
+
+    git("init", "-q")
+    git("config", "user.email", "test@example.invalid")
+    git("config", "user.name", "Test")
+    (tmp_path / "code.py").write_text("x = 1\n")
+    git("add", "code.py")
+    git("commit", "-q", "-m", "init")
+    for folder in ("evals/runs", "evals/reports"):
+        (tmp_path / folder).mkdir(parents=True)
+        (tmp_path / folder / "new.jsonl").write_text("{}\n")
+
+    assert not git_describe(tmp_path).endswith("-dirty")
+
+    (tmp_path / "code.py").write_text("x = 2\n")
+    assert git_describe(tmp_path).endswith("-dirty")

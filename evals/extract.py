@@ -35,7 +35,7 @@ from evals.dataset.build import DATASETS, REPO
 from evals.dataset.manifest import verify
 from evals.metrics import percentile
 from evals.predictions import Prediction
-from evals.run import git_describe
+from evals.run import RUNS, git_describe
 from invoiceflow.extraction.extractor import ExtractionResult, extract_invoice
 from invoiceflow.extraction.pdf_text import PdfTextError, extract_pdf_text
 from invoiceflow.llm.base import (
@@ -55,6 +55,13 @@ STOP_ERRORS = (LLMAuthError, LLMRateLimitError, LLMUnavailableError)
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "host.docker.internal"}
 
 Print = Callable[[str], None]
+
+
+def print_now(line: str) -> None:
+    """Progress shows up at once, also when the output goes to a log file."""
+    print(line, flush=True)
+
+
 ContextProbe = Callable[[], Awaitable[int | None]]
 
 
@@ -124,6 +131,15 @@ def load_done(out: Path, settings: RunSettings) -> list[Prediction]:
             raise RunError(f"{out.name} line {number} is from another model or prompt")
         done.append(prediction)
     return done
+
+
+def require_committed_code(out: Path, runs_dir: Path, commit: str) -> None:
+    """Runs kept in the repo must be traceable to a commit; experiments can go elsewhere."""
+    if commit.endswith("-dirty") and out.resolve().is_relative_to(runs_dir.resolve()):
+        raise RunError(
+            f"uncommitted changes; runs in {runs_dir.name}/ must come from committed code "
+            "(commit first, or write experiments to temp/)"
+        )
 
 
 def start_or_resume(out: Path, settings: RunSettings, hardware: str | None, commit: str) -> RunMeta:
@@ -217,7 +233,8 @@ async def run_extraction(
     datasets: Path = DATASETS,
     git_commit: str | None = None,
     context_probe: ContextProbe | None = None,
-    echo: Print = print,
+    runs_dir: Path = RUNS,
+    echo: Print = print_now,
 ) -> RunMeta:
     """Extract every document not done yet, appending one prediction per line."""
     pdfs = dataset_pdfs(datasets / dataset, limit)
@@ -231,7 +248,9 @@ async def run_extraction(
         reasoning_effort=settings.llm_reasoning_effort,
         max_output_tokens=settings.llm_max_output_tokens,
     )
-    meta = start_or_resume(out, run_settings, hardware, git_commit or git_describe(REPO))
+    commit = git_commit or git_describe(REPO)
+    require_committed_code(out, runs_dir, commit)
+    meta = start_or_resume(out, run_settings, hardware, commit)
     done = load_done(out, run_settings)
     done_ids = {prediction.doc_id for prediction in done}
     todo = [pdf for pdf in pdfs if pdf.stem not in done_ids]
