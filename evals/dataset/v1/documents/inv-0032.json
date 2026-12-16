@@ -1,0 +1,68 @@
+{
+  "doc_id": "inv-0032",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4889",
+    "invoice_date": "2026-06-02",
+    "due_date": "2026-07-02",
+    "currency": "EUR",
+    "po_number": "PO-2026-07071",
+    "subtotal": "4236.68",
+    "tax": "974.44",
+    "total": "5211.22",
+    "line_items": [
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "178",
+        "unit_price": "5.30",
+        "amount": "943.40"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "4",
+        "unit_price": "74.37",
+        "amount": "297.48"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "5",
+        "unit_price": "218.03",
+        "amount": "1090.15"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "32.46",
+        "amount": "32.46"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "188",
+        "unit_price": "7.22",
+        "amount": "1357.36"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "5",
+        "unit_price": "70.99",
+        "amount": "354.95"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "2",
+        "unit_price": "80.44",
+        "amount": "160.88"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "wrong_total",
+      "detail": "total 5211.22 is not subtotal + tax 5211.12"
+    }
+  ]
+}

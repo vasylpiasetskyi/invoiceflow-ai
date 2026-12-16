@@ -1,0 +1,104 @@
+{
+  "doc_id": "inv-0025",
+  "layout": "european",
+  "supplier_id": "sup-12",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Velloway IT Equipment B.V.",
+    "supplier_tax_id": "NL027868387B38",
+    "invoice_number": "SI-00582",
+    "invoice_date": "2026-05-23",
+    "due_date": "2026-07-07",
+    "currency": "EUR",
+    "po_number": "PO-2026-07064",
+    "subtotal": "12777.53",
+    "tax": "2683.28",
+    "total": "15460.81",
+    "line_items": [
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "5",
+        "unit_price": "5.58",
+        "amount": "27.90"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "4",
+        "unit_price": "477.24",
+        "amount": "1908.96"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "3",
+        "unit_price": "66.29",
+        "amount": "198.87"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "8",
+        "unit_price": "109.49",
+        "amount": "875.92"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "9",
+        "unit_price": "89.19",
+        "amount": "802.71"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "15",
+        "unit_price": "27.96",
+        "amount": "419.40"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "86",
+        "unit_price": "6.77",
+        "amount": "582.22"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "12",
+        "unit_price": "227.91",
+        "amount": "2734.92"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "14",
+        "unit_price": "105.88",
+        "amount": "1482.32"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "66",
+        "unit_price": "5.88",
+        "amount": "388.08"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "6",
+        "unit_price": "395.93",
+        "amount": "2375.58"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "13",
+        "unit_price": "26.50",
+        "amount": "344.50"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "15",
+        "unit_price": "42.41",
+        "amount": "636.15"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "po_mismatch",
+      "detail": "line 6 quantity 15, PO says 12"
+    }
+  ]
+}

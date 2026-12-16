@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0031",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": "81-2865707",
+    "invoice_number": "2026/1484",
+    "invoice_date": "2026-03-15",
+    "due_date": "2026-05-14",
+    "currency": "USD",
+    "po_number": "PO-2026-07070",
+    "subtotal": "6964.84",
+    "tax": "0.00",
+    "total": "6964.84",
+    "line_items": [
+      {
+        "description": "Training session, full day",
+        "quantity": "4",
+        "unit_price": "1093.99",
+        "amount": "4375.96"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "2",
+        "unit_price": "881.01",
+        "amount": "1762.02"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "826.86",
+        "amount": "826.86"
+      }
+    ]
+  },
+  "problems": []
+}

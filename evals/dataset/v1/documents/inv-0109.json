@@ -1,0 +1,81 @@
+{
+  "doc_id": "inv-0109",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03030",
+    "invoice_date": "2026-03-04",
+    "due_date": "2026-05-03",
+    "currency": "EUR",
+    "po_number": "PO-2026-07145",
+    "subtotal": "12467.90",
+    "tax": "2867.62",
+    "total": "15335.52",
+    "line_items": [
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "9",
+        "unit_price": "82.24",
+        "amount": "740.16"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "74",
+        "unit_price": "3.86",
+        "amount": "285.64"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "4",
+        "unit_price": "399.11",
+        "amount": "1596.44"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "7",
+        "unit_price": "356.67",
+        "amount": "2496.69"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "9",
+        "unit_price": "175.51",
+        "amount": "1579.59"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "9",
+        "unit_price": "153.84",
+        "amount": "1384.56"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "9",
+        "unit_price": "310.54",
+        "amount": "2794.86"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "64",
+        "unit_price": "3.08",
+        "amount": "197.12"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "3",
+        "unit_price": "416.37",
+        "amount": "1249.11"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "3",
+        "unit_price": "47.91",
+        "amount": "143.73"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0049",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4893",
+    "invoice_date": "2026-01-19",
+    "due_date": "2026-02-18",
+    "currency": "EUR",
+    "po_number": "PO-2026-07087",
+    "subtotal": "1455.44",
+    "tax": "334.75",
+    "total": "1790.19",
+    "line_items": [
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "184",
+        "unit_price": "7.91",
+        "amount": "1455.44"
+      }
+    ]
+  },
+  "problems": []
+}

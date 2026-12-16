@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0114",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": "81-2865707",
+    "invoice_number": "2026/1487",
+    "invoice_date": "2026-04-13",
+    "due_date": "2026-06-12",
+    "currency": "USD",
+    "po_number": "PO-2026-07150",
+    "subtotal": "433.88",
+    "tax": "27.12",
+    "total": "461.00",
+    "line_items": [
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "216.94",
+        "amount": "433.88"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0104",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004924",
+    "invoice_date": "2026-05-15",
+    "due_date": "2026-06-29",
+    "currency": "GBP",
+    "po_number": "PO-2026-07140",
+    "subtotal": "225.30",
+    "tax": "45.06",
+    "total": "270.36",
+    "line_items": [
+      {
+        "description": "Customs clearance, import",
+        "quantity": "5",
+        "unit_price": "45.06",
+        "amount": "225.30"
+      }
+    ]
+  },
+  "problems": []
+}

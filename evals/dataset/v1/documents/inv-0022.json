@@ -1,0 +1,75 @@
+{
+  "doc_id": "inv-0022",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "149",
+    "invoice_date": "2026-04-12",
+    "due_date": "2026-05-27",
+    "currency": "USD",
+    "po_number": "PO-2026-07061",
+    "subtotal": "2502.18",
+    "tax": "222.07",
+    "total": "2724.25",
+    "line_items": [
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "8",
+        "unit_price": "92.15",
+        "amount": "737.20"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "10",
+        "unit_price": "19.31",
+        "amount": "193.10"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "11",
+        "unit_price": "17.02",
+        "amount": "187.22"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "18",
+        "unit_price": "7.59",
+        "amount": "136.62"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "33",
+        "unit_price": "29.75",
+        "amount": "981.75"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "3",
+        "unit_price": "22.87",
+        "amount": "68.61"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "1",
+        "unit_price": "8.70",
+        "amount": "8.70"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "5",
+        "unit_price": "19.58",
+        "amount": "97.90"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "9",
+        "unit_price": "10.12",
+        "amount": "91.08"
+      }
+    ]
+  },
+  "problems": []
+}

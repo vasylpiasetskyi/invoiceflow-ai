@@ -1,0 +1,87 @@
+{
+  "doc_id": "inv-0077",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004918",
+    "invoice_date": "2026-03-15",
+    "due_date": "2026-04-29",
+    "currency": "GBP",
+    "po_number": "PO-2026-07114",
+    "subtotal": "6829.54",
+    "tax": "1365.91",
+    "total": "8195.45",
+    "line_items": [
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "5",
+        "unit_price": "38.98",
+        "amount": "194.90"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "2",
+        "unit_price": "117.15",
+        "amount": "234.30"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "6",
+        "unit_price": "35.80",
+        "amount": "214.80"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "8",
+        "unit_price": "199.31",
+        "amount": "1594.48"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "1",
+        "unit_price": "86.56",
+        "amount": "86.56"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "10",
+        "unit_price": "12.55",
+        "amount": "125.50"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "156",
+        "unit_price": "6.00",
+        "amount": "936.00"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "140",
+        "unit_price": "4.99",
+        "amount": "698.60"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "17",
+        "unit_price": "107.19",
+        "amount": "1822.23"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "29",
+        "unit_price": "30.24",
+        "amount": "876.96"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "45.21",
+        "amount": "45.21"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0117",
+  "layout": "classic",
+  "supplier_id": "sup-01",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Marrowgate Office Supplies Ltd",
+    "supplier_tax_id": "GB706690743",
+    "invoice_number": "INV-2026-4542",
+    "invoice_date": "2026-04-27",
+    "due_date": "2026-05-11",
+    "currency": "GBP",
+    "po_number": "PO-2026-07153",
+    "subtotal": "1004.89",
+    "tax": "200.98",
+    "total": "1205.87",
+    "line_items": [
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "18",
+        "unit_price": "6.02",
+        "amount": "108.36"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "10",
+        "unit_price": "48.34",
+        "amount": "483.40"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "9",
+        "unit_price": "16.13",
+        "amount": "145.17"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "3",
+        "unit_price": "71.23",
+        "amount": "213.69"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "3",
+        "unit_price": "18.09",
+        "amount": "54.27"
+      }
+    ]
+  },
+  "problems": []
+}

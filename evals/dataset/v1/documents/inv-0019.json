@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0019",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3696",
+    "invoice_date": "2026-03-08",
+    "due_date": "2026-04-22",
+    "currency": "USD",
+    "po_number": "PO-2026-07058",
+    "subtotal": "1424.68",
+    "tax": "89.04",
+    "total": "1513.72",
+    "line_items": [
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "311.41",
+        "amount": "311.41"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "10",
+        "unit_price": "34.70",
+        "amount": "347.00"
+      },
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "13.5",
+        "unit_price": "34.28",
+        "amount": "462.78"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "6",
+        "unit_price": "11.65",
+        "amount": "69.90"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "7",
+        "unit_price": "33.37",
+        "amount": "233.59"
+      }
+    ]
+  },
+  "problems": []
+}

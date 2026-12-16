@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0047",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": "81-2865707",
+    "invoice_number": "2026/1485",
+    "invoice_date": "2026-05-30",
+    "due_date": "2026-07-29",
+    "currency": "USD",
+    "po_number": "PO-2026-07085",
+    "subtotal": "6076.91",
+    "tax": "379.81",
+    "total": "6456.72",
+    "line_items": [
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "11",
+        "unit_price": "82.41",
+        "amount": "906.51"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "18.5",
+        "unit_price": "129.88",
+        "amount": "2402.78"
+      },
+      {
+        "description": "Training session, full day",
+        "quantity": "3",
+        "unit_price": "922.54",
+        "amount": "2767.62"
+      }
+    ]
+  },
+  "problems": []
+}

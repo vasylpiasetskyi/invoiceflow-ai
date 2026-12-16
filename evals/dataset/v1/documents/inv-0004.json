@@ -1,0 +1,62 @@
+{
+  "doc_id": "inv-0004",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "146",
+    "invoice_date": "2026-05-28",
+    "due_date": "2026-07-12",
+    "currency": "USD",
+    "po_number": "PO-2026-07044",
+    "subtotal": "2868.32",
+    "tax": "254.56",
+    "total": "3222.88",
+    "line_items": [
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "10",
+        "unit_price": "19.55",
+        "amount": "195.50"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "23",
+        "unit_price": "6.63",
+        "amount": "152.49"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "86.91",
+        "amount": "434.55"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "36",
+        "unit_price": "33.68",
+        "amount": "1212.48"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "24",
+        "unit_price": "34.22",
+        "amount": "821.28"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "3",
+        "unit_price": "17.34",
+        "amount": "52.02"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "wrong_total",
+      "detail": "total 3222.88 is not subtotal + tax 3122.88"
+    }
+  ]
+}

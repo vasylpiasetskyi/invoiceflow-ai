@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0140",
+  "layout": "european",
+  "supplier_id": "sup-10",
+  "tax_rate": "7",
+  "invoice": {
+    "supplier_name": "Tarnwick Consulting GmbH",
+    "supplier_tax_id": "DE541224824",
+    "invoice_number": "SI-01040",
+    "invoice_date": "2026-03-17",
+    "due_date": "2026-05-16",
+    "currency": "EUR",
+    "po_number": "PO-2026-07174",
+    "subtotal": "486.16",
+    "tax": "34.03",
+    "total": "520.19",
+    "line_items": [
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "243.08",
+        "amount": "486.16"
+      }
+    ]
+  },
+  "problems": []
+}

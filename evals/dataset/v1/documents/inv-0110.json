@@ -1,0 +1,93 @@
+{
+  "doc_id": "inv-0110",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "165",
+    "invoice_date": "2026-02-08",
+    "due_date": "2026-03-25",
+    "currency": "USD",
+    "po_number": "PO-2026-07146",
+    "subtotal": "3289.52",
+    "tax": "291.94",
+    "total": "3581.46",
+    "line_items": [
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "13",
+        "unit_price": "13.45",
+        "amount": "174.85"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "18",
+        "unit_price": "24.15",
+        "amount": "434.70"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "18",
+        "unit_price": "27.72",
+        "amount": "498.96"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "10",
+        "unit_price": "29.58",
+        "amount": "295.80"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "2",
+        "unit_price": "8.50",
+        "amount": "17.00"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "4",
+        "unit_price": "109.29",
+        "amount": "437.16"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "4",
+        "unit_price": "50.31",
+        "amount": "201.24"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "110.39",
+        "amount": "551.95"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "23",
+        "unit_price": "5.35",
+        "amount": "123.05"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "13",
+        "unit_price": "4.67",
+        "amount": "60.71"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "10",
+        "unit_price": "10.68",
+        "amount": "106.80"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "15",
+        "unit_price": "25.82",
+        "amount": "387.30"
+      }
+    ]
+  },
+  "problems": []
+}

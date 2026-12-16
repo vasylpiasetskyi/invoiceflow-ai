@@ -1,0 +1,75 @@
+{
+  "doc_id": "inv-0052",
+  "layout": "modern",
+  "supplier_id": "sup-02",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Wrenfield IT Equipment Ltd",
+    "supplier_tax_id": "GB063608377",
+    "invoice_number": "SI-02475",
+    "invoice_date": "2026-06-15",
+    "due_date": "2026-07-15",
+    "currency": "GBP",
+    "po_number": "PO-2026-07090",
+    "subtotal": "6217.62",
+    "tax": "1243.52",
+    "total": "7461.14",
+    "line_items": [
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "1",
+        "unit_price": "129.83",
+        "amount": "129.83"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "96",
+        "unit_price": "10.24",
+        "amount": "983.04"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "4",
+        "unit_price": "42.38",
+        "amount": "169.52"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "2",
+        "unit_price": "311.54",
+        "amount": "623.08"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "4",
+        "unit_price": "399.11",
+        "amount": "1596.44"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "11",
+        "unit_price": "61.94",
+        "amount": "681.34"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "66",
+        "unit_price": "11.33",
+        "amount": "747.78"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "2",
+        "unit_price": "439.02",
+        "amount": "878.04"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "5",
+        "unit_price": "81.71",
+        "amount": "408.55"
+      }
+    ]
+  },
+  "problems": []
+}

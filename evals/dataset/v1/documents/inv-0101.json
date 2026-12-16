@@ -1,0 +1,86 @@
+{
+  "doc_id": "inv-0101",
+  "layout": "classic",
+  "supplier_id": "sup-01",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Marrowgate Office Supplies Ltd",
+    "supplier_tax_id": "GB706690743",
+    "invoice_number": "INV-2026-4541",
+    "invoice_date": "2026-03-05",
+    "due_date": "2026-03-19",
+    "currency": "GBP",
+    "po_number": "PO-2026-07137",
+    "subtotal": "3593.81",
+    "tax": "718.76",
+    "total": "4312.57",
+    "line_items": [
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "10",
+        "unit_price": "65.38",
+        "amount": "653.80"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "7",
+        "unit_price": "18.93",
+        "amount": "132.51"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "7",
+        "unit_price": "85.27",
+        "amount": "596.89"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "18",
+        "unit_price": "10.88",
+        "amount": "195.84"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "14",
+        "unit_price": "17.96",
+        "amount": "251.44"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "1",
+        "unit_price": "7.82",
+        "amount": "7.82"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "11",
+        "unit_price": "29.33",
+        "amount": "322.63"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "13",
+        "unit_price": "19.34",
+        "amount": "251.42"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "3",
+        "unit_price": "102.90",
+        "amount": "308.70"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "28",
+        "unit_price": "31.17",
+        "amount": "872.76"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "po_mismatch",
+      "detail": "line 5 unit price 17.96, PO says 14.37"
+    }
+  ]
+}

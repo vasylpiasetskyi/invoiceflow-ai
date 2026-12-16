@@ -1,0 +1,188 @@
+{
+  "doc_id": "inv-0105",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4898",
+    "invoice_date": "2026-01-15",
+    "due_date": "2026-02-14",
+    "currency": "EUR",
+    "po_number": "PO-2026-07141",
+    "subtotal": "16689.77",
+    "tax": "2253.12",
+    "total": "18942.89",
+    "line_items": [
+      {
+        "description": "Courier delivery, economy, DN 69545",
+        "quantity": "18",
+        "unit_price": "65.85",
+        "amount": "1185.30"
+      },
+      {
+        "description": "Pallet transport, regional, DN 69546",
+        "quantity": "20",
+        "unit_price": "213.60",
+        "amount": "4272.00"
+      },
+      {
+        "description": "Packaging materials, pallet wrap, DN 69547",
+        "quantity": "2",
+        "unit_price": "38.85",
+        "amount": "77.70"
+      },
+      {
+        "description": "Pallet transport, national, DN 69548",
+        "quantity": "11",
+        "unit_price": "109.17",
+        "amount": "1200.87"
+      },
+      {
+        "description": "Customs clearance, import, DN 69549",
+        "quantity": "4",
+        "unit_price": "119.65",
+        "amount": "478.60"
+      },
+      {
+        "description": "Handling fee, outbound, DN 69550",
+        "quantity": "118",
+        "unit_price": "3.23",
+        "amount": "381.14"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 69551",
+        "quantity": "50",
+        "unit_price": "5.65",
+        "amount": "282.50"
+      },
+      {
+        "description": "Pallet transport, national, DN 69552",
+        "quantity": "2",
+        "unit_price": "109.17",
+        "amount": "218.34"
+      },
+      {
+        "description": "Handling fee, inbound, DN 69553",
+        "quantity": "238",
+        "unit_price": "2.43",
+        "amount": "578.34"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 69554",
+        "quantity": "65",
+        "unit_price": "5.65",
+        "amount": "367.25"
+      },
+      {
+        "description": "Courier delivery, economy, DN 69555",
+        "quantity": "13",
+        "unit_price": "65.85",
+        "amount": "856.05"
+      },
+      {
+        "description": "Packaging materials, pallet wrap, DN 69556",
+        "quantity": "2",
+        "unit_price": "38.85",
+        "amount": "77.70"
+      },
+      {
+        "description": "Customs clearance, export, DN 69557",
+        "quantity": "3",
+        "unit_price": "61.26",
+        "amount": "183.78"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 69558",
+        "quantity": "66",
+        "unit_price": "5.65",
+        "amount": "372.90"
+      },
+      {
+        "description": "Handling fee, inbound, DN 69559",
+        "quantity": "158",
+        "unit_price": "2.43",
+        "amount": "383.94"
+      },
+      {
+        "description": "Courier delivery, economy, DN 69560",
+        "quantity": "17",
+        "unit_price": "65.85",
+        "amount": "1119.45"
+      },
+      {
+        "description": "Courier delivery, next day, DN 69561",
+        "quantity": "26",
+        "unit_price": "44.66",
+        "amount": "1161.16"
+      },
+      {
+        "description": "Courier delivery, next day, DN 69562",
+        "quantity": "21",
+        "unit_price": "44.66",
+        "amount": "937.86"
+      },
+      {
+        "description": "Packaging materials, pallet wrap, DN 69563",
+        "quantity": "8",
+        "unit_price": "38.85",
+        "amount": "310.80"
+      },
+      {
+        "description": "Courier delivery, next day, DN 69564",
+        "quantity": "11",
+        "unit_price": "49.13",
+        "amount": "540.43"
+      },
+      {
+        "description": "Fuel surcharge, month-end, DN 69565",
+        "quantity": "1",
+        "unit_price": "31.59",
+        "amount": "31.59"
+      },
+      {
+        "description": "Courier delivery, economy, DN 69566",
+        "quantity": "3",
+        "unit_price": "65.85",
+        "amount": "197.55"
+      },
+      {
+        "description": "Handling fee, outbound, DN 69567",
+        "quantity": "46",
+        "unit_price": "3.23",
+        "amount": "148.58"
+      },
+      {
+        "description": "Packaging materials, stretch film, DN 69568",
+        "quantity": "4",
+        "unit_price": "31.28",
+        "amount": "125.12"
+      },
+      {
+        "description": "Handling fee, outbound, DN 69569",
+        "quantity": "71",
+        "unit_price": "3.23",
+        "amount": "229.33"
+      },
+      {
+        "description": "Packaging materials, cartons, DN 69570",
+        "quantity": "9",
+        "unit_price": "33.51",
+        "amount": "301.59"
+      },
+      {
+        "description": "Courier delivery, next day, DN 69571",
+        "quantity": "15",
+        "unit_price": "44.66",
+        "amount": "669.90"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "po_mismatch",
+      "detail": "line 20 unit price 49.13, PO says 44.66"
+    }
+  ]
+}

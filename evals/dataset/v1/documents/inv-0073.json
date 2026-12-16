@@ -1,0 +1,69 @@
+{
+  "doc_id": "inv-0073",
+  "layout": "classic",
+  "supplier_id": "sup-01",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Marrowgate Office Supplies Ltd",
+    "supplier_tax_id": "GB706690743",
+    "invoice_number": "INV-2026-4538",
+    "invoice_date": "2026-01-18",
+    "due_date": "2026-02-01",
+    "currency": "GBP",
+    "po_number": "PO-2026-07110",
+    "subtotal": "3072.62",
+    "tax": "614.52",
+    "total": "3687.14",
+    "line_items": [
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "6",
+        "unit_price": "88.18",
+        "amount": "529.08"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "23",
+        "unit_price": "26.65",
+        "amount": "612.95"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "15",
+        "unit_price": "8.46",
+        "amount": "126.90"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "25",
+        "unit_price": "5.27",
+        "amount": "131.75"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "22",
+        "unit_price": "5.33",
+        "amount": "117.26"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "14",
+        "unit_price": "19.31",
+        "amount": "270.34"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "10",
+        "unit_price": "107.66",
+        "amount": "1076.60"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "13",
+        "unit_price": "15.98",
+        "amount": "207.74"
+      }
+    ]
+  },
+  "problems": []
+}

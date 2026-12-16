@@ -1,0 +1,6271 @@
+[
+  {
+    "po_number": "PO-2026-07041",
+    "supplier_id": "sup-03",
+    "order_date": "2026-01-16",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "10",
+        "unit_price": "64.36"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "183",
+        "unit_price": "3.06"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "8",
+        "unit_price": "135.35"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "13",
+        "unit_price": "28.31"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "10",
+        "unit_price": "32.18"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "44.52"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "177",
+        "unit_price": "2.41"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "2",
+        "unit_price": "107.17"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "91",
+        "unit_price": "6.87"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "26",
+        "unit_price": "19.32"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "158",
+        "unit_price": "11.71"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "3",
+        "unit_price": "76.69"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07042",
+    "supplier_id": "sup-09",
+    "order_date": "2026-04-28",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "2",
+        "unit_price": "99.93"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "1",
+        "unit_price": "34.45"
+      },
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "5",
+        "unit_price": "24.96"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "207.83"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "6",
+        "unit_price": "150.30"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "67",
+        "unit_price": "24.90"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07043",
+    "supplier_id": "sup-07",
+    "order_date": "2026-03-25",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "USB-C docking station, single display, DN 20106",
+        "quantity": "12",
+        "unit_price": "233.98"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 20107",
+        "quantity": "6",
+        "unit_price": "233.98"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 20108",
+        "quantity": "10",
+        "unit_price": "233.98"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 20109",
+        "quantity": "22",
+        "unit_price": "11.71"
+      },
+      {
+        "description": "Keyboard and mouse set, wired, DN 20110",
+        "quantity": "19",
+        "unit_price": "79.07"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m, DN 20111",
+        "quantity": "21",
+        "unit_price": "7.64"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 20112",
+        "quantity": "22",
+        "unit_price": "11.71"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 20113",
+        "quantity": "3",
+        "unit_price": "67.12"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 20114",
+        "quantity": "5",
+        "unit_price": "233.98"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 20115",
+        "quantity": "7",
+        "unit_price": "219.66"
+      },
+      {
+        "description": "Network switch, 8 ports, DN 20116",
+        "quantity": "4",
+        "unit_price": "281.95"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m, DN 20117",
+        "quantity": "27",
+        "unit_price": "7.64"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 20118",
+        "quantity": "83",
+        "unit_price": "4.75"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 20119",
+        "quantity": "16",
+        "unit_price": "11.71"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 20120",
+        "quantity": "2",
+        "unit_price": "67.12"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 20121",
+        "quantity": "4",
+        "unit_price": "229.06"
+      },
+      {
+        "description": "Network switch, 8 ports, DN 20122",
+        "quantity": "1",
+        "unit_price": "281.95"
+      },
+      {
+        "description": "Headset, stereo, DN 20123",
+        "quantity": "3",
+        "unit_price": "119.59"
+      },
+      {
+        "description": "Headset, stereo, DN 20124",
+        "quantity": "9",
+        "unit_price": "119.59"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 20125",
+        "quantity": "6",
+        "unit_price": "219.66"
+      },
+      {
+        "description": "Keyboard and mouse set, wired, DN 20126",
+        "quantity": "17",
+        "unit_price": "79.07"
+      },
+      {
+        "description": "Network switch, 8 ports, DN 20127",
+        "quantity": "4",
+        "unit_price": "281.95"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 20128",
+        "quantity": "11",
+        "unit_price": "187.99"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 20129",
+        "quantity": "86",
+        "unit_price": "11.71"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 20130",
+        "quantity": "12",
+        "unit_price": "219.66"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 20131",
+        "quantity": "33",
+        "unit_price": "4.75"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 20132",
+        "quantity": "2",
+        "unit_price": "229.06"
+      },
+      {
+        "description": "Laptop stand, adjustable, DN 20133",
+        "quantity": "11",
+        "unit_price": "59.13"
+      },
+      {
+        "description": "Laptop stand, fixed, DN 20134",
+        "quantity": "16",
+        "unit_price": "26.54"
+      },
+      {
+        "description": "Keyboard and mouse set, wired, DN 20135",
+        "quantity": "16",
+        "unit_price": "79.07"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07044",
+    "supplier_id": "sup-06",
+    "order_date": "2026-05-16",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "10",
+        "unit_price": "19.55"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "23",
+        "unit_price": "6.63"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "86.91"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "36",
+        "unit_price": "33.68"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "24",
+        "unit_price": "34.22"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "3",
+        "unit_price": "17.34"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07045",
+    "supplier_id": "sup-01",
+    "order_date": "2026-05-23",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "28",
+        "unit_price": "8.32"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "4",
+        "unit_price": "58.50"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "14",
+        "unit_price": "10.66"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "7",
+        "unit_price": "87.94"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "14",
+        "unit_price": "6.92"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "7",
+        "unit_price": "111.18"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "6",
+        "unit_price": "17.22"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "21",
+        "unit_price": "30.87"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "15",
+        "unit_price": "7.03"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "3",
+        "unit_price": "66.91"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "20",
+        "unit_price": "5.85"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "30",
+        "unit_price": "8.91"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "16",
+        "unit_price": "6.42"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "4",
+        "unit_price": "12.35"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07046",
+    "supplier_id": "sup-06",
+    "order_date": "2026-01-06",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "9",
+        "unit_price": "22.82"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "4",
+        "unit_price": "80.94"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "6",
+        "unit_price": "11.92"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "10",
+        "unit_price": "5.21"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "3",
+        "unit_price": "10.26"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "35",
+        "unit_price": "30.85"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "4",
+        "unit_price": "18.92"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07047",
+    "supplier_id": "sup-11",
+    "order_date": "2026-04-10",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 32017",
+        "quantity": "1",
+        "unit_price": "14.49"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad, DN 32018",
+        "quantity": "22",
+        "unit_price": "7.72"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 32019",
+        "quantity": "13",
+        "unit_price": "6.61"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 32020",
+        "quantity": "19",
+        "unit_price": "16.07"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue, DN 32021",
+        "quantity": "14",
+        "unit_price": "10.72"
+      },
+      {
+        "description": "Toner cartridge, magenta, DN 32022",
+        "quantity": "7",
+        "unit_price": "94.22"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 32023",
+        "quantity": "22",
+        "unit_price": "28.58"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 32024",
+        "quantity": "28",
+        "unit_price": "6.61"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 32025",
+        "quantity": "40",
+        "unit_price": "28.58"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted, DN 32026",
+        "quantity": "19",
+        "unit_price": "9.18"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 32027",
+        "quantity": "24",
+        "unit_price": "18.25"
+      },
+      {
+        "description": "Desk organiser, bamboo, DN 32028",
+        "quantity": "12",
+        "unit_price": "15.97"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 32029",
+        "quantity": "29",
+        "unit_price": "6.61"
+      },
+      {
+        "description": "Desk organiser, bamboo, DN 32030",
+        "quantity": "12",
+        "unit_price": "15.97"
+      },
+      {
+        "description": "Toner cartridge, black, DN 32031",
+        "quantity": "2",
+        "unit_price": "81.81"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 32032",
+        "quantity": "16",
+        "unit_price": "18.25"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 32033",
+        "quantity": "24",
+        "unit_price": "16.07"
+      },
+      {
+        "description": "Toner cartridge, magenta, DN 32034",
+        "quantity": "4",
+        "unit_price": "94.22"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 32035",
+        "quantity": "21",
+        "unit_price": "18.25"
+      },
+      {
+        "description": "Toner cartridge, yellow, DN 32036",
+        "quantity": "5",
+        "unit_price": "95.79"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 32037",
+        "quantity": "21",
+        "unit_price": "18.25"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white, DN 32038",
+        "quantity": "2",
+        "unit_price": "31.69"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 32039",
+        "quantity": "14",
+        "unit_price": "14.49"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 32040",
+        "quantity": "5",
+        "unit_price": "14.49"
+      },
+      {
+        "description": "Toner cartridge, magenta, DN 32041",
+        "quantity": "7",
+        "unit_price": "94.22"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue, DN 32042",
+        "quantity": "9",
+        "unit_price": "10.72"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 32043",
+        "quantity": "28",
+        "unit_price": "6.61"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow, DN 32044",
+        "quantity": "6",
+        "unit_price": "10.43"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 32045",
+        "quantity": "3",
+        "unit_price": "14.49"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow, DN 32046",
+        "quantity": "25",
+        "unit_price": "10.43"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue, DN 32047",
+        "quantity": "20",
+        "unit_price": "10.72"
+      },
+      {
+        "description": "Toner cartridge, cyan, DN 32048",
+        "quantity": "1",
+        "unit_price": "61.16"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white, DN 32049",
+        "quantity": "23",
+        "unit_price": "31.69"
+      },
+      {
+        "description": "Toner cartridge, magenta, DN 32050",
+        "quantity": "5",
+        "unit_price": "94.22"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 32051",
+        "quantity": "26",
+        "unit_price": "16.07"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 32052",
+        "quantity": "12",
+        "unit_price": "23.72"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07048",
+    "supplier_id": "sup-05",
+    "order_date": "2026-02-16",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "2",
+        "unit_price": "114.63"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "1",
+        "unit_price": "326.95"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "12.5",
+        "unit_price": "77.85"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "5",
+        "unit_price": "1065.53"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "543.90"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07049",
+    "supplier_id": "sup-04",
+    "order_date": "2026-05-28",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "18",
+        "unit_price": "29.02"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "2",
+        "unit_price": "17.80"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "144.53"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "10",
+        "unit_price": "19.71"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "9",
+        "unit_price": "167.93"
+      },
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "9",
+        "unit_price": "33.08"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "12",
+        "unit_price": "34.16"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07050",
+    "supplier_id": "sup-05",
+    "order_date": "2026-05-06",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "3",
+        "unit_price": "266.03"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "17.5",
+        "unit_price": "128.65"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "1",
+        "unit_price": "891.39"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "3",
+        "unit_price": "219.58"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07051",
+    "supplier_id": "sup-12",
+    "order_date": "2026-02-08",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, 4K, DN 45270",
+        "quantity": "5",
+        "unit_price": "380.92"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m, DN 45271",
+        "quantity": "64",
+        "unit_price": "7.52"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 45272",
+        "quantity": "75",
+        "unit_price": "6.50"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 45273",
+        "quantity": "4",
+        "unit_price": "239.94"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 45274",
+        "quantity": "2",
+        "unit_price": "239.94"
+      },
+      {
+        "description": "Headset, mono, DN 45275",
+        "quantity": "8",
+        "unit_price": "59.34"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 45276",
+        "quantity": "12",
+        "unit_price": "146.58"
+      },
+      {
+        "description": "Headset, stereo, DN 45277",
+        "quantity": "5",
+        "unit_price": "55.60"
+      },
+      {
+        "description": "Laptop stand, adjustable, DN 45278",
+        "quantity": "11",
+        "unit_price": "43.19"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 45279",
+        "quantity": "8",
+        "unit_price": "146.58"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 45280",
+        "quantity": "80",
+        "unit_price": "7.09"
+      },
+      {
+        "description": "Headset, mono, DN 45281",
+        "quantity": "2",
+        "unit_price": "59.34"
+      },
+      {
+        "description": "Laptop stand, adjustable, DN 45282",
+        "quantity": "7",
+        "unit_price": "43.19"
+      },
+      {
+        "description": "Keyboard and mouse set, wired, DN 45283",
+        "quantity": "3",
+        "unit_price": "54.10"
+      },
+      {
+        "description": "Laptop stand, fixed, DN 45284",
+        "quantity": "2",
+        "unit_price": "65.55"
+      },
+      {
+        "description": "Monitor 27 inch, 4K, DN 45285",
+        "quantity": "1",
+        "unit_price": "380.92"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 45286",
+        "quantity": "1",
+        "unit_price": "237.39"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 45287",
+        "quantity": "4",
+        "unit_price": "307.65"
+      },
+      {
+        "description": "Monitor 27 inch, 4K, DN 45288",
+        "quantity": "6",
+        "unit_price": "380.92"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 45289",
+        "quantity": "7",
+        "unit_price": "237.39"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 45290",
+        "quantity": "19",
+        "unit_price": "48.81"
+      },
+      {
+        "description": "Headset, mono, DN 45291",
+        "quantity": "5",
+        "unit_price": "59.34"
+      },
+      {
+        "description": "Headset, stereo, DN 45292",
+        "quantity": "15",
+        "unit_price": "55.60"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 45293",
+        "quantity": "4",
+        "unit_price": "255.92"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 45294",
+        "quantity": "56",
+        "unit_price": "7.09"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 45295",
+        "quantity": "3",
+        "unit_price": "255.92"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 45296",
+        "quantity": "87",
+        "unit_price": "7.09"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 45297",
+        "quantity": "2",
+        "unit_price": "307.65"
+      },
+      {
+        "description": "Laptop stand, adjustable, DN 45298",
+        "quantity": "1",
+        "unit_price": "43.19"
+      },
+      {
+        "description": "Network switch, 8 ports, DN 45299",
+        "quantity": "1",
+        "unit_price": "214.49"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m, DN 45300",
+        "quantity": "54",
+        "unit_price": "7.52"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07052",
+    "supplier_id": "sup-07",
+    "order_date": "2026-03-23",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "1",
+        "unit_price": "189.41"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "17",
+        "unit_price": "26.18"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "2",
+        "unit_price": "83.24"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07053",
+    "supplier_id": "sup-09",
+    "order_date": "2026-04-02",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "20.5",
+        "unit_price": "42.46"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07054",
+    "supplier_id": "sup-08",
+    "order_date": "2026-04-08",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "10",
+        "unit_price": "72.06"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "6",
+        "unit_price": "31.91"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "3",
+        "unit_price": "60.10"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "19.93"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07055",
+    "supplier_id": "sup-03",
+    "order_date": "2026-05-17",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "5",
+        "unit_price": "80.88"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "6",
+        "unit_price": "185.05"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "2",
+        "unit_price": "79.07"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "5",
+        "unit_price": "73.62"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07056",
+    "supplier_id": "sup-03",
+    "order_date": "2026-01-01",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "23.13"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "4",
+        "unit_price": "65.61"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "238",
+        "unit_price": "2.20"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "22",
+        "unit_price": "2.64"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "5",
+        "unit_price": "83.53"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "79",
+        "unit_price": "4.33"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07057",
+    "supplier_id": "sup-11",
+    "order_date": "2026-01-15",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "26",
+        "unit_price": "5.33"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "25",
+        "unit_price": "24.41"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "4",
+        "unit_price": "6.33"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07058",
+    "supplier_id": "sup-04",
+    "order_date": "2026-02-17",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "311.41"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "10",
+        "unit_price": "34.70"
+      },
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "13.5",
+        "unit_price": "34.28"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "6",
+        "unit_price": "11.65"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "7",
+        "unit_price": "33.37"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07059",
+    "supplier_id": "sup-06",
+    "order_date": "2026-01-17",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "6",
+        "unit_price": "69.61"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "12",
+        "unit_price": "22.92"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "18",
+        "unit_price": "24.42"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "21",
+        "unit_price": "26.55"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07060",
+    "supplier_id": "sup-07",
+    "order_date": "2026-01-31",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "4",
+        "unit_price": "274.67"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "40",
+        "unit_price": "8.86"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07061",
+    "supplier_id": "sup-06",
+    "order_date": "2026-03-31",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "8",
+        "unit_price": "92.15"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "10",
+        "unit_price": "19.31"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "11",
+        "unit_price": "17.02"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "18",
+        "unit_price": "7.59"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "33",
+        "unit_price": "29.75"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "3",
+        "unit_price": "22.87"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "1",
+        "unit_price": "8.70"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "5",
+        "unit_price": "19.58"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "9",
+        "unit_price": "10.12"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07062",
+    "supplier_id": "sup-08",
+    "order_date": "2026-01-09",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "14",
+        "unit_price": "17.47"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "1",
+        "unit_price": "91.78"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "161",
+        "unit_price": "9.84"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "6",
+        "unit_price": "63.12"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "8",
+        "unit_price": "72.51"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "10",
+        "unit_price": "97.86"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "8",
+        "unit_price": "225.10"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "29",
+        "unit_price": "17.96"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "61",
+        "unit_price": "6.22"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "10",
+        "unit_price": "72.69"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "262",
+        "unit_price": "2.88"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "56.90"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07063",
+    "supplier_id": "sup-06",
+    "order_date": "2026-05-10",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "15",
+        "unit_price": "11.26"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "1",
+        "unit_price": "8.48"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "7",
+        "unit_price": "10.98"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "10",
+        "unit_price": "5.78"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "1",
+        "unit_price": "26.26"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "9",
+        "unit_price": "95.44"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "2",
+        "unit_price": "29.89"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "110.22"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "33",
+        "unit_price": "29.84"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "6",
+        "unit_price": "92.89"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "25",
+        "unit_price": "9.35"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "18",
+        "unit_price": "12.82"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07064",
+    "supplier_id": "sup-12",
+    "order_date": "2026-05-18",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "5",
+        "unit_price": "5.58"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "4",
+        "unit_price": "477.24"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "3",
+        "unit_price": "66.29"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "8",
+        "unit_price": "109.49"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "9",
+        "unit_price": "89.19"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "12",
+        "unit_price": "27.96"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "86",
+        "unit_price": "6.77"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "12",
+        "unit_price": "227.91"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "14",
+        "unit_price": "105.88"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "66",
+        "unit_price": "5.88"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "6",
+        "unit_price": "395.93"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "13",
+        "unit_price": "26.50"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "15",
+        "unit_price": "42.41"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07065",
+    "supplier_id": "sup-05",
+    "order_date": "2026-01-28",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "56.5",
+        "unit_price": "140.27"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07066",
+    "supplier_id": "sup-12",
+    "order_date": "2026-02-17",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "2",
+        "unit_price": "119.88"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "5",
+        "unit_price": "3.65"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "3",
+        "unit_price": "35.60"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "7",
+        "unit_price": "73.77"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "20",
+        "unit_price": "47.25"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "11",
+        "unit_price": "5.34"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "18",
+        "unit_price": "37.14"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "7",
+        "unit_price": "33.45"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "9",
+        "unit_price": "172.97"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "7",
+        "unit_price": "65.51"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "3",
+        "unit_price": "374.43"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "1",
+        "unit_price": "124.84"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "88",
+        "unit_price": "7.08"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07067",
+    "supplier_id": "sup-03",
+    "order_date": "2026-02-22",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "16",
+        "unit_price": "82.97"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "211",
+        "unit_price": "3.99"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "1",
+        "unit_price": "50.14"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "10",
+        "unit_price": "74.78"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "16",
+        "unit_price": "158.28"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "4",
+        "unit_price": "36.10"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "5",
+        "unit_price": "196.73"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07068",
+    "supplier_id": "sup-02",
+    "order_date": "2026-05-09",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "3",
+        "unit_price": "475.27"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "67",
+        "unit_price": "11.29"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "4",
+        "unit_price": "69.62"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07069",
+    "supplier_id": "sup-11",
+    "order_date": "2026-01-03",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "3",
+        "unit_price": "29.80"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "3",
+        "unit_price": "67.49"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "9",
+        "unit_price": "5.38"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "13",
+        "unit_price": "32.46"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "7",
+        "unit_price": "65.18"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07070",
+    "supplier_id": "sup-05",
+    "order_date": "2026-03-01",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Training session, full day",
+        "quantity": "4",
+        "unit_price": "1093.99"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "2",
+        "unit_price": "881.01"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "826.86"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07071",
+    "supplier_id": "sup-08",
+    "order_date": "2026-05-15",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "178",
+        "unit_price": "5.30"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "4",
+        "unit_price": "74.37"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "5",
+        "unit_price": "218.03"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "32.46"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "188",
+        "unit_price": "7.22"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "5",
+        "unit_price": "70.99"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "2",
+        "unit_price": "80.44"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07072",
+    "supplier_id": "sup-08",
+    "order_date": "2026-01-21",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "1",
+        "unit_price": "66.05"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "20",
+        "unit_price": "3.57"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "5",
+        "unit_price": "54.59"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07073",
+    "supplier_id": "sup-07",
+    "order_date": "2026-02-25",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "3",
+        "unit_price": "399.75"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "12",
+        "unit_price": "66.07"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "2",
+        "unit_price": "75.15"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07074",
+    "supplier_id": "sup-08",
+    "order_date": "2026-05-05",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Pallet transport, national",
+        "quantity": "4",
+        "unit_price": "100.04"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07075",
+    "supplier_id": "sup-10",
+    "order_date": "2026-03-11",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Process review report, draft",
+        "quantity": "1",
+        "unit_price": "787.66"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "9",
+        "unit_price": "134.31"
+      },
+      {
+        "description": "Consulting, hours, junior",
+        "quantity": "24.5",
+        "unit_price": "85.75"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "53",
+        "unit_price": "162.74"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "658.65"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07076",
+    "supplier_id": "sup-06",
+    "order_date": "2026-05-08",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "3",
+        "unit_price": "17.62"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "11",
+        "unit_price": "9.81"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "9",
+        "unit_price": "65.51"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "12",
+        "unit_price": "10.51"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "9",
+        "unit_price": "67.19"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "18",
+        "unit_price": "22.85"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "9",
+        "unit_price": "66.44"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "38",
+        "unit_price": "27.69"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "2",
+        "unit_price": "20.58"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "20",
+        "unit_price": "10.12"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "10",
+        "unit_price": "13.25"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "8",
+        "unit_price": "53.49"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "22",
+        "unit_price": "7.81"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07077",
+    "supplier_id": "sup-02",
+    "order_date": "2026-05-21",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "6",
+        "unit_price": "52.48"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "5",
+        "unit_price": "54.90"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07078",
+    "supplier_id": "sup-06",
+    "order_date": "2026-01-12",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "1",
+        "unit_price": "82.64"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "13",
+        "unit_price": "10.24"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "1",
+        "unit_price": "26.69"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "4",
+        "unit_price": "9.32"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "19",
+        "unit_price": "5.41"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "5",
+        "unit_price": "8.79"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "17",
+        "unit_price": "20.36"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "33",
+        "unit_price": "26.31"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "25",
+        "unit_price": "24.40"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "12",
+        "unit_price": "10.73"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "9",
+        "unit_price": "49.36"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "18",
+        "unit_price": "20.03"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "10",
+        "unit_price": "83.56"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "6",
+        "unit_price": "108.82"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "16",
+        "unit_price": "6.38"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07079",
+    "supplier_id": "sup-08",
+    "order_date": "2026-02-08",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "20",
+        "unit_price": "5.62"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "3",
+        "unit_price": "49.53"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07080",
+    "supplier_id": "sup-11",
+    "order_date": "2026-05-30",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "40",
+        "unit_price": "24.01"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "17",
+        "unit_price": "18.98"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "5",
+        "unit_price": "10.51"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "2",
+        "unit_price": "8.08"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "11",
+        "unit_price": "7.58"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "2",
+        "unit_price": "64.50"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07081",
+    "supplier_id": "sup-06",
+    "order_date": "2026-01-30",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "37",
+        "unit_price": "27.44"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "16",
+        "unit_price": "13.60"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "83.59"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "5",
+        "unit_price": "9.78"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "5",
+        "unit_price": "10.04"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "1",
+        "unit_price": "98.36"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "13",
+        "unit_price": "7.95"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "14",
+        "unit_price": "7.39"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "7",
+        "unit_price": "32.81"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "13",
+        "unit_price": "16.93"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "1",
+        "unit_price": "9.42"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "2",
+        "unit_price": "81.09"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "6",
+        "unit_price": "20.16"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "8",
+        "unit_price": "89.40"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07082",
+    "supplier_id": "sup-10",
+    "order_date": "2026-01-25",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "724.44"
+      },
+      {
+        "description": "Consulting, hours, junior",
+        "quantity": "46.5",
+        "unit_price": "133.36"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "5",
+        "unit_price": "699.68"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "46",
+        "unit_price": "107.73"
+      },
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "3",
+        "unit_price": "165.08"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "792.41"
+      },
+      {
+        "description": "Workshop facilitation, days, on site",
+        "quantity": "2",
+        "unit_price": "1367.23"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "2",
+        "unit_price": "64.13"
+      },
+      {
+        "description": "Training session, full day",
+        "quantity": "4",
+        "unit_price": "1122.55"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "9.5",
+        "unit_price": "87.76"
+      },
+      {
+        "description": "Requirements workshop, follow-up",
+        "quantity": "1",
+        "unit_price": "780.11"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "204.44"
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": "1",
+        "unit_price": "1491.23"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "37.5",
+        "unit_price": "68.25"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07083",
+    "supplier_id": "sup-03",
+    "order_date": "2026-05-01",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "6",
+        "unit_price": "161.41"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "37.77"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "18",
+        "unit_price": "71.22"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07084",
+    "supplier_id": "sup-06",
+    "order_date": "2026-05-08",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "27",
+        "unit_price": "5.99"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "9",
+        "unit_price": "7.05"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07085",
+    "supplier_id": "sup-05",
+    "order_date": "2026-05-17",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "11",
+        "unit_price": "82.41"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "18.5",
+        "unit_price": "129.88"
+      },
+      {
+        "description": "Training session, full day",
+        "quantity": "3",
+        "unit_price": "922.54"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07086",
+    "supplier_id": "sup-12",
+    "order_date": "2026-03-10",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "9",
+        "unit_price": "203.08"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "8",
+        "unit_price": "155.01"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "7",
+        "unit_price": "128.96"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "7",
+        "unit_price": "70.16"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "2",
+        "unit_price": "168.58"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "85",
+        "unit_price": "8.91"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07087",
+    "supplier_id": "sup-08",
+    "order_date": "2026-01-03",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "184",
+        "unit_price": "7.91"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07088",
+    "supplier_id": "sup-08",
+    "order_date": "2026-04-26",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "31.58"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "8",
+        "unit_price": "66.21"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "86",
+        "unit_price": "11.36"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "23",
+        "unit_price": "44.53"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "5",
+        "unit_price": "41.23"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07089",
+    "supplier_id": "sup-06",
+    "order_date": "2025-12-31",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "15",
+        "unit_price": "17.94"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "110.58"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "20",
+        "unit_price": "6.05"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "2",
+        "unit_price": "12.29"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "4",
+        "unit_price": "25.63"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07090",
+    "supplier_id": "sup-02",
+    "order_date": "2026-05-20",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "1",
+        "unit_price": "129.83"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "96",
+        "unit_price": "10.24"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "4",
+        "unit_price": "42.38"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "2",
+        "unit_price": "311.54"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "4",
+        "unit_price": "399.11"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "11",
+        "unit_price": "61.94"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "66",
+        "unit_price": "11.33"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "2",
+        "unit_price": "439.02"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "5",
+        "unit_price": "81.71"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07091",
+    "supplier_id": "sup-08",
+    "order_date": "2026-05-18",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Customs clearance, export",
+        "quantity": "5",
+        "unit_price": "72.64"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "14",
+        "unit_price": "6.78"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "15",
+        "unit_price": "52.46"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "1",
+        "unit_price": "28.00"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "25.61"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07092",
+    "supplier_id": "sup-06",
+    "order_date": "2026-02-07",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "29",
+        "unit_price": "26.65"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07093",
+    "supplier_id": "sup-08",
+    "order_date": "2026-04-09",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "27",
+        "unit_price": "74.02"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "20.28"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "47",
+        "unit_price": "7.49"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "5",
+        "unit_price": "24.24"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "8",
+        "unit_price": "57.55"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07094",
+    "supplier_id": "sup-07",
+    "order_date": "2026-03-28",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "78",
+        "unit_price": "11.15"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07095",
+    "supplier_id": "sup-06",
+    "order_date": "2026-03-08",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "10",
+        "unit_price": "26.74"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "20",
+        "unit_price": "18.23"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "19",
+        "unit_price": "7.01"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "18",
+        "unit_price": "13.66"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "18",
+        "unit_price": "24.49"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07096",
+    "supplier_id": "sup-12",
+    "order_date": "2026-04-06",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "3",
+        "unit_price": "370.94"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "2",
+        "unit_price": "108.60"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "10",
+        "unit_price": "119.45"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "2",
+        "unit_price": "387.86"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "7",
+        "unit_price": "53.72"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "45",
+        "unit_price": "11.67"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "4",
+        "unit_price": "413.62"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "51",
+        "unit_price": "7.56"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "48",
+        "unit_price": "6.42"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "5",
+        "unit_price": "253.86"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "20",
+        "unit_price": "69.57"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "12",
+        "unit_price": "35.27"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "1",
+        "unit_price": "165.32"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "3",
+        "unit_price": "61.62"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "8",
+        "unit_price": "54.56"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07097",
+    "supplier_id": "sup-06",
+    "order_date": "2026-05-27",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "9",
+        "unit_price": "90.12"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "20",
+        "unit_price": "32.87"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "7",
+        "unit_price": "7.69"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "14",
+        "unit_price": "18.61"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "9",
+        "unit_price": "62.25"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "3",
+        "unit_price": "7.01"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "9",
+        "unit_price": "20.35"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "11",
+        "unit_price": "7.69"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "11",
+        "unit_price": "6.45"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07098",
+    "supplier_id": "sup-02",
+    "order_date": "2026-04-02",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "5",
+        "unit_price": "240.41"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "8",
+        "unit_price": "244.69"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "7",
+        "unit_price": "54.07"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "2",
+        "unit_price": "34.40"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "51",
+        "unit_price": "9.01"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "8",
+        "unit_price": "132.61"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "3",
+        "unit_price": "444.51"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "15",
+        "unit_price": "122.94"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "83",
+        "unit_price": "4.25"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07099",
+    "supplier_id": "sup-08",
+    "order_date": "2025-12-30",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "139",
+        "unit_price": "2.16"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07100",
+    "supplier_id": "sup-01",
+    "order_date": "2026-01-12",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "6",
+        "unit_price": "81.28"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "26",
+        "unit_price": "23.91"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "21",
+        "unit_price": "16.97"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "2",
+        "unit_price": "85.18"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "7",
+        "unit_price": "6.59"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07101",
+    "supplier_id": "sup-12",
+    "order_date": "2026-06-06",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "11",
+        "unit_price": "385.00"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "14",
+        "unit_price": "60.42"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "4",
+        "unit_price": "135.38"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "12",
+        "unit_price": "292.59"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "4",
+        "unit_price": "282.09"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07102",
+    "supplier_id": "sup-06",
+    "order_date": "2026-01-22",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "16",
+        "unit_price": "12.30"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "15",
+        "unit_price": "10.87"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "11",
+        "unit_price": "8.00"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "23",
+        "unit_price": "6.34"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "5",
+        "unit_price": "10.68"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "7",
+        "unit_price": "23.56"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "28",
+        "unit_price": "16.75"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "7",
+        "unit_price": "86.61"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "2",
+        "unit_price": "9.54"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "2",
+        "unit_price": "62.13"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07103",
+    "supplier_id": "sup-04",
+    "order_date": "2026-05-10",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "8",
+        "unit_price": "18.34"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "1",
+        "unit_price": "28.46"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "27",
+        "unit_price": "26.91"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "17",
+        "unit_price": "17.71"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "10",
+        "unit_price": "81.03"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "12",
+        "unit_price": "42.05"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "6",
+        "unit_price": "127.11"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "319.04"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07104",
+    "supplier_id": "sup-06",
+    "order_date": "2026-05-03",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "9",
+        "unit_price": "95.94"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "6",
+        "unit_price": "57.45"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "17",
+        "unit_price": "13.37"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "8",
+        "unit_price": "21.25"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "11",
+        "unit_price": "19.37"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "39",
+        "unit_price": "18.02"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "4",
+        "unit_price": "8.14"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "19",
+        "unit_price": "6.27"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "21",
+        "unit_price": "22.19"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "19",
+        "unit_price": "21.49"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "9",
+        "unit_price": "100.31"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "9",
+        "unit_price": "7.49"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "7",
+        "unit_price": "47.55"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "1",
+        "unit_price": "8.79"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07105",
+    "supplier_id": "sup-07",
+    "order_date": "2026-04-26",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "8",
+        "unit_price": "46.68"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "11",
+        "unit_price": "7.47"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07106",
+    "supplier_id": "sup-02",
+    "order_date": "2026-03-01",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "5",
+        "unit_price": "201.12"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "4",
+        "unit_price": "199.02"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "3",
+        "unit_price": "186.14"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "2",
+        "unit_price": "460.76"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "55",
+        "unit_price": "3.09"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "2",
+        "unit_price": "42.31"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "35",
+        "unit_price": "7.80"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "9",
+        "unit_price": "245.57"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "4",
+        "unit_price": "234.49"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "2",
+        "unit_price": "49.19"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "47",
+        "unit_price": "8.95"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "11",
+        "unit_price": "80.11"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07107",
+    "supplier_id": "sup-01",
+    "order_date": "2026-05-19",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "3",
+        "unit_price": "60.14"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "10",
+        "unit_price": "5.11"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07108",
+    "supplier_id": "sup-04",
+    "order_date": "2026-02-01",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "2",
+        "unit_price": "12.07"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07109",
+    "supplier_id": "sup-09",
+    "order_date": "2026-05-25",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "380.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07110",
+    "supplier_id": "sup-01",
+    "order_date": "2026-01-05",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "6",
+        "unit_price": "88.18"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "23",
+        "unit_price": "26.65"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "15",
+        "unit_price": "8.46"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "25",
+        "unit_price": "5.27"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "22",
+        "unit_price": "5.33"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "14",
+        "unit_price": "19.31"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "10",
+        "unit_price": "107.66"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "13",
+        "unit_price": "15.98"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07111",
+    "supplier_id": "sup-04",
+    "order_date": "2026-02-21",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "16",
+        "unit_price": "14.67"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "17",
+        "unit_price": "36.80"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "1",
+        "unit_price": "219.55"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "12",
+        "unit_price": "31.72"
+      },
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "5",
+        "unit_price": "33.17"
+      },
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "42.5",
+        "unit_price": "38.76"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "269.53"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "5",
+        "unit_price": "119.69"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "19",
+        "unit_price": "29.41"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "5",
+        "unit_price": "15.46"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07112",
+    "supplier_id": "sup-02",
+    "order_date": "2026-04-16",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "5",
+        "unit_price": "64.15"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "9",
+        "unit_price": "193.28"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "6",
+        "unit_price": "68.10"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "8",
+        "unit_price": "270.85"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "1",
+        "unit_price": "370.02"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "14",
+        "unit_price": "90.74"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "3",
+        "unit_price": "115.31"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07113",
+    "supplier_id": "sup-07",
+    "order_date": "2026-01-29",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "11",
+        "unit_price": "296.65"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "6",
+        "unit_price": "299.95"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "48",
+        "unit_price": "8.19"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "11",
+        "unit_price": "206.42"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "1",
+        "unit_price": "390.04"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07114",
+    "supplier_id": "sup-03",
+    "order_date": "2026-02-24",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "5",
+        "unit_price": "38.98"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "2",
+        "unit_price": "117.15"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "6",
+        "unit_price": "35.80"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "8",
+        "unit_price": "199.31"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "1",
+        "unit_price": "86.56"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "10",
+        "unit_price": "12.55"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "156",
+        "unit_price": "6.00"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "140",
+        "unit_price": "4.99"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "17",
+        "unit_price": "107.19"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "29",
+        "unit_price": "30.24"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "45.21"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07115",
+    "supplier_id": "sup-03",
+    "order_date": "2026-05-06",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "22",
+        "unit_price": "13.73"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "188",
+        "unit_price": "5.67"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "2",
+        "unit_price": "79.78"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "3",
+        "unit_price": "144.45"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "15",
+        "unit_price": "27.06"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "19.03"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "10",
+        "unit_price": "84.17"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "11",
+        "unit_price": "41.51"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "3",
+        "unit_price": "26.75"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "5",
+        "unit_price": "89.94"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07116",
+    "supplier_id": "sup-05",
+    "order_date": "2026-04-23",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Requirements workshop, kick-off, DN 82364",
+        "quantity": "1",
+        "unit_price": "772.60"
+      },
+      {
+        "description": "Project management, hours, standard, DN 82365",
+        "quantity": "38.5",
+        "unit_price": "70.98"
+      },
+      {
+        "description": "Travel expenses, rail, DN 82366",
+        "quantity": "2",
+        "unit_price": "243.01"
+      },
+      {
+        "description": "Process review report, draft, DN 82367",
+        "quantity": "1",
+        "unit_price": "512.80"
+      },
+      {
+        "description": "Travel expenses, rail, DN 82368",
+        "quantity": "3",
+        "unit_price": "243.01"
+      },
+      {
+        "description": "Travel expenses, rail, DN 82369",
+        "quantity": "1",
+        "unit_price": "243.01"
+      },
+      {
+        "description": "Travel expenses, flights, DN 82370",
+        "quantity": "2",
+        "unit_price": "240.56"
+      },
+      {
+        "description": "Requirements workshop, kick-off, DN 82371",
+        "quantity": "1",
+        "unit_price": "772.60"
+      },
+      {
+        "description": "Training session, half day, DN 82372",
+        "quantity": "3",
+        "unit_price": "513.70"
+      },
+      {
+        "description": "Workshop facilitation, days, remote, DN 82373",
+        "quantity": "1",
+        "unit_price": "751.78"
+      },
+      {
+        "description": "Workshop facilitation, days, remote, DN 82374",
+        "quantity": "4",
+        "unit_price": "751.78"
+      },
+      {
+        "description": "Training session, full day, DN 82375",
+        "quantity": "3",
+        "unit_price": "1015.49"
+      },
+      {
+        "description": "Consulting, hours, junior, DN 82376",
+        "quantity": "35",
+        "unit_price": "196.10"
+      },
+      {
+        "description": "Process review report, draft, DN 82377",
+        "quantity": "1",
+        "unit_price": "512.80"
+      },
+      {
+        "description": "Project management, hours, standard, DN 82378",
+        "quantity": "27",
+        "unit_price": "70.98"
+      },
+      {
+        "description": "Workshop facilitation, days, on site, DN 82379",
+        "quantity": "4",
+        "unit_price": "884.95"
+      },
+      {
+        "description": "Requirements workshop, follow-up, DN 82380",
+        "quantity": "1",
+        "unit_price": "682.39"
+      },
+      {
+        "description": "Travel expenses, flights, DN 82381",
+        "quantity": "2",
+        "unit_price": "240.56"
+      },
+      {
+        "description": "Workshop facilitation, days, remote, DN 82382",
+        "quantity": "2",
+        "unit_price": "751.78"
+      },
+      {
+        "description": "Requirements workshop, follow-up, DN 82383",
+        "quantity": "1",
+        "unit_price": "682.39"
+      },
+      {
+        "description": "Requirements workshop, kick-off, DN 82384",
+        "quantity": "1",
+        "unit_price": "772.60"
+      },
+      {
+        "description": "Workshop facilitation, days, on site, DN 82385",
+        "quantity": "1",
+        "unit_price": "884.95"
+      },
+      {
+        "description": "Workshop facilitation, days, on site, DN 82386",
+        "quantity": "1",
+        "unit_price": "884.95"
+      },
+      {
+        "description": "Project management, hours, standard, DN 82387",
+        "quantity": "4",
+        "unit_price": "70.98"
+      },
+      {
+        "description": "Requirements workshop, kick-off, DN 82388",
+        "quantity": "1",
+        "unit_price": "772.60"
+      },
+      {
+        "description": "Requirements workshop, follow-up, DN 82389",
+        "quantity": "1",
+        "unit_price": "682.39"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07117",
+    "supplier_id": "sup-10",
+    "order_date": "2026-05-19",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "1077.75"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "56",
+        "unit_price": "177.26"
+      },
+      {
+        "description": "Requirements workshop, follow-up",
+        "quantity": "1",
+        "unit_price": "533.80"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "291.37"
+      },
+      {
+        "description": "Training session, full day",
+        "quantity": "3",
+        "unit_price": "1526.89"
+      },
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "1",
+        "unit_price": "281.28"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "12",
+        "unit_price": "198.45"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07118",
+    "supplier_id": "sup-03",
+    "order_date": "2026-03-31",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Customs clearance, import",
+        "quantity": "5",
+        "unit_price": "87.18"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "7",
+        "unit_price": "31.16"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "7",
+        "unit_price": "69.92"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "248",
+        "unit_price": "2.30"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "2",
+        "unit_price": "56.38"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "11",
+        "unit_price": "192.22"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07119",
+    "supplier_id": "sup-02",
+    "order_date": "2026-03-13",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "4",
+        "unit_price": "423.32"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "9",
+        "unit_price": "230.05"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07120",
+    "supplier_id": "sup-10",
+    "order_date": "2025-12-17",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Process review report, draft",
+        "quantity": "1",
+        "unit_price": "998.89"
+      },
+      {
+        "description": "Consulting, hours, junior",
+        "quantity": "10.5",
+        "unit_price": "199.95"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "776.79"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "27",
+        "unit_price": "138.42"
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": "2",
+        "unit_price": "720.55"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "85.40"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "30.5",
+        "unit_price": "82.90"
+      },
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "3",
+        "unit_price": "120.33"
+      },
+      {
+        "description": "Workshop facilitation, days, on site",
+        "quantity": "5",
+        "unit_price": "727.53"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07121",
+    "supplier_id": "sup-06",
+    "order_date": "2026-03-19",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 48106",
+        "quantity": "23",
+        "unit_price": "4.26"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48107",
+        "quantity": "5",
+        "unit_price": "82.15"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 48108",
+        "quantity": "21",
+        "unit_price": "15.10"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48109",
+        "quantity": "10",
+        "unit_price": "82.15"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 48110",
+        "quantity": "13",
+        "unit_price": "4.26"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 48111",
+        "quantity": "11",
+        "unit_price": "19.67"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 48112",
+        "quantity": "28",
+        "unit_price": "4.26"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 48113",
+        "quantity": "19",
+        "unit_price": "29.47"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48114",
+        "quantity": "3",
+        "unit_price": "22.17"
+      },
+      {
+        "description": "Toner cartridge, cyan, DN 48115",
+        "quantity": "2",
+        "unit_price": "67.94"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad, DN 48116",
+        "quantity": "16",
+        "unit_price": "6.03"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48117",
+        "quantity": "6",
+        "unit_price": "6.14"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48118",
+        "quantity": "8",
+        "unit_price": "22.17"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 48119",
+        "quantity": "10",
+        "unit_price": "29.47"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white, DN 48120",
+        "quantity": "30",
+        "unit_price": "25.93"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48121",
+        "quantity": "4",
+        "unit_price": "6.14"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48122",
+        "quantity": "9",
+        "unit_price": "22.17"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48123",
+        "quantity": "4",
+        "unit_price": "6.14"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 48124",
+        "quantity": "18",
+        "unit_price": "19.67"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48125",
+        "quantity": "6",
+        "unit_price": "82.15"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4, DN 48126",
+        "quantity": "11",
+        "unit_price": "19.67"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue, DN 48127",
+        "quantity": "16",
+        "unit_price": "10.98"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48128",
+        "quantity": "11",
+        "unit_price": "22.17"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted, DN 48129",
+        "quantity": "18",
+        "unit_price": "9.56"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48130",
+        "quantity": "11",
+        "unit_price": "6.14"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48131",
+        "quantity": "10",
+        "unit_price": "82.15"
+      },
+      {
+        "description": "Toner cartridge, black, DN 48132",
+        "quantity": "6",
+        "unit_price": "82.15"
+      },
+      {
+        "description": "Desk organiser, bamboo, DN 48133",
+        "quantity": "9",
+        "unit_price": "21.35"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3, DN 48134",
+        "quantity": "19",
+        "unit_price": "15.10"
+      },
+      {
+        "description": "Toner cartridge, cyan, DN 48135",
+        "quantity": "8",
+        "unit_price": "67.94"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine, DN 48136",
+        "quantity": "11",
+        "unit_price": "4.26"
+      },
+      {
+        "description": "Toner cartridge, cyan, DN 48137",
+        "quantity": "8",
+        "unit_price": "67.94"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black, DN 48138",
+        "quantity": "13",
+        "unit_price": "6.14"
+      },
+      {
+        "description": "Desk organiser, mesh, DN 48139",
+        "quantity": "14",
+        "unit_price": "22.17"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 48140",
+        "quantity": "35",
+        "unit_price": "29.47"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled, DN 48141",
+        "quantity": "14",
+        "unit_price": "29.47"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07122",
+    "supplier_id": "sup-02",
+    "order_date": "2026-03-21",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Laptop stand, fixed, DN 18065",
+        "quantity": "4",
+        "unit_price": "52.88"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 18066",
+        "quantity": "8",
+        "unit_price": "227.26"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18067",
+        "quantity": "19",
+        "unit_price": "65.76"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 18068",
+        "quantity": "2",
+        "unit_price": "346.39"
+      },
+      {
+        "description": "Headset, mono, DN 18069",
+        "quantity": "7",
+        "unit_price": "93.33"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 18070",
+        "quantity": "22",
+        "unit_price": "8.55"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 18071",
+        "quantity": "6",
+        "unit_price": "180.82"
+      },
+      {
+        "description": "Headset, mono, DN 18072",
+        "quantity": "10",
+        "unit_price": "93.33"
+      },
+      {
+        "description": "Headset, stereo, DN 18073",
+        "quantity": "13",
+        "unit_price": "74.17"
+      },
+      {
+        "description": "Headset, mono, DN 18074",
+        "quantity": "12",
+        "unit_price": "93.33"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18075",
+        "quantity": "11",
+        "unit_price": "65.76"
+      },
+      {
+        "description": "Headset, stereo, DN 18076",
+        "quantity": "10",
+        "unit_price": "74.17"
+      },
+      {
+        "description": "Laptop stand, fixed, DN 18077",
+        "quantity": "5",
+        "unit_price": "52.88"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 18078",
+        "quantity": "7",
+        "unit_price": "4.98"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 18079",
+        "quantity": "6",
+        "unit_price": "227.26"
+      },
+      {
+        "description": "Network switch, 48 ports, DN 18080",
+        "quantity": "2",
+        "unit_price": "163.79"
+      },
+      {
+        "description": "Headset, stereo, DN 18081",
+        "quantity": "4",
+        "unit_price": "74.17"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18082",
+        "quantity": "8",
+        "unit_price": "65.76"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 18083",
+        "quantity": "93",
+        "unit_price": "4.98"
+      },
+      {
+        "description": "Network switch, 24 ports, DN 18084",
+        "quantity": "4",
+        "unit_price": "346.39"
+      },
+      {
+        "description": "Headset, mono, DN 18085",
+        "quantity": "10",
+        "unit_price": "93.33"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 18086",
+        "quantity": "8",
+        "unit_price": "180.82"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 18087",
+        "quantity": "9",
+        "unit_price": "8.55"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18088",
+        "quantity": "3",
+        "unit_price": "65.76"
+      },
+      {
+        "description": "USB-C docking station, dual display, DN 18089",
+        "quantity": "3",
+        "unit_price": "180.82"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 18090",
+        "quantity": "73",
+        "unit_price": "8.55"
+      },
+      {
+        "description": "Monitor 27 inch, 4K, DN 18091",
+        "quantity": "8",
+        "unit_price": "233.98"
+      },
+      {
+        "description": "Monitor 27 inch, QHD, DN 18092",
+        "quantity": "10",
+        "unit_price": "227.26"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless, DN 18093",
+        "quantity": "5",
+        "unit_price": "65.76"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 18094",
+        "quantity": "31",
+        "unit_price": "4.98"
+      },
+      {
+        "description": "Headset, stereo, DN 18095",
+        "quantity": "6",
+        "unit_price": "74.17"
+      },
+      {
+        "description": "Monitor 27 inch, 4K, DN 18096",
+        "quantity": "12",
+        "unit_price": "233.98"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m, DN 18097",
+        "quantity": "22",
+        "unit_price": "4.98"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m, DN 18098",
+        "quantity": "40",
+        "unit_price": "8.55"
+      },
+      {
+        "description": "USB-C docking station, single display, DN 18099",
+        "quantity": "12",
+        "unit_price": "142.59"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07123",
+    "supplier_id": "sup-03",
+    "order_date": "2026-04-21",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "17",
+        "unit_price": "71.18"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "4",
+        "unit_price": "77.11"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "39.90"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "1",
+        "unit_price": "43.45"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "4",
+        "unit_price": "128.74"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07124",
+    "supplier_id": "sup-09",
+    "order_date": "2026-04-20",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "3",
+        "unit_price": "33.21"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "5",
+        "unit_price": "16.14"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "4",
+        "unit_price": "122.86"
+      },
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "8",
+        "unit_price": "34.85"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "1",
+        "unit_price": "17.93"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "8",
+        "unit_price": "30.07"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "299.89"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "15",
+        "unit_price": "23.43"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07125",
+    "supplier_id": "sup-01",
+    "order_date": "2026-01-30",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "24",
+        "unit_price": "26.49"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "10",
+        "unit_price": "23.00"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "2",
+        "unit_price": "11.99"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "12",
+        "unit_price": "7.82"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "2",
+        "unit_price": "48.87"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "27",
+        "unit_price": "6.59"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "4",
+        "unit_price": "82.23"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "2",
+        "unit_price": "55.58"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "7",
+        "unit_price": "101.42"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07126",
+    "supplier_id": "sup-04",
+    "order_date": "2026-02-02",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "79",
+        "unit_price": "23.09"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "14",
+        "unit_price": "18.89"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07127",
+    "supplier_id": "sup-03",
+    "order_date": "2026-01-19",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "6",
+        "unit_price": "64.63"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "8",
+        "unit_price": "53.59"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "39",
+        "unit_price": "6.47"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "57.87"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "4",
+        "unit_price": "51.11"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07128",
+    "supplier_id": "sup-01",
+    "order_date": "2026-03-15",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "3",
+        "unit_price": "13.06"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "1",
+        "unit_price": "31.39"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07129",
+    "supplier_id": "sup-02",
+    "order_date": "2026-03-13",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "10",
+        "unit_price": "308.46"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "4",
+        "unit_price": "471.57"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "15",
+        "unit_price": "28.35"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "2",
+        "unit_price": "450.09"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "9",
+        "unit_price": "37.37"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07130",
+    "supplier_id": "sup-06",
+    "order_date": "2026-04-26",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "8",
+        "unit_price": "106.04"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07131",
+    "supplier_id": "sup-10",
+    "order_date": "2026-03-01",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Training session, half day",
+        "quantity": "2",
+        "unit_price": "1348.16"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "1033.95"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "3",
+        "unit_price": "118.89"
+      },
+      {
+        "description": "Requirements workshop, follow-up",
+        "quantity": "1",
+        "unit_price": "761.11"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "812.87"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07132",
+    "supplier_id": "sup-04",
+    "order_date": "2026-02-18",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "3",
+        "unit_price": "33.25"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "8",
+        "unit_price": "136.94"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "10",
+        "unit_price": "15.67"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "2",
+        "unit_price": "52.19"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "241.66"
+      },
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "68",
+        "unit_price": "27.12"
+      },
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "13",
+        "unit_price": "30.59"
+      },
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "1",
+        "unit_price": "26.25"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "372.19"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "18",
+        "unit_price": "33.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07133",
+    "supplier_id": "sup-12",
+    "order_date": "2026-01-08",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "3",
+        "unit_price": "171.15"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "2",
+        "unit_price": "96.40"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "25",
+        "unit_price": "9.31"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "9",
+        "unit_price": "59.05"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "3",
+        "unit_price": "193.99"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "4",
+        "unit_price": "128.43"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07134",
+    "supplier_id": "sup-07",
+    "order_date": "2026-03-13",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "59",
+        "unit_price": "7.42"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "14",
+        "unit_price": "85.04"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "3",
+        "unit_price": "245.03"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "6",
+        "unit_price": "245.52"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "9",
+        "unit_price": "109.12"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "15",
+        "unit_price": "111.51"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "3",
+        "unit_price": "112.24"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "3",
+        "unit_price": "240.70"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "33",
+        "unit_price": "5.19"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "4",
+        "unit_price": "402.48"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "2",
+        "unit_price": "27.78"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07135",
+    "supplier_id": "sup-06",
+    "order_date": "2026-02-14",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "2",
+        "unit_price": "118.02"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "16",
+        "unit_price": "10.33"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07136",
+    "supplier_id": "sup-04",
+    "order_date": "2026-03-01",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "1",
+        "unit_price": "94.16"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "7",
+        "unit_price": "81.75"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "15",
+        "unit_price": "30.58"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07137",
+    "supplier_id": "sup-01",
+    "order_date": "2026-02-11",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "10",
+        "unit_price": "65.38"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "7",
+        "unit_price": "18.93"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "7",
+        "unit_price": "85.27"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "18",
+        "unit_price": "10.88"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A3",
+        "quantity": "14",
+        "unit_price": "14.37"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "1",
+        "unit_price": "7.82"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "11",
+        "unit_price": "29.33"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "13",
+        "unit_price": "19.34"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "3",
+        "unit_price": "102.90"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "28",
+        "unit_price": "31.17"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07138",
+    "supplier_id": "sup-03",
+    "order_date": "2026-01-28",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "142",
+        "unit_price": "3.66"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "1",
+        "unit_price": "84.11"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "153",
+        "unit_price": "5.56"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "22",
+        "unit_price": "57.97"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "59",
+        "unit_price": "5.65"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "12",
+        "unit_price": "173.12"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07139",
+    "supplier_id": "sup-09",
+    "order_date": "2026-02-28",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "78.5",
+        "unit_price": "37.58"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "5",
+        "unit_price": "16.14"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07140",
+    "supplier_id": "sup-03",
+    "order_date": "2026-04-29",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Customs clearance, import",
+        "quantity": "5",
+        "unit_price": "45.06"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07141",
+    "supplier_id": "sup-08",
+    "order_date": "2025-12-17",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Courier delivery, economy, DN 69545",
+        "quantity": "18",
+        "unit_price": "65.85"
+      },
+      {
+        "description": "Pallet transport, regional, DN 69546",
+        "quantity": "20",
+        "unit_price": "213.60"
+      },
+      {
+        "description": "Packaging materials, pallet wrap, DN 69547",
+        "quantity": "2",
+        "unit_price": "38.85"
+      },
+      {
+        "description": "Pallet transport, national, DN 69548",
+        "quantity": "11",
+        "unit_price": "109.17"
+      },
+      {
+        "description": "Customs clearance, import, DN 69549",
+        "quantity": "4",
+        "unit_price": "119.65"
+      },
+      {
+        "description": "Handling fee, outbound, DN 69550",
+        "quantity": "118",
+        "unit_price": "3.23"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 69551",
+        "quantity": "50",
+        "unit_price": "5.65"
+      },
+      {
+        "description": "Pallet transport, national, DN 69552",
+        "quantity": "2",
+        "unit_price": "109.17"
+      },
+      {
+        "description": "Handling fee, inbound, DN 69553",
+        "quantity": "238",
+        "unit_price": "2.43"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 69554",
+        "quantity": "65",
+        "unit_price": "5.65"
+      },
+      {
+        "description": "Courier delivery, economy, DN 69555",
+        "quantity": "13",
+        "unit_price": "65.85"
+      },
+      {
+        "description": "Packaging materials, pallet wrap, DN 69556",
+        "quantity": "2",
+        "unit_price": "38.85"
+      },
+      {
+        "description": "Customs clearance, export, DN 69557",
+        "quantity": "3",
+        "unit_price": "61.26"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 69558",
+        "quantity": "66",
+        "unit_price": "5.65"
+      },
+      {
+        "description": "Handling fee, inbound, DN 69559",
+        "quantity": "158",
+        "unit_price": "2.43"
+      },
+      {
+        "description": "Courier delivery, economy, DN 69560",
+        "quantity": "17",
+        "unit_price": "65.85"
+      },
+      {
+        "description": "Courier delivery, next day, DN 69561",
+        "quantity": "26",
+        "unit_price": "44.66"
+      },
+      {
+        "description": "Courier delivery, next day, DN 69562",
+        "quantity": "21",
+        "unit_price": "44.66"
+      },
+      {
+        "description": "Packaging materials, pallet wrap, DN 69563",
+        "quantity": "8",
+        "unit_price": "38.85"
+      },
+      {
+        "description": "Courier delivery, next day, DN 69564",
+        "quantity": "11",
+        "unit_price": "44.66"
+      },
+      {
+        "description": "Fuel surcharge, month-end, DN 69565",
+        "quantity": "1",
+        "unit_price": "31.59"
+      },
+      {
+        "description": "Courier delivery, economy, DN 69566",
+        "quantity": "3",
+        "unit_price": "65.85"
+      },
+      {
+        "description": "Handling fee, outbound, DN 69567",
+        "quantity": "46",
+        "unit_price": "3.23"
+      },
+      {
+        "description": "Packaging materials, stretch film, DN 69568",
+        "quantity": "4",
+        "unit_price": "31.28"
+      },
+      {
+        "description": "Handling fee, outbound, DN 69569",
+        "quantity": "71",
+        "unit_price": "3.23"
+      },
+      {
+        "description": "Packaging materials, cartons, DN 69570",
+        "quantity": "9",
+        "unit_price": "33.51"
+      },
+      {
+        "description": "Courier delivery, next day, DN 69571",
+        "quantity": "15",
+        "unit_price": "44.66"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07142",
+    "supplier_id": "sup-06",
+    "order_date": "2026-05-04",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "39",
+        "unit_price": "24.30"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "62.54"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07143",
+    "supplier_id": "sup-11",
+    "order_date": "2026-02-20",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "29",
+        "unit_price": "30.83"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07144",
+    "supplier_id": "sup-02",
+    "order_date": "2026-03-03",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "2",
+        "unit_price": "132.79"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "10",
+        "unit_price": "243.26"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "10",
+        "unit_price": "99.87"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "1",
+        "unit_price": "187.58"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07145",
+    "supplier_id": "sup-07",
+    "order_date": "2026-02-18",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "9",
+        "unit_price": "82.24"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "74",
+        "unit_price": "3.86"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "4",
+        "unit_price": "399.11"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "7",
+        "unit_price": "356.67"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "9",
+        "unit_price": "175.51"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "9",
+        "unit_price": "153.84"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "9",
+        "unit_price": "310.54"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "64",
+        "unit_price": "3.08"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "3",
+        "unit_price": "416.37"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "3",
+        "unit_price": "47.91"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07146",
+    "supplier_id": "sup-06",
+    "order_date": "2026-01-19",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "13",
+        "unit_price": "13.45"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "18",
+        "unit_price": "24.15"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "18",
+        "unit_price": "27.72"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "10",
+        "unit_price": "29.58"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "2",
+        "unit_price": "8.50"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "4",
+        "unit_price": "109.29"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "4",
+        "unit_price": "50.31"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "110.39"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "23",
+        "unit_price": "5.35"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "13",
+        "unit_price": "4.67"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "10",
+        "unit_price": "10.68"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "15",
+        "unit_price": "25.82"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07147",
+    "supplier_id": "sup-07",
+    "order_date": "2026-02-24",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "6",
+        "unit_price": "42.20"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "1",
+        "unit_price": "159.11"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07148",
+    "supplier_id": "sup-09",
+    "order_date": "2026-01-25",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "9.5",
+        "unit_price": "49.19"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "69.5",
+        "unit_price": "26.41"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "6",
+        "unit_price": "168.56"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "14",
+        "unit_price": "34.58"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "19",
+        "unit_price": "24.17"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "8",
+        "unit_price": "10.29"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "161.64"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "230.72"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "13",
+        "unit_price": "35.72"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07149",
+    "supplier_id": "sup-03",
+    "order_date": "2026-03-18",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Customs clearance, export",
+        "quantity": "1",
+        "unit_price": "102.47"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "9",
+        "unit_price": "160.41"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "27",
+        "unit_price": "85.76"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "10",
+        "unit_price": "29.02"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "9",
+        "unit_price": "71.25"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "167",
+        "unit_price": "10.63"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "34.18"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "5",
+        "unit_price": "159.49"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "19",
+        "unit_price": "40.76"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "6",
+        "unit_price": "53.93"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "120",
+        "unit_price": "4.93"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "169",
+        "unit_price": "3.71"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07150",
+    "supplier_id": "sup-05",
+    "order_date": "2026-04-07",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "216.94"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07151",
+    "supplier_id": "sup-07",
+    "order_date": "2026-01-12",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "13",
+        "unit_price": "41.63"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "11",
+        "unit_price": "145.84"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "15",
+        "unit_price": "72.31"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07152",
+    "supplier_id": "sup-07",
+    "order_date": "2026-04-16",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "6",
+        "unit_price": "281.88"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "1",
+        "unit_price": "237.77"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "8",
+        "unit_price": "128.08"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "11",
+        "unit_price": "74.10"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "35",
+        "unit_price": "9.32"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "33",
+        "unit_price": "10.34"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07153",
+    "supplier_id": "sup-01",
+    "order_date": "2026-04-10",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "18",
+        "unit_price": "6.02"
+      },
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "10",
+        "unit_price": "48.34"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "9",
+        "unit_price": "16.13"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "3",
+        "unit_price": "71.23"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "3",
+        "unit_price": "18.09"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07154",
+    "supplier_id": "sup-05",
+    "order_date": "2026-05-03",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "3",
+        "unit_price": "324.82"
+      },
+      {
+        "description": "Workshop facilitation, days, on site",
+        "quantity": "4",
+        "unit_price": "812.33"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "57.5",
+        "unit_price": "196.08"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "2",
+        "unit_price": "155.10"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "1012.12"
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": "3",
+        "unit_price": "1116.91"
+      },
+      {
+        "description": "Training session, full day",
+        "quantity": "2",
+        "unit_price": "1469.10"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "382.79"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "36.5",
+        "unit_price": "111.33"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "675.11"
+      },
+      {
+        "description": "Requirements workshop, follow-up",
+        "quantity": "1",
+        "unit_price": "770.65"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "3",
+        "unit_price": "131.30"
+      },
+      {
+        "description": "Process review report, draft",
+        "quantity": "1",
+        "unit_price": "930.86"
+      },
+      {
+        "description": "Consulting, hours, junior",
+        "quantity": "18.5",
+        "unit_price": "148.57"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07155",
+    "supplier_id": "sup-11",
+    "order_date": "2026-04-30",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "3",
+        "unit_price": "13.52"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07156",
+    "supplier_id": "sup-03",
+    "order_date": "2026-01-24",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Handling fee, inbound, DN 18934",
+        "quantity": "129",
+        "unit_price": "5.23"
+      },
+      {
+        "description": "Packaging materials, stretch film, DN 18935",
+        "quantity": "6",
+        "unit_price": "68.57"
+      },
+      {
+        "description": "Handling fee, inbound, DN 18936",
+        "quantity": "280",
+        "unit_price": "5.23"
+      },
+      {
+        "description": "Pallet transport, regional, DN 18937",
+        "quantity": "6",
+        "unit_price": "214.94"
+      },
+      {
+        "description": "Courier delivery, economy, DN 18938",
+        "quantity": "25",
+        "unit_price": "38.04"
+      },
+      {
+        "description": "Handling fee, inbound, DN 18939",
+        "quantity": "114",
+        "unit_price": "5.23"
+      },
+      {
+        "description": "Customs clearance, export, DN 18940",
+        "quantity": "3",
+        "unit_price": "87.17"
+      },
+      {
+        "description": "Packaging materials, cartons, DN 18941",
+        "quantity": "3",
+        "unit_price": "34.50"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18942",
+        "quantity": "45",
+        "unit_price": "5.48"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled, DN 18943",
+        "quantity": "175",
+        "unit_price": "11.82"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18944",
+        "quantity": "112",
+        "unit_price": "5.48"
+      },
+      {
+        "description": "Courier delivery, economy, DN 18945",
+        "quantity": "14",
+        "unit_price": "38.04"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18946",
+        "quantity": "135",
+        "unit_price": "5.48"
+      },
+      {
+        "description": "Packaging materials, cartons, DN 18947",
+        "quantity": "6",
+        "unit_price": "34.50"
+      },
+      {
+        "description": "Courier delivery, economy, DN 18948",
+        "quantity": "23",
+        "unit_price": "38.04"
+      },
+      {
+        "description": "Courier delivery, next day, DN 18949",
+        "quantity": "25",
+        "unit_price": "70.92"
+      },
+      {
+        "description": "Packaging materials, stretch film, DN 18950",
+        "quantity": "1",
+        "unit_price": "68.57"
+      },
+      {
+        "description": "Handling fee, outbound, DN 18951",
+        "quantity": "282",
+        "unit_price": "5.20"
+      },
+      {
+        "description": "Fuel surcharge, month-end, DN 18952",
+        "quantity": "1",
+        "unit_price": "24.38"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled, DN 18953",
+        "quantity": "16",
+        "unit_price": "11.82"
+      },
+      {
+        "description": "Customs clearance, export, DN 18954",
+        "quantity": "3",
+        "unit_price": "87.17"
+      },
+      {
+        "description": "Packaging materials, pallet wrap, DN 18955",
+        "quantity": "4",
+        "unit_price": "63.53"
+      },
+      {
+        "description": "Handling fee, outbound, DN 18956",
+        "quantity": "89",
+        "unit_price": "5.20"
+      },
+      {
+        "description": "Courier delivery, same day, DN 18957",
+        "quantity": "7",
+        "unit_price": "28.73"
+      },
+      {
+        "description": "Customs clearance, import, DN 18958",
+        "quantity": "4",
+        "unit_price": "79.09"
+      },
+      {
+        "description": "Courier delivery, economy, DN 18959",
+        "quantity": "15",
+        "unit_price": "38.04"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18960",
+        "quantity": "140",
+        "unit_price": "5.48"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18961",
+        "quantity": "160",
+        "unit_price": "5.48"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07157",
+    "supplier_id": "sup-12",
+    "order_date": "2026-03-03",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "9",
+        "unit_price": "225.62"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07158",
+    "supplier_id": "sup-02",
+    "order_date": "2025-12-29",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "15",
+        "unit_price": "57.82"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07159",
+    "supplier_id": "sup-11",
+    "order_date": "2026-05-14",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "3",
+        "unit_price": "64.77"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "22",
+        "unit_price": "5.72"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "20",
+        "unit_price": "13.44"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "1",
+        "unit_price": "13.51"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07160",
+    "supplier_id": "sup-04",
+    "order_date": "2026-03-04",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "11",
+        "unit_price": "46.05"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "6",
+        "unit_price": "24.09"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "1",
+        "unit_price": "155.64"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "25",
+        "unit_price": "36.29"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "18",
+        "unit_price": "10.99"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "20",
+        "unit_price": "32.34"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "8.5",
+        "unit_price": "46.63"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "6",
+        "unit_price": "80.19"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07161",
+    "supplier_id": "sup-03",
+    "order_date": "2026-01-21",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Customs clearance, import",
+        "quantity": "2",
+        "unit_price": "95.65"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "17",
+        "unit_price": "14.86"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "50",
+        "unit_price": "5.98"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "10",
+        "unit_price": "52.01"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "10",
+        "unit_price": "64.16"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "167",
+        "unit_price": "10.07"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "13",
+        "unit_price": "45.75"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "143",
+        "unit_price": "2.74"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "110",
+        "unit_price": "7.31"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "28.95"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "1",
+        "unit_price": "77.12"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "5",
+        "unit_price": "52.20"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "6",
+        "unit_price": "59.30"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07162",
+    "supplier_id": "sup-09",
+    "order_date": "2026-02-19",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "77",
+        "unit_price": "25.95"
+      },
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "9.5",
+        "unit_price": "31.53"
+      },
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "6",
+        "unit_price": "22.67"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "7.5",
+        "unit_price": "31.79"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "27",
+        "unit_price": "14.16"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "255.96"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "9",
+        "unit_price": "84.00"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "387.10"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "11",
+        "unit_price": "29.20"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "9",
+        "unit_price": "78.68"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "13",
+        "unit_price": "24.04"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "2",
+        "unit_price": "30.95"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "1",
+        "unit_price": "24.15"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "19",
+        "unit_price": "24.52"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07163",
+    "supplier_id": "sup-04",
+    "order_date": "2026-01-01",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "9",
+        "unit_price": "19.94"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07164",
+    "supplier_id": "sup-11",
+    "order_date": "2026-04-06",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "1",
+        "unit_price": "13.97"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "6",
+        "unit_price": "55.29"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "23",
+        "unit_price": "10.21"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "15",
+        "unit_price": "6.56"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07165",
+    "supplier_id": "sup-03",
+    "order_date": "2026-03-03",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "30",
+        "unit_price": "79.33"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "5",
+        "unit_price": "57.28"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07166",
+    "supplier_id": "sup-08",
+    "order_date": "2025-12-13",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Customs clearance, export",
+        "quantity": "3",
+        "unit_price": "92.52"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "228",
+        "unit_price": "2.65"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "169",
+        "unit_price": "8.18"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07167",
+    "supplier_id": "sup-04",
+    "order_date": "2025-12-19",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "1",
+        "unit_price": "97.58"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "16",
+        "unit_price": "13.95"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "17",
+        "unit_price": "30.40"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "233.71"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "8.5",
+        "unit_price": "40.50"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07168",
+    "supplier_id": "sup-07",
+    "order_date": "2026-03-10",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "11",
+        "unit_price": "222.72"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "15",
+        "unit_price": "36.64"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07169",
+    "supplier_id": "sup-02",
+    "order_date": "2026-03-04",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "4",
+        "unit_price": "431.51"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "20",
+        "unit_price": "47.23"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "73",
+        "unit_price": "3.31"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "1",
+        "unit_price": "53.13"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07170",
+    "supplier_id": "sup-01",
+    "order_date": "2026-02-11",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "7",
+        "unit_price": "13.04"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "7",
+        "unit_price": "25.55"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "1",
+        "unit_price": "13.04"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07171",
+    "supplier_id": "sup-11",
+    "order_date": "2026-04-06",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "20",
+        "unit_price": "24.58"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "3",
+        "unit_price": "8.82"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "30",
+        "unit_price": "7.95"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07172",
+    "supplier_id": "sup-09",
+    "order_date": "2026-01-17",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "23.5",
+        "unit_price": "34.03"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "1",
+        "unit_price": "258.70"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "16",
+        "unit_price": "34.32"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "2",
+        "unit_price": "323.54"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "16",
+        "unit_price": "9.09"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "4",
+        "unit_price": "10.39"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07173",
+    "supplier_id": "sup-08",
+    "order_date": "2026-05-30",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "9",
+        "unit_price": "44.00"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "10",
+        "unit_price": "76.55"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "253",
+        "unit_price": "2.71"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "5",
+        "unit_price": "126.13"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "4",
+        "unit_price": "107.43"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07174",
+    "supplier_id": "sup-10",
+    "order_date": "2026-02-27",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "243.08"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07175",
+    "supplier_id": "sup-05",
+    "order_date": "2026-02-25",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Process review report, draft",
+        "quantity": "1",
+        "unit_price": "351.86"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "41.5",
+        "unit_price": "85.39"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "3",
+        "unit_price": "1363.93"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "569.67"
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": "1",
+        "unit_price": "865.46"
+      },
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "2",
+        "unit_price": "83.48"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "1",
+        "unit_price": "392.68"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "700.19"
+      },
+      {
+        "description": "Workshop facilitation, days, on site",
+        "quantity": "5",
+        "unit_price": "652.63"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07176",
+    "supplier_id": "sup-08",
+    "order_date": "2026-01-09",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "1",
+        "unit_price": "191.93"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07177",
+    "supplier_id": "sup-10",
+    "order_date": "2026-03-31",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "60",
+        "unit_price": "217.92"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "44",
+        "unit_price": "182.91"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "854.83"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07178",
+    "supplier_id": "sup-12",
+    "order_date": "2025-12-23",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "4",
+        "unit_price": "107.33"
+      },
+      {
+        "description": "Laptop stand, fixed",
+        "quantity": "10",
+        "unit_price": "59.32"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "1",
+        "unit_price": "319.01"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "43",
+        "unit_price": "5.23"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "2",
+        "unit_price": "45.94"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "66",
+        "unit_price": "10.96"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "3",
+        "unit_price": "90.51"
+      },
+      {
+        "description": "Network switch, 8 ports",
+        "quantity": "3",
+        "unit_price": "244.75"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "9",
+        "unit_price": "190.67"
+      },
+      {
+        "description": "USB-C docking station, single display",
+        "quantity": "4",
+        "unit_price": "175.21"
+      },
+      {
+        "description": "Keyboard and mouse set, wireless",
+        "quantity": "5",
+        "unit_price": "41.98"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "1",
+        "unit_price": "69.45"
+      },
+      {
+        "description": "Patch cable Cat6, 1 m",
+        "quantity": "91",
+        "unit_price": "9.33"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "7",
+        "unit_price": "262.78"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "18",
+        "unit_price": "71.76"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07179",
+    "supplier_id": "sup-09",
+    "order_date": "2026-03-16",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "19",
+        "unit_price": "23.18"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "143.79"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "17",
+        "unit_price": "25.16"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07180",
+    "supplier_id": "sup-05",
+    "order_date": "2025-12-20",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "321.58"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "550.19"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "14",
+        "unit_price": "83.03"
+      },
+      {
+        "description": "Travel expenses, flights",
+        "quantity": "3",
+        "unit_price": "195.54"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "40",
+        "unit_price": "85.00"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "18",
+        "unit_price": "203.08"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "853.90"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07181",
+    "supplier_id": "sup-08",
+    "order_date": "2026-05-19",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "4",
+        "unit_price": "60.98"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "9",
+        "unit_price": "72.50"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "22",
+        "unit_price": "29.93"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07182",
+    "supplier_id": "sup-01",
+    "order_date": "2026-02-21",
+    "currency": "GBP",
+    "lines": [
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "2",
+        "unit_price": "6.66"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "10",
+        "unit_price": "98.54"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-2026-07183",
+    "supplier_id": "sup-06",
+    "order_date": "2026-03-07",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "28",
+        "unit_price": "12.85"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "5",
+        "unit_price": "13.86"
+      }
+    ]
+  }
+]

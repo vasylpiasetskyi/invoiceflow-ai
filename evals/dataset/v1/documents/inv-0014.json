@@ -1,0 +1,50 @@
+{
+  "doc_id": "inv-0014",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4887",
+    "invoice_date": "2026-04-29",
+    "due_date": null,
+    "currency": "EUR",
+    "po_number": "PO-2026-07054",
+    "subtotal": "1112.29",
+    "tax": "255.83",
+    "total": "1368.12",
+    "line_items": [
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "10",
+        "unit_price": "72.06",
+        "amount": "720.60"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "6",
+        "unit_price": "31.91",
+        "amount": "191.46"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "3",
+        "unit_price": "60.10",
+        "amount": "180.30"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "19.93",
+        "amount": "19.93"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "missing_field",
+      "detail": "due_date is not on the document"
+    }
+  ]
+}

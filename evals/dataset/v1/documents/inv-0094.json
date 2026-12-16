@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0094",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "162",
+    "invoice_date": "2026-05-21",
+    "due_date": "2026-07-05",
+    "currency": "USD",
+    "po_number": "PO-2026-07130",
+    "subtotal": "848.32",
+    "tax": "53.02",
+    "total": "901.34",
+    "line_items": [
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "8",
+        "unit_price": "106.04",
+        "amount": "848.32"
+      }
+    ]
+  },
+  "problems": []
+}

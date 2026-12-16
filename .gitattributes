@@ -1,0 +1,2 @@
+# Dataset files are checksummed byte for byte: never convert line endings.
+evals/dataset/v*/** -text

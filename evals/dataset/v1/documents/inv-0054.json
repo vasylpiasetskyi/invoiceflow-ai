@@ -1,0 +1,32 @@
+{
+  "doc_id": "inv-0054",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "156",
+    "invoice_date": null,
+    "due_date": "2026-04-22",
+    "currency": "USD",
+    "po_number": "PO-2026-07092",
+    "subtotal": "772.85",
+    "tax": "0.00",
+    "total": "772.85",
+    "line_items": [
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "29",
+        "unit_price": "26.65",
+        "amount": "772.85"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "missing_field",
+      "detail": "invoice_date is not on the document"
+    }
+  ]
+}

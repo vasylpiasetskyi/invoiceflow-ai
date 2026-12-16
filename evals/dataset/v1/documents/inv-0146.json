@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0146",
+  "layout": "european",
+  "supplier_id": "sup-09",
+  "tax_rate": "19",
+  "invoice": {
+    "supplier_name": "Corrisand Cleaning GmbH",
+    "supplier_tax_id": "DE218401107",
+    "invoice_number": "1620",
+    "invoice_date": "2026-04-12",
+    "due_date": "2026-04-26",
+    "currency": "EUR",
+    "po_number": "PO-2026-07179",
+    "subtotal": "1155.72",
+    "tax": "219.59",
+    "total": "1375.31",
+    "line_items": [
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "19",
+        "unit_price": "23.18",
+        "amount": "440.42"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "143.79",
+        "amount": "287.58"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "17",
+        "unit_price": "25.16",
+        "amount": "427.72"
+      }
+    ]
+  },
+  "problems": []
+}

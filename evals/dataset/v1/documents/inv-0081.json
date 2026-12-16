@@ -1,0 +1,57 @@
+{
+  "doc_id": "inv-0081",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004920",
+    "invoice_date": "2026-04-08",
+    "due_date": "2026-05-23",
+    "currency": "GBP",
+    "po_number": "PO-2026-07118",
+    "subtotal": "3941.04",
+    "tax": "788.21",
+    "total": "4729.25",
+    "line_items": [
+      {
+        "description": "Customs clearance, import",
+        "quantity": "5",
+        "unit_price": "87.18",
+        "amount": "435.90"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "7",
+        "unit_price": "31.16",
+        "amount": "218.12"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "7",
+        "unit_price": "69.92",
+        "amount": "489.44"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "248",
+        "unit_price": "2.30",
+        "amount": "570.40"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "2",
+        "unit_price": "56.38",
+        "amount": "112.76"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "11",
+        "unit_price": "192.22",
+        "amount": "2114.42"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,177 @@
+{
+  "doc_id": "inv-0079",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": "81-2865707",
+    "invoice_number": "2026/1486",
+    "invoice_date": "2026-05-07",
+    "due_date": "2026-07-06",
+    "currency": "USD",
+    "po_number": "PO-2026-07116",
+    "subtotal": "35539.81",
+    "tax": "3154.16",
+    "total": "38693.97",
+    "line_items": [
+      {
+        "description": "Requirements workshop, kick-off, DN 82364",
+        "quantity": "1",
+        "unit_price": "772.60",
+        "amount": "772.60"
+      },
+      {
+        "description": "Project management, hours, standard, DN 82365",
+        "quantity": "38.5",
+        "unit_price": "70.98",
+        "amount": "2732.73"
+      },
+      {
+        "description": "Travel expenses, rail, DN 82366",
+        "quantity": "2",
+        "unit_price": "243.01",
+        "amount": "486.02"
+      },
+      {
+        "description": "Process review report, draft, DN 82367",
+        "quantity": "1",
+        "unit_price": "512.80",
+        "amount": "512.80"
+      },
+      {
+        "description": "Travel expenses, rail, DN 82368",
+        "quantity": "3",
+        "unit_price": "243.01",
+        "amount": "729.03"
+      },
+      {
+        "description": "Travel expenses, rail, DN 82369",
+        "quantity": "1",
+        "unit_price": "243.01",
+        "amount": "243.01"
+      },
+      {
+        "description": "Travel expenses, flights, DN 82370",
+        "quantity": "2",
+        "unit_price": "240.56",
+        "amount": "481.12"
+      },
+      {
+        "description": "Requirements workshop, kick-off, DN 82371",
+        "quantity": "1",
+        "unit_price": "772.60",
+        "amount": "772.60"
+      },
+      {
+        "description": "Training session, half day, DN 82372",
+        "quantity": "3",
+        "unit_price": "513.70",
+        "amount": "1541.10"
+      },
+      {
+        "description": "Workshop facilitation, days, remote, DN 82373",
+        "quantity": "1",
+        "unit_price": "751.78",
+        "amount": "751.78"
+      },
+      {
+        "description": "Workshop facilitation, days, remote, DN 82374",
+        "quantity": "4",
+        "unit_price": "751.78",
+        "amount": "3007.12"
+      },
+      {
+        "description": "Training session, full day, DN 82375",
+        "quantity": "3",
+        "unit_price": "1015.49",
+        "amount": "3046.47"
+      },
+      {
+        "description": "Consulting, hours, junior, DN 82376",
+        "quantity": "35",
+        "unit_price": "196.10",
+        "amount": "6863.50"
+      },
+      {
+        "description": "Process review report, draft, DN 82377",
+        "quantity": "1",
+        "unit_price": "512.80",
+        "amount": "512.80"
+      },
+      {
+        "description": "Project management, hours, standard, DN 82378",
+        "quantity": "27",
+        "unit_price": "70.98",
+        "amount": "1916.46"
+      },
+      {
+        "description": "Workshop facilitation, days, on site, DN 82379",
+        "quantity": "4",
+        "unit_price": "884.95",
+        "amount": "3539.80"
+      },
+      {
+        "description": "Requirements workshop, follow-up, DN 82380",
+        "quantity": "1",
+        "unit_price": "682.39",
+        "amount": "682.39"
+      },
+      {
+        "description": "Travel expenses, flights, DN 82381",
+        "quantity": "2",
+        "unit_price": "240.56",
+        "amount": "481.12"
+      },
+      {
+        "description": "Workshop facilitation, days, remote, DN 82382",
+        "quantity": "2",
+        "unit_price": "751.78",
+        "amount": "1503.56"
+      },
+      {
+        "description": "Requirements workshop, follow-up, DN 82383",
+        "quantity": "1",
+        "unit_price": "682.39",
+        "amount": "682.39"
+      },
+      {
+        "description": "Requirements workshop, kick-off, DN 82384",
+        "quantity": "1",
+        "unit_price": "772.60",
+        "amount": "772.60"
+      },
+      {
+        "description": "Workshop facilitation, days, on site, DN 82385",
+        "quantity": "1",
+        "unit_price": "884.95",
+        "amount": "884.95"
+      },
+      {
+        "description": "Workshop facilitation, days, on site, DN 82386",
+        "quantity": "1",
+        "unit_price": "884.95",
+        "amount": "884.95"
+      },
+      {
+        "description": "Project management, hours, standard, DN 82387",
+        "quantity": "4",
+        "unit_price": "70.98",
+        "amount": "283.92"
+      },
+      {
+        "description": "Requirements workshop, kick-off, DN 82388",
+        "quantity": "1",
+        "unit_price": "772.60",
+        "amount": "772.60"
+      },
+      {
+        "description": "Requirements workshop, follow-up, DN 82389",
+        "quantity": "1",
+        "unit_price": "682.39",
+        "amount": "682.39"
+      }
+    ]
+  },
+  "problems": []
+}

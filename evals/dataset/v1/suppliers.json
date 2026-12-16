@@ -1,0 +1,146 @@
+[
+  {
+    "supplier_id": "sup-01",
+    "name": "Marrowgate Office Supplies Ltd",
+    "tax_id": "GB706690743",
+    "currency": "GBP",
+    "address": {
+      "street": "152 Mill Lane",
+      "city": "Crowhurst",
+      "postcode": "14009",
+      "country": "United Kingdom"
+    }
+  },
+  {
+    "supplier_id": "sup-02",
+    "name": "Wrenfield IT Equipment Ltd",
+    "tax_id": "GB063608377",
+    "currency": "GBP",
+    "address": {
+      "street": "142 Harbour Road",
+      "city": "Crowhurst",
+      "postcode": "40260",
+      "country": "United Kingdom"
+    }
+  },
+  {
+    "supplier_id": "sup-03",
+    "name": "Quellmark Logistics Ltd",
+    "tax_id": "GB068124158",
+    "currency": "GBP",
+    "address": {
+      "street": "109 Quarry Road",
+      "city": "Pellmouth",
+      "postcode": "34883",
+      "country": "United Kingdom"
+    }
+  },
+  {
+    "supplier_id": "sup-04",
+    "name": "Pellidor Cleaning Inc.",
+    "tax_id": "78-6907366",
+    "currency": "USD",
+    "address": {
+      "street": "171 Harbour Road",
+      "city": "Carver Springs",
+      "postcode": "81932",
+      "country": "United States"
+    }
+  },
+  {
+    "supplier_id": "sup-05",
+    "name": "Fenwold Consulting Inc.",
+    "tax_id": "81-2865707",
+    "currency": "USD",
+    "address": {
+      "street": "12 Station Street",
+      "city": "Danforth",
+      "postcode": "90584",
+      "country": "United States"
+    }
+  },
+  {
+    "supplier_id": "sup-06",
+    "name": "Halbrook Office Supplies Inc.",
+    "tax_id": "83-0388368",
+    "currency": "USD",
+    "address": {
+      "street": "89 Quarry Road",
+      "city": "Carver Springs",
+      "postcode": "70179",
+      "country": "United States"
+    }
+  },
+  {
+    "supplier_id": "sup-07",
+    "name": "Draymoor IT Equipment Limited",
+    "tax_id": "IE6828836A",
+    "currency": "EUR",
+    "address": {
+      "street": "124 Station Street",
+      "city": "Ballykeen",
+      "postcode": "76154",
+      "country": "Ireland"
+    }
+  },
+  {
+    "supplier_id": "sup-08",
+    "name": "Thistlecombe Logistics Limited",
+    "tax_id": "IE6508899F",
+    "currency": "EUR",
+    "address": {
+      "street": "118 Quarry Road",
+      "city": "Ballykeen",
+      "postcode": "40094",
+      "country": "Ireland"
+    }
+  },
+  {
+    "supplier_id": "sup-09",
+    "name": "Corrisand Cleaning GmbH",
+    "tax_id": "DE218401107",
+    "currency": "EUR",
+    "address": {
+      "street": "4 Station Street",
+      "city": "Altenwerth",
+      "postcode": "45211",
+      "country": "Germany"
+    }
+  },
+  {
+    "supplier_id": "sup-10",
+    "name": "Tarnwick Consulting GmbH",
+    "tax_id": "DE541224824",
+    "currency": "EUR",
+    "address": {
+      "street": "166 Station Street",
+      "city": "Kaltenbruck",
+      "postcode": "52205",
+      "country": "Germany"
+    }
+  },
+  {
+    "supplier_id": "sup-11",
+    "name": "Sorrelby Office Supplies B.V.",
+    "tax_id": "NL046563414B83",
+    "currency": "EUR",
+    "address": {
+      "street": "156 Orchard Way",
+      "city": "Veldhoven-Oost",
+      "postcode": "39540",
+      "country": "Netherlands"
+    }
+  },
+  {
+    "supplier_id": "sup-12",
+    "name": "Velloway IT Equipment B.V.",
+    "tax_id": "NL027868387B38",
+    "currency": "EUR",
+    "address": {
+      "street": "167 Mill Lane",
+      "city": "Marrum",
+      "postcode": "98460",
+      "country": "Netherlands"
+    }
+  }
+]

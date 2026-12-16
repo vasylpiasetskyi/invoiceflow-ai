@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0008",
+  "layout": "modern",
+  "supplier_id": "sup-05",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Fenwold Consulting Inc.",
+    "supplier_tax_id": "81-2865707",
+    "invoice_number": "2026/1481",
+    "invoice_date": "2026-03-12",
+    "due_date": "2026-05-11",
+    "currency": "USD",
+    "po_number": "PO-2026-07048",
+    "subtotal": "7400.89",
+    "tax": "656.83",
+    "total": "8057.72",
+    "line_items": [
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "2",
+        "unit_price": "114.63",
+        "amount": "229.26"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "1",
+        "unit_price": "326.95",
+        "amount": "326.95"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "12.5",
+        "unit_price": "77.85",
+        "amount": "973.13"
+      },
+      {
+        "description": "Workshop facilitation, days, remote",
+        "quantity": "5",
+        "unit_price": "1065.53",
+        "amount": "5327.65"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "543.90",
+        "amount": "543.90"
+      }
+    ]
+  },
+  "problems": []
+}

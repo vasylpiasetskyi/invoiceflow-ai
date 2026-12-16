@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0139",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4900",
+    "invoice_date": "2026-06-22",
+    "due_date": "2026-07-22",
+    "currency": "EUR",
+    "po_number": "PO-2026-07173",
+    "subtotal": "2907.50",
+    "tax": "392.51",
+    "total": "3300.01",
+    "line_items": [
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "9",
+        "unit_price": "44.00",
+        "amount": "396.00"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "10",
+        "unit_price": "76.55",
+        "amount": "765.50"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "253",
+        "unit_price": "2.71",
+        "amount": "685.63"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "5",
+        "unit_price": "126.13",
+        "amount": "630.65"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "4",
+        "unit_price": "107.43",
+        "amount": "429.72"
+      }
+    ]
+  },
+  "problems": []
+}

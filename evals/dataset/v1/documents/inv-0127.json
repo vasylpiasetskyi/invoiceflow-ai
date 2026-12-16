@@ -1,0 +1,105 @@
+{
+  "doc_id": "inv-0127",
+  "layout": "european",
+  "supplier_id": "sup-09",
+  "tax_rate": "7",
+  "invoice": {
+    "supplier_name": "Corrisand Cleaning GmbH",
+    "supplier_tax_id": "DE218401107",
+    "invoice_number": "1618",
+    "invoice_date": "2026-03-11",
+    "due_date": "2026-03-25",
+    "currency": "EUR",
+    "po_number": "PO-2026-07162",
+    "subtotal": "6603.25",
+    "tax": "462.23",
+    "total": "7065.48",
+    "line_items": [
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "77",
+        "unit_price": "25.95",
+        "amount": "1998.15"
+      },
+      {
+        "description": "Floor polishing, hours, standard",
+        "quantity": "9.5",
+        "unit_price": "31.53",
+        "amount": "299.54"
+      },
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "6",
+        "unit_price": "22.67",
+        "amount": "136.02"
+      },
+      {
+        "description": "Floor polishing, hours, high gloss",
+        "quantity": "7.5",
+        "unit_price": "31.79",
+        "amount": "238.43"
+      },
+      {
+        "description": "Hand soap refill 5 l, unscented",
+        "quantity": "27",
+        "unit_price": "14.16",
+        "amount": "382.32"
+      },
+      {
+        "description": "Window cleaning, interior",
+        "quantity": "2",
+        "unit_price": "255.96",
+        "amount": "511.92"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "9",
+        "unit_price": "84.00",
+        "amount": "756.00"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "387.10",
+        "amount": "387.10"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "11",
+        "unit_price": "29.20",
+        "amount": "321.20"
+      },
+      {
+        "description": "Carpet deep clean per room, small",
+        "quantity": "9",
+        "unit_price": "78.68",
+        "amount": "708.12"
+      },
+      {
+        "description": "Office cleaning, hours, weekday",
+        "quantity": "13",
+        "unit_price": "24.04",
+        "amount": "312.52"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "2",
+        "unit_price": "30.95",
+        "amount": "61.90"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "1",
+        "unit_price": "24.15",
+        "amount": "24.15"
+      },
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "19",
+        "unit_price": "24.52",
+        "amount": "465.88"
+      }
+    ]
+  },
+  "problems": []
+}

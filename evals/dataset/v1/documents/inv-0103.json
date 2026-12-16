@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0103",
+  "layout": "european",
+  "supplier_id": "sup-09",
+  "tax_rate": "7",
+  "invoice": {
+    "supplier_name": "Corrisand Cleaning GmbH",
+    "supplier_tax_id": "DE218401107",
+    "invoice_number": "1616",
+    "invoice_date": "2026-03-18",
+    "due_date": "2026-04-01",
+    "currency": "EUR",
+    "po_number": "PO-2026-07139",
+    "subtotal": "3030.73",
+    "tax": "212.15",
+    "total": "3242.88",
+    "line_items": [
+      {
+        "description": "Office cleaning, hours, weekend",
+        "quantity": "78.5",
+        "unit_price": "37.58",
+        "amount": "2950.03"
+      },
+      {
+        "description": "Waste collection per bin, glass",
+        "quantity": "5",
+        "unit_price": "16.14",
+        "amount": "80.70"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,194 @@
+{
+  "doc_id": "inv-0120",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004926",
+    "invoice_date": "2026-02-18",
+    "due_date": "2026-04-04",
+    "currency": "GBP",
+    "po_number": "PO-2026-07156",
+    "subtotal": "17390.67",
+    "tax": "3478.13",
+    "total": "20868.80",
+    "line_items": [
+      {
+        "description": "Handling fee, inbound, DN 18934",
+        "quantity": "129",
+        "unit_price": "5.23",
+        "amount": "674.67"
+      },
+      {
+        "description": "Packaging materials, stretch film, DN 18935",
+        "quantity": "6",
+        "unit_price": "68.57",
+        "amount": "411.42"
+      },
+      {
+        "description": "Handling fee, inbound, DN 18936",
+        "quantity": "280",
+        "unit_price": "5.23",
+        "amount": "1464.40"
+      },
+      {
+        "description": "Pallet transport, regional, DN 18937",
+        "quantity": "6",
+        "unit_price": "214.94",
+        "amount": "1289.64"
+      },
+      {
+        "description": "Courier delivery, economy, DN 18938",
+        "quantity": "25",
+        "unit_price": "38.04",
+        "amount": "951.00"
+      },
+      {
+        "description": "Handling fee, inbound, DN 18939",
+        "quantity": "114",
+        "unit_price": "5.23",
+        "amount": "596.22"
+      },
+      {
+        "description": "Customs clearance, export, DN 18940",
+        "quantity": "3",
+        "unit_price": "87.17",
+        "amount": "261.51"
+      },
+      {
+        "description": "Packaging materials, cartons, DN 18941",
+        "quantity": "3",
+        "unit_price": "34.50",
+        "amount": "103.50"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18942",
+        "quantity": "45",
+        "unit_price": "5.48",
+        "amount": "246.60"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled, DN 18943",
+        "quantity": "175",
+        "unit_price": "11.82",
+        "amount": "2068.50"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18944",
+        "quantity": "112",
+        "unit_price": "5.48",
+        "amount": "613.76"
+      },
+      {
+        "description": "Courier delivery, economy, DN 18945",
+        "quantity": "14",
+        "unit_price": "38.04",
+        "amount": "532.56"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18946",
+        "quantity": "135",
+        "unit_price": "5.48",
+        "amount": "739.80"
+      },
+      {
+        "description": "Packaging materials, cartons, DN 18947",
+        "quantity": "6",
+        "unit_price": "34.50",
+        "amount": "207.00"
+      },
+      {
+        "description": "Courier delivery, economy, DN 18948",
+        "quantity": "23",
+        "unit_price": "38.04",
+        "amount": "874.92"
+      },
+      {
+        "description": "Courier delivery, next day, DN 18949",
+        "quantity": "25",
+        "unit_price": "70.92",
+        "amount": "1773.00"
+      },
+      {
+        "description": "Packaging materials, stretch film, DN 18950",
+        "quantity": "1",
+        "unit_price": "68.57",
+        "amount": "68.57"
+      },
+      {
+        "description": "Handling fee, outbound, DN 18951",
+        "quantity": "282",
+        "unit_price": "5.20",
+        "amount": "1466.40"
+      },
+      {
+        "description": "Fuel surcharge, month-end, DN 18952",
+        "quantity": "1",
+        "unit_price": "24.38",
+        "amount": "24.38"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled, DN 18953",
+        "quantity": "16",
+        "unit_price": "11.82",
+        "amount": "189.12"
+      },
+      {
+        "description": "Customs clearance, export, DN 18954",
+        "quantity": "3",
+        "unit_price": "87.17",
+        "amount": "261.51"
+      },
+      {
+        "description": "Packaging materials, pallet wrap, DN 18955",
+        "quantity": "4",
+        "unit_price": "63.53",
+        "amount": "254.12"
+      },
+      {
+        "description": "Handling fee, outbound, DN 18956",
+        "quantity": "89",
+        "unit_price": "5.20",
+        "amount": "462.80"
+      },
+      {
+        "description": "Courier delivery, same day, DN 18957",
+        "quantity": "7",
+        "unit_price": "28.73",
+        "amount": "201.11"
+      },
+      {
+        "description": "Customs clearance, import, DN 18958",
+        "quantity": "4",
+        "unit_price": "79.09",
+        "amount": "316.36"
+      },
+      {
+        "description": "Courier delivery, economy, DN 18959",
+        "quantity": "15",
+        "unit_price": "38.04",
+        "amount": "570.60"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18960",
+        "quantity": "140",
+        "unit_price": "5.48",
+        "amount": "767.20"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient, DN 18961",
+        "quantity": "160",
+        "unit_price": "5.48",
+        "amount": "876.80"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "wrong_total",
+      "detail": "subtotal 17390.67 is not the sum of the lines 18267.47"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "doc_id": "inv-0024",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "150",
+    "invoice_date": "2026-05-24",
+    "due_date": "2026-07-08",
+    "currency": "USD",
+    "po_number": "PO-2026-07063",
+    "subtotal": "3814.71",
+    "tax": "338.56",
+    "total": "4153.27",
+    "line_items": [
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "15",
+        "unit_price": "11.26",
+        "amount": "168.90"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "1",
+        "unit_price": "8.48",
+        "amount": "8.48"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "7",
+        "unit_price": "10.98",
+        "amount": "76.86"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "10",
+        "unit_price": "5.78",
+        "amount": "57.80"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "1",
+        "unit_price": "26.26",
+        "amount": "26.26"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "9",
+        "unit_price": "95.44",
+        "amount": "858.96"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "2",
+        "unit_price": "29.89",
+        "amount": "59.78"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "110.22",
+        "amount": "551.10"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "33",
+        "unit_price": "29.84",
+        "amount": "984.72"
+      },
+      {
+        "description": "Toner cartridge, yellow",
+        "quantity": "6",
+        "unit_price": "92.89",
+        "amount": "557.34"
+      },
+      {
+        "description": "Sticky notes, pack of 12, yellow",
+        "quantity": "25",
+        "unit_price": "9.35",
+        "amount": "233.75"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "18",
+        "unit_price": "12.82",
+        "amount": "230.76"
+      }
+    ]
+  },
+  "problems": []
+}

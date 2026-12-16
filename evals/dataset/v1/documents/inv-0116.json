@@ -1,0 +1,57 @@
+{
+  "doc_id": "inv-0116",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03033",
+    "invoice_date": "2026-05-10",
+    "due_date": "2026-07-09",
+    "currency": "EUR",
+    "po_number": "PO-2026-07152",
+    "subtotal": "4436.21",
+    "tax": "598.89",
+    "total": "5035.10",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "6",
+        "unit_price": "281.88",
+        "amount": "1691.28"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "1",
+        "unit_price": "237.77",
+        "amount": "237.77"
+      },
+      {
+        "description": "Headset, mono",
+        "quantity": "8",
+        "unit_price": "128.08",
+        "amount": "1024.64"
+      },
+      {
+        "description": "Keyboard and mouse set, wired",
+        "quantity": "11",
+        "unit_price": "74.10",
+        "amount": "815.10"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "35",
+        "unit_price": "9.32",
+        "amount": "326.20"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "33",
+        "unit_price": "10.34",
+        "amount": "341.22"
+      }
+    ]
+  },
+  "problems": []
+}

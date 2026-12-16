@@ -1,0 +1,56 @@
+{
+  "doc_id": "inv-0037",
+  "layout": "european",
+  "supplier_id": "sup-10",
+  "tax_rate": "7",
+  "invoice": {
+    "supplier_name": "Tarnwick Consulting GmbH",
+    "supplier_tax_id": "DE541224824",
+    "invoice_number": "SI-01035",
+    "invoice_date": "2026-03-14",
+    "due_date": "2026-05-13",
+    "currency": "EUR",
+    "po_number": "PO-2026-07075",
+    "subtotal": "14168.86",
+    "tax": "991.82",
+    "total": "15160.68",
+    "line_items": [
+      {
+        "description": "Process review report, draft",
+        "quantity": "2",
+        "unit_price": "787.66",
+        "amount": "1575.32"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "9",
+        "unit_price": "134.31",
+        "amount": "1208.79"
+      },
+      {
+        "description": "Consulting, hours, junior",
+        "quantity": "24.5",
+        "unit_price": "85.75",
+        "amount": "2100.88"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "53",
+        "unit_price": "162.74",
+        "amount": "8625.22"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "658.65",
+        "amount": "658.65"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "po_mismatch",
+      "detail": "line 1 quantity 2, PO says 1"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0087",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004921",
+    "invoice_date": "2026-05-20",
+    "due_date": "2026-07-04",
+    "currency": "GBP",
+    "po_number": "PO-2026-07123",
+    "subtotal": "2116.81",
+    "tax": "423.36",
+    "total": "2540.17",
+    "line_items": [
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "17",
+        "unit_price": "71.18",
+        "amount": "1210.06"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "4",
+        "unit_price": "77.11",
+        "amount": "308.44"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "39.90",
+        "amount": "39.90"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "1",
+        "unit_price": "43.45",
+        "amount": "43.45"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "4",
+        "unit_price": "128.74",
+        "amount": "514.96"
+      }
+    ]
+  },
+  "problems": []
+}

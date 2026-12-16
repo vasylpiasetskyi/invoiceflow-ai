@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0099",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "163",
+    "invoice_date": "2026-03-01",
+    "due_date": "2026-04-15",
+    "currency": "USD",
+    "po_number": "PO-2026-07135",
+    "subtotal": "401.32",
+    "tax": "35.62",
+    "total": "436.94",
+    "line_items": [
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "2",
+        "unit_price": "118.02",
+        "amount": "236.04"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "16",
+        "unit_price": "10.33",
+        "amount": "165.28"
+      }
+    ]
+  },
+  "problems": []
+}

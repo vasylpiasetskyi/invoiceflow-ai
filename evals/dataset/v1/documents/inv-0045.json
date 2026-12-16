@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0045",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004917",
+    "invoice_date": "2026-05-17",
+    "due_date": "2026-07-01",
+    "currency": "GBP",
+    "po_number": "PO-2026-07083",
+    "subtotal": "2288.19",
+    "tax": "457.64",
+    "total": "2745.83",
+    "line_items": [
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "6",
+        "unit_price": "161.41",
+        "amount": "968.46"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "37.77",
+        "amount": "37.77"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "18",
+        "unit_price": "71.22",
+        "amount": "1281.96"
+      }
+    ]
+  },
+  "problems": []
+}

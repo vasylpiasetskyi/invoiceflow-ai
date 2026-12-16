@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0055",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "23",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4896",
+    "invoice_date": "2026-04-13",
+    "due_date": "2026-05-13",
+    "currency": "EUR",
+    "po_number": "PO-2026-07093",
+    "subtotal": "2952.45",
+    "tax": "679.06",
+    "total": "3631.51",
+    "line_items": [
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "27",
+        "unit_price": "74.02",
+        "amount": "1998.54"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "20.28",
+        "amount": "20.28"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "47",
+        "unit_price": "7.49",
+        "amount": "352.03"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "5",
+        "unit_price": "24.24",
+        "amount": "121.20"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "8",
+        "unit_price": "57.55",
+        "amount": "460.40"
+      }
+    ]
+  },
+  "problems": []
+}

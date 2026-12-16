@@ -1,0 +1,63 @@
+{
+  "doc_id": "inv-0009",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3695",
+    "invoice_date": "2026-06-16",
+    "due_date": "2026-07-31",
+    "currency": "USD",
+    "po_number": "PO-2026-07049",
+    "subtotal": "3118.60",
+    "tax": "276.78",
+    "total": "3395.38",
+    "line_items": [
+      {
+        "description": "Paper towels, case, single fold",
+        "quantity": "18",
+        "unit_price": "29.02",
+        "amount": "522.36"
+      },
+      {
+        "description": "Waste collection per bin, general",
+        "quantity": "2",
+        "unit_price": "17.80",
+        "amount": "35.60"
+      },
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "144.53",
+        "amount": "144.53"
+      },
+      {
+        "description": "Hand soap refill 5 l, citrus",
+        "quantity": "10",
+        "unit_price": "19.71",
+        "amount": "197.10"
+      },
+      {
+        "description": "Carpet deep clean per room, large",
+        "quantity": "9",
+        "unit_price": "167.93",
+        "amount": "1511.37"
+      },
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "9",
+        "unit_price": "33.08",
+        "amount": "297.72"
+      },
+      {
+        "description": "Waste collection per bin, recycling",
+        "quantity": "12",
+        "unit_price": "34.16",
+        "amount": "409.92"
+      }
+    ]
+  },
+  "problems": []
+}

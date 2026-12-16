@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0072",
+  "layout": "european",
+  "supplier_id": "sup-09",
+  "tax_rate": "19",
+  "invoice": {
+    "supplier_name": "Corrisand Cleaning GmbH",
+    "supplier_tax_id": "DE218401107",
+    "invoice_number": "1614",
+    "invoice_date": "2026-06-04",
+    "due_date": "2026-06-18",
+    "currency": "EUR",
+    "po_number": "PO-2026-07109",
+    "subtotal": "380.00",
+    "tax": "72.20",
+    "total": "452.20",
+    "line_items": [
+      {
+        "description": "Window cleaning, exterior",
+        "quantity": "1",
+        "unit_price": "380.00",
+        "amount": "380.00"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,56 @@
+{
+  "doc_id": "inv-0126",
+  "layout": "european",
+  "supplier_id": "sup-12",
+  "tax_rate": "9",
+  "invoice": {
+    "supplier_name": "Velloway IT Equipment B.V.",
+    "supplier_tax_id": "NL027868387B38",
+    "invoice_number": "SI-00586",
+    "invoice_date": "2026-06-11",
+    "due_date": "2026-07-26",
+    "currency": "EUR",
+    "po_number": "PO-2026-07101",
+    "subtotal": "10261.84",
+    "tax": "923.57",
+    "total": "11185.41",
+    "line_items": [
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "11",
+        "unit_price": "385.00",
+        "amount": "4235.00"
+      },
+      {
+        "description": "Laptop stand, adjustable",
+        "quantity": "14",
+        "unit_price": "60.42",
+        "amount": "845.88"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "4",
+        "unit_price": "135.38",
+        "amount": "541.52"
+      },
+      {
+        "description": "Monitor 27 inch, 4K",
+        "quantity": "12",
+        "unit_price": "292.59",
+        "amount": "3511.08"
+      },
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "4",
+        "unit_price": "282.09",
+        "amount": "1128.36"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "duplicate",
+      "detail": "same supplier and invoice number as inv-0063"
+    }
+  ]
+}

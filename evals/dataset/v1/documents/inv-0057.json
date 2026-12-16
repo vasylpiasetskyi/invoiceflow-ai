@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0057",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "0",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "157",
+    "invoice_date": "2026-04-05",
+    "due_date": "2026-05-20",
+    "currency": "USD",
+    "po_number": "PO-2026-07095",
+    "subtotal": "1451.89",
+    "tax": "0.00",
+    "total": "1451.89",
+    "line_items": [
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "10",
+        "unit_price": "26.74",
+        "amount": "267.40"
+      },
+      {
+        "description": "Archive boxes, pack of 10, A4",
+        "quantity": "20",
+        "unit_price": "18.23",
+        "amount": "364.60"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "19",
+        "unit_price": "7.01",
+        "amount": "133.19"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, black",
+        "quantity": "18",
+        "unit_price": "13.66",
+        "amount": "245.88"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "18",
+        "unit_price": "24.49",
+        "amount": "440.82"
+      }
+    ]
+  },
+  "problems": []
+}

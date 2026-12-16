@@ -1,0 +1,99 @@
+{
+  "doc_id": "inv-0125",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004927",
+    "invoice_date": "2026-02-10",
+    "due_date": "2026-03-27",
+    "currency": "GBP",
+    "po_number": "PO-2026-07161",
+    "subtotal": "6099.85",
+    "tax": "1219.97",
+    "total": "7319.82",
+    "line_items": [
+      {
+        "description": "Customs clearance, import",
+        "quantity": "2",
+        "unit_price": "95.65",
+        "amount": "191.30"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "17",
+        "unit_price": "14.86",
+        "amount": "252.62"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "50",
+        "unit_price": "5.98",
+        "amount": "299.00"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "10",
+        "unit_price": "52.01",
+        "amount": "520.10"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "10",
+        "unit_price": "64.16",
+        "amount": "641.60"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "167",
+        "unit_price": "10.07",
+        "amount": "1681.69"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "13",
+        "unit_price": "45.75",
+        "amount": "594.75"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "143",
+        "unit_price": "2.74",
+        "amount": "391.82"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "110",
+        "unit_price": "7.31",
+        "amount": "804.10"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "28.95",
+        "amount": "28.95"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "1",
+        "unit_price": "77.12",
+        "amount": "77.12"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "5",
+        "unit_price": "52.20",
+        "amount": "261.00"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "6",
+        "unit_price": "59.30",
+        "amount": "355.80"
+      }
+    ]
+  },
+  "problems": []
+}

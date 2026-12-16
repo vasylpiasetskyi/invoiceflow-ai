@@ -1,0 +1,75 @@
+{
+  "doc_id": "inv-0083",
+  "layout": "european",
+  "supplier_id": "sup-10",
+  "tax_rate": "19",
+  "invoice": {
+    "supplier_name": "Tarnwick Consulting GmbH",
+    "supplier_tax_id": "DE541224824",
+    "invoice_number": "SI-01038",
+    "invoice_date": "2026-01-06",
+    "due_date": "2026-03-07",
+    "currency": "EUR",
+    "po_number": "PO-2026-07120",
+    "subtotal": "15751.49",
+    "tax": "2992.78",
+    "total": "18744.27",
+    "line_items": [
+      {
+        "description": "Process review report, draft",
+        "quantity": "1",
+        "unit_price": "998.89",
+        "amount": "998.89"
+      },
+      {
+        "description": "Consulting, hours, junior",
+        "quantity": "10.5",
+        "unit_price": "199.95",
+        "amount": "2099.48"
+      },
+      {
+        "description": "Process review report, final",
+        "quantity": "1",
+        "unit_price": "776.79",
+        "amount": "776.79"
+      },
+      {
+        "description": "Project management, hours, standard",
+        "quantity": "27",
+        "unit_price": "138.42",
+        "amount": "3737.34"
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": "2",
+        "unit_price": "720.55",
+        "amount": "1441.10"
+      },
+      {
+        "description": "Travel expenses, hotel",
+        "quantity": "2",
+        "unit_price": "85.40",
+        "amount": "170.80"
+      },
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "30.5",
+        "unit_price": "82.90",
+        "amount": "2528.45"
+      },
+      {
+        "description": "Travel expenses, rail",
+        "quantity": "3",
+        "unit_price": "120.33",
+        "amount": "360.99"
+      },
+      {
+        "description": "Workshop facilitation, days, on site",
+        "quantity": "5",
+        "unit_price": "727.53",
+        "amount": "3637.65"
+      }
+    ]
+  },
+  "problems": []
+}

@@ -1,0 +1,57 @@
+{
+  "doc_id": "inv-0017",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004915",
+    "invoice_date": "2026-01-18",
+    "due_date": "2026-03-04",
+    "currency": "GBP",
+    "po_number": "PO-2026-07056",
+    "subtotal": "1626.97",
+    "tax": "325.39",
+    "total": "1952.36",
+    "line_items": [
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "23.13",
+        "amount": "23.13"
+      },
+      {
+        "description": "Customs clearance, export",
+        "quantity": "4",
+        "unit_price": "65.61",
+        "amount": "262.44"
+      },
+      {
+        "description": "Handling fee, outbound",
+        "quantity": "238",
+        "unit_price": "2.20",
+        "amount": "523.60"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "22",
+        "unit_price": "2.64",
+        "amount": "58.08"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "5",
+        "unit_price": "83.53",
+        "amount": "417.65"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "79",
+        "unit_price": "4.33",
+        "amount": "342.07"
+      }
+    ]
+  },
+  "problems": []
+}

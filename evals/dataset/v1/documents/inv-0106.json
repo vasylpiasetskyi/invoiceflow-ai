@@ -1,0 +1,38 @@
+{
+  "doc_id": "inv-0106",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "164",
+    "invoice_date": "2026-05-23",
+    "due_date": "2026-07-07",
+    "currency": "USD",
+    "po_number": "PO-2026-07142",
+    "subtotal": "947.70",
+    "tax": "59.23",
+    "total": "1006.93",
+    "line_items": [
+      {
+        "description": "Copy paper A4, box of 5 reams, white",
+        "quantity": "39",
+        "unit_price": "24.30",
+        "amount": "947.70"
+      },
+      {
+        "description": "Toner cartridge, cyan",
+        "quantity": "5",
+        "unit_price": "62.54",
+        "amount": "312.70"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "kind": "wrong_total",
+      "detail": "subtotal 947.70 is not the sum of the lines 1260.40"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "doc_id": "inv-0059",
+  "layout": "compact",
+  "supplier_id": "sup-06",
+  "tax_rate": "6.25",
+  "invoice": {
+    "supplier_name": "Halbrook Office Supplies Inc.",
+    "supplier_tax_id": "83-0388368",
+    "invoice_number": "158",
+    "invoice_date": "2026-05-31",
+    "due_date": "2026-07-15",
+    "currency": "USD",
+    "po_number": "PO-2026-07097",
+    "subtotal": "2702.82",
+    "tax": "168.93",
+    "total": "2871.75",
+    "line_items": [
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "9",
+        "unit_price": "90.12",
+        "amount": "811.08"
+      },
+      {
+        "description": "Copy paper A4, box of 5 reams, recycled",
+        "quantity": "20",
+        "unit_price": "32.87",
+        "amount": "657.40"
+      },
+      {
+        "description": "Sticky notes, pack of 12, assorted",
+        "quantity": "7",
+        "unit_price": "7.69",
+        "amount": "53.83"
+      },
+      {
+        "description": "Desk organiser, bamboo",
+        "quantity": "14",
+        "unit_price": "18.61",
+        "amount": "260.54"
+      },
+      {
+        "description": "Toner cartridge, magenta",
+        "quantity": "9",
+        "unit_price": "62.25",
+        "amount": "560.25"
+      },
+      {
+        "description": "Ballpoint pens, pack of 50, blue",
+        "quantity": "3",
+        "unit_price": "7.01",
+        "amount": "21.03"
+      },
+      {
+        "description": "Desk organiser, mesh",
+        "quantity": "9",
+        "unit_price": "20.35",
+        "amount": "183.15"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "11",
+        "unit_price": "7.69",
+        "amount": "84.59"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, broad",
+        "quantity": "11",
+        "unit_price": "6.45",
+        "amount": "70.95"
+      }
+    ]
+  },
+  "problems": []
+}

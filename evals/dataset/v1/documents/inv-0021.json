@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0021",
+  "layout": "classic",
+  "supplier_id": "sup-07",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Draymoor IT Equipment Limited",
+    "supplier_tax_id": "IE6828836A",
+    "invoice_number": "SI-03024",
+    "invoice_date": "2026-02-05",
+    "due_date": "2026-04-06",
+    "currency": "EUR",
+    "po_number": "PO-2026-07060",
+    "subtotal": "1453.08",
+    "tax": "196.17",
+    "total": "1649.25",
+    "line_items": [
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "4",
+        "unit_price": "274.67",
+        "amount": "1098.68"
+      },
+      {
+        "description": "Patch cable Cat6, 2 m",
+        "quantity": "40",
+        "unit_price": "8.86",
+        "amount": "354.40"
+      }
+    ]
+  },
+  "problems": []
+}

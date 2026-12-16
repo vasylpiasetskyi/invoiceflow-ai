@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv-0015",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004914",
+    "invoice_date": "2026-05-22",
+    "due_date": "2026-07-06",
+    "currency": "GBP",
+    "po_number": "PO-2026-07055",
+    "subtotal": "2040.94",
+    "tax": "408.19",
+    "total": "2449.13",
+    "line_items": [
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "5",
+        "unit_price": "80.88",
+        "amount": "404.40"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "6",
+        "unit_price": "185.05",
+        "amount": "1110.30"
+      },
+      {
+        "description": "Packaging materials, pallet wrap",
+        "quantity": "2",
+        "unit_price": "79.07",
+        "amount": "158.14"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "5",
+        "unit_price": "73.62",
+        "amount": "368.10"
+      }
+    ]
+  },
+  "problems": []
+}

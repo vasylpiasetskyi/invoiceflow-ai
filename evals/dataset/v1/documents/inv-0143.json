@@ -1,0 +1,39 @@
+{
+  "doc_id": "inv-0143",
+  "layout": "european",
+  "supplier_id": "sup-10",
+  "tax_rate": "7",
+  "invoice": {
+    "supplier_name": "Tarnwick Consulting GmbH",
+    "supplier_tax_id": "DE541224824",
+    "invoice_number": "SI-01041",
+    "invoice_date": "2026-04-24",
+    "due_date": "2026-06-23",
+    "currency": "EUR",
+    "po_number": "PO-2026-07177",
+    "subtotal": "21978.07",
+    "tax": "1538.46",
+    "total": "23516.53",
+    "line_items": [
+      {
+        "description": "Consulting, hours, principal",
+        "quantity": "60",
+        "unit_price": "217.92",
+        "amount": "13075.20"
+      },
+      {
+        "description": "Consulting, hours, senior",
+        "quantity": "44",
+        "unit_price": "182.91",
+        "amount": "8048.04"
+      },
+      {
+        "description": "Requirements workshop, kick-off",
+        "quantity": "1",
+        "unit_price": "854.83",
+        "amount": "854.83"
+      }
+    ]
+  },
+  "problems": []
+}

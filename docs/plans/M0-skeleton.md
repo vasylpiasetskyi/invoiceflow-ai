@@ -61,7 +61,7 @@ Each task is one small commit. Tests ship with the code.
 - All values come from `.env` (copied from `.env.example`). No hardcoded hosts in the image.
 - Manual check: `docker compose up`, `curl /health`, `curl /ready` is `200` with Ollama running and `503` with a clear `llm` error when Ollama is stopped.
 
-### T7. GitHub Actions CI (done locally; green run on GitHub needs a push)
+### T7. GitHub Actions CI (done)
 - `.github/workflows/ci.yml`, on push and pull request.
 - Job `lint`: `ruff check`, `ruff format --check`.
 - Job `types`: `mypy src`.
@@ -78,10 +78,10 @@ Each task is one small commit. Tests ship with the code.
 - [x] Local: ruff, mypy, pytest all green, with output checked.
 - [x] Fresh clone in a temp dir: `cp .env.example .env`, `docker compose up`, `/ready` returns `200` with Ollama running.
 - [x] `/ready` returns `503` with the `llm` probe failing when Ollama is stopped.
-- [ ] CI green on GitHub (needs a remote and a push).
+- [x] CI green on GitHub.
 - [x] No secrets, no real company names, no `.env` in git.
 
 ## Risks and notes
 
-- **CI needs a remote.** The repo has no remote yet, so "CI green" can only be checked after the first push.
+- **CI needs a remote.** "CI green" could only be checked after the first push; it is now green on GitHub.
 - **Ollama on Linux:** it listens on `127.0.0.1` by default. For a container to reach it through `host-gateway`, Ollama may need `OLLAMA_HOST=0.0.0.0`. The README documents this, and it is tested locally on Linux.

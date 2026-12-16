@@ -1,0 +1,93 @@
+{
+  "doc_id": "inv-0113",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004925",
+    "invoice_date": "2026-04-11",
+    "due_date": "2026-05-26",
+    "currency": "GBP",
+    "po_number": "PO-2026-07149",
+    "subtotal": "9716.58",
+    "tax": "1943.32",
+    "total": "11659.90",
+    "line_items": [
+      {
+        "description": "Customs clearance, export",
+        "quantity": "1",
+        "unit_price": "102.47",
+        "amount": "102.47"
+      },
+      {
+        "description": "Pallet transport, national",
+        "quantity": "9",
+        "unit_price": "160.41",
+        "amount": "1443.69"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "27",
+        "unit_price": "85.76",
+        "amount": "2315.52"
+      },
+      {
+        "description": "Packaging materials, stretch film",
+        "quantity": "10",
+        "unit_price": "29.02",
+        "amount": "290.20"
+      },
+      {
+        "description": "Packaging materials, cartons",
+        "quantity": "9",
+        "unit_price": "71.25",
+        "amount": "641.25"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, ambient",
+        "quantity": "167",
+        "unit_price": "10.63",
+        "amount": "1775.21"
+      },
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "34.18",
+        "amount": "34.18"
+      },
+      {
+        "description": "Pallet transport, regional",
+        "quantity": "5",
+        "unit_price": "159.49",
+        "amount": "797.45"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "19",
+        "unit_price": "40.76",
+        "amount": "774.44"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "6",
+        "unit_price": "53.93",
+        "amount": "323.58"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "120",
+        "unit_price": "4.93",
+        "amount": "591.60"
+      },
+      {
+        "description": "Handling fee, inbound",
+        "quantity": "169",
+        "unit_price": "3.71",
+        "amount": "626.99"
+      }
+    ]
+  },
+  "problems": []
+}

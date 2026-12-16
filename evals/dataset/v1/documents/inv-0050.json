@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv-0050",
+  "layout": "modern",
+  "supplier_id": "sup-08",
+  "tax_rate": "13.5",
+  "invoice": {
+    "supplier_name": "Thistlecombe Logistics Limited",
+    "supplier_tax_id": "IE6508899F",
+    "invoice_number": "4894",
+    "invoice_date": "2026-05-22",
+    "due_date": "2026-06-21",
+    "currency": "EUR",
+    "po_number": "PO-2026-07088",
+    "subtotal": "2768.56",
+    "tax": "373.76",
+    "total": "3142.32",
+    "line_items": [
+      {
+        "description": "Fuel surcharge, month-end",
+        "quantity": "1",
+        "unit_price": "31.58",
+        "amount": "31.58"
+      },
+      {
+        "description": "Courier delivery, next day",
+        "quantity": "8",
+        "unit_price": "66.21",
+        "amount": "529.68"
+      },
+      {
+        "description": "Warehouse storage per pallet-week, chilled",
+        "quantity": "86",
+        "unit_price": "11.36",
+        "amount": "976.96"
+      },
+      {
+        "description": "Courier delivery, same day",
+        "quantity": "23",
+        "unit_price": "44.53",
+        "amount": "1024.19"
+      },
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "5",
+        "unit_price": "41.23",
+        "amount": "206.15"
+      }
+    ]
+  },
+  "problems": []
+}

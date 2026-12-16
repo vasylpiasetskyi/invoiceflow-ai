@@ -1,0 +1,57 @@
+{
+  "doc_id": "inv-0097",
+  "layout": "european",
+  "supplier_id": "sup-12",
+  "tax_rate": "21",
+  "invoice": {
+    "supplier_name": "Velloway IT Equipment B.V.",
+    "supplier_tax_id": "NL027868387B38",
+    "invoice_number": "SI-00587",
+    "invoice_date": "2026-01-28",
+    "due_date": "2026-03-14",
+    "currency": "EUR",
+    "po_number": "PO-2026-07133",
+    "subtotal": "2566.14",
+    "tax": "538.89",
+    "total": "3105.03",
+    "line_items": [
+      {
+        "description": "Network switch, 48 ports",
+        "quantity": "3",
+        "unit_price": "171.15",
+        "amount": "513.45"
+      },
+      {
+        "description": "Network switch, 24 ports",
+        "quantity": "2",
+        "unit_price": "96.40",
+        "amount": "192.80"
+      },
+      {
+        "description": "Patch cable Cat6, 5 m",
+        "quantity": "25",
+        "unit_price": "9.31",
+        "amount": "232.75"
+      },
+      {
+        "description": "Headset, stereo",
+        "quantity": "9",
+        "unit_price": "59.05",
+        "amount": "531.45"
+      },
+      {
+        "description": "Monitor 27 inch, QHD",
+        "quantity": "3",
+        "unit_price": "193.99",
+        "amount": "581.97"
+      },
+      {
+        "description": "USB-C docking station, dual display",
+        "quantity": "4",
+        "unit_price": "128.43",
+        "amount": "513.72"
+      }
+    ]
+  },
+  "problems": []
+}

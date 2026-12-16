@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0069",
+  "layout": "classic",
+  "supplier_id": "sup-01",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Marrowgate Office Supplies Ltd",
+    "supplier_tax_id": "GB706690743",
+    "invoice_number": "INV-2026-4537",
+    "invoice_date": "2026-05-29",
+    "due_date": "2026-06-12",
+    "currency": "GBP",
+    "po_number": "PO-2026-07107",
+    "subtotal": "231.52",
+    "tax": "46.30",
+    "total": "277.82",
+    "line_items": [
+      {
+        "description": "Toner cartridge, black",
+        "quantity": "3",
+        "unit_price": "60.14",
+        "amount": "180.42"
+      },
+      {
+        "description": "Whiteboard markers, set of 4, fine",
+        "quantity": "10",
+        "unit_price": "5.11",
+        "amount": "51.10"
+      }
+    ]
+  },
+  "problems": []
+}

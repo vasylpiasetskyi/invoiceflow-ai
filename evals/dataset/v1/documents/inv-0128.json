@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv-0128",
+  "layout": "classic",
+  "supplier_id": "sup-04",
+  "tax_rate": "8.875",
+  "invoice": {
+    "supplier_name": "Pellidor Cleaning Inc.",
+    "supplier_tax_id": "78-6907366",
+    "invoice_number": "INV-2026-3704",
+    "invoice_date": "2026-01-27",
+    "due_date": "2026-03-13",
+    "currency": "USD",
+    "po_number": "PO-2026-07163",
+    "subtotal": "179.46",
+    "tax": "15.93",
+    "total": "195.39",
+    "line_items": [
+      {
+        "description": "Paper towels, case, roll",
+        "quantity": "9",
+        "unit_price": "19.94",
+        "amount": "179.46"
+      }
+    ]
+  },
+  "problems": []
+}

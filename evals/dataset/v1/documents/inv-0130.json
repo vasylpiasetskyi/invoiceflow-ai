@@ -1,0 +1,33 @@
+{
+  "doc_id": "inv-0130",
+  "layout": "compact",
+  "supplier_id": "sup-03",
+  "tax_rate": "20",
+  "invoice": {
+    "supplier_name": "Quellmark Logistics Ltd",
+    "supplier_tax_id": "GB068124158",
+    "invoice_number": "A004928",
+    "invoice_date": "2026-03-16",
+    "due_date": "2026-04-30",
+    "currency": "GBP",
+    "po_number": "PO-2026-07165",
+    "subtotal": "2666.30",
+    "tax": "533.26",
+    "total": "3199.56",
+    "line_items": [
+      {
+        "description": "Courier delivery, economy",
+        "quantity": "30",
+        "unit_price": "79.33",
+        "amount": "2379.90"
+      },
+      {
+        "description": "Customs clearance, import",
+        "quantity": "5",
+        "unit_price": "57.28",
+        "amount": "286.40"
+      }
+    ]
+  },
+  "problems": []
+}
