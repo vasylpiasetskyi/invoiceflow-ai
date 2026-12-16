@@ -43,7 +43,7 @@ review -> corrections -> audit_log ; evals read ground truth + corrections
 - **Demo guards:** always: max file size (e.g. 5 MB) and page count (e.g. 10), PDF checked by magic bytes, global daily LLM spend cap that pauses processing with a clear message. Only when `DEMO_UPLOADS_ENABLED=true`: visitor uploads go to a short-lived sandbox tenant, a few files per session and per IP per day, deleted after 24 h, with a banner saying not to upload real or personal invoices. Seeded demo data is restored by a command (`invoiceflow seed-demo --reset`). Limits come from config.
 - **Deploy-agnostic (12-factor):** all config from env vars (DB URL, S3 endpoint/bucket/keys, LLM base URL/model/key, limits); no vendor SDKs beyond the S3 API and the LLM providers; same image for API and worker; `docker-compose.yml` for dev and `docker-compose.prod.yml` (with Caddy for TLS) that runs on any VPS. Logs to stdout, health and readiness endpoints, migrations as a separate one-off command.
 - **Queue:** Postgres `SELECT ... FOR UPDATE SKIP LOCKED`, not Kafka. Record why in `docs/adr/0001-postgres-queue.md` (volume of hundreds-to-thousands of docs/day, one fewer service, transactional enqueue with the document row). Retries with exponential backoff, max attempts, then dead-letter status. Idempotency key per upload (file hash).
-- **LLM layer:** `Provider` interface with an OpenAI-compatible implementation and a hosted-API implementation. A fake provider with recorded responses for tests. Prompts in `prompts/` with a version id stored on every extraction.
+- **LLM layer:** `Provider` interface with an OpenAI-compatible implementation that serves both local servers and the hosted OpenAI API. A fake provider with recorded responses for tests. Prompts in `src/invoiceflow/prompts/` with a version id stored on every extraction.
 - **Local dev default: Ollama + Qwen**, via the OpenAI-compatible provider: `LLM_PROVIDER=openai_compatible`, `LLM_BASE_URL=http://host.docker.internal:11434/v1` (on Linux add `extra_hosts: ["host.docker.internal:host-gateway"]` to the app and worker services), `LLM_MODEL` = the Qwen tag pulled locally. Small local models break JSON more often: use JSON-schema / format mode where the server supports it, validate with Pydantic, retry once with the validation error, then mark the document for review. Never assume a hosted API key exists in dev.
 - **Confidence:** do not trust the model's self-reported confidence alone. Route to review on: failed validation, failed check, missing required field, low agreement across a cheap re-check, or a supplier seen for the first time. Each review item lists its reasons.
 
@@ -51,7 +51,7 @@ review -> corrections -> audit_log ; evals read ground truth + corrections
 
 ```
 src/invoiceflow/   api/  web/ (templates, static)  auth/  storage/  worker/  extraction/  checks/  review/  guards/  db/  llm/
-prompts/           versioned prompt files
+src/invoiceflow/prompts/   versioned prompt files (shipped inside the package)
 evals/             dataset/ (generator + ground truth)  run.py  reports/
 tests/             unit/  integration/
 docs/              PLAN.md  adr/  architecture.md
