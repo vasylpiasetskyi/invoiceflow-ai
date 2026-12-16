@@ -17,7 +17,7 @@ M2 is the first real extraction: PDF text goes to an LLM, the answer is validate
 7. **Prompts are versioned files.** `prompts/extraction/v1.md`, with its version id stored in every prediction. A prompt change is a new file and a new report, never an edit of v1.
 8. **Cost from a committed price table.** Tokens times price per million tokens, from `src/invoiceflow/llm/prices.toml` with the date the prices were checked. Local models cost 0, with hardware named in the report.
 9. **Predictions files are committed** under `evals/runs/`, next to the reports that score them, so every number can be recomputed without calling a model.
-10. **Qwen thinking mode off for v1.** Thinking makes answers slower and longer; extraction is a lookup task. Turning it on is a candidate experiment for a later report.
+10. **Qwen thinking mode off for v1.** With thinking on, `qwen3.5:4b` spent a 2000-token output budget on reasoning and returned no answer; with `reasoning_effort: none` it answered in under a second. Extraction is a lookup task. Turning thinking on is a candidate experiment for a later report.
 
 ## Tasks
 
@@ -31,10 +31,10 @@ Each task is one small commit. Tests ship with the code. Unit tests never call a
 ### T2. LLM layer
 - `src/invoiceflow/llm/`: `Provider` protocol, `LLMResponse` (text, model, input and output tokens, latency), errors (unreachable, timeout, refused, rate limited).
 - `OpenAICompatibleProvider` over the `openai` SDK (base URL, model, key from settings; JSON schema response format; timeout and no hidden retries).
-- Hosted provider: see open question 1.
+- Hosted provider: the OpenAI API, through the same class. Two kinds differ in one parameter: `openai_compatible` sends `max_tokens` (Ollama ignores `max_completion_tokens`), `openai` sends `max_completion_tokens` (newer OpenAI models reject `max_tokens`).
 - `FakeProvider`: replays responses from JSON fixtures; records what it was asked.
 - `prices.toml` and `cost_usd(model, usage)`; unknown model gives "not available", never 0.
-- One structured log line per call: model, prompt version, tokens, cost, latency, outcome. No document content in logs.
+- The per-call log line (model, prompt version, tokens, cost, latency, outcome) is written by the extractor in T3, which knows the prompt version and the cost.
 - Settings: provider choice and model per provider; `.env.example` updated; no key is required for the local default.
 - Tests: fake provider; OpenAI-compatible provider against a mocked HTTP transport (request shape, usage parsing, error mapping); cost table.
 
@@ -79,7 +79,7 @@ Each task is one small commit. Tests ship with the code. Unit tests never call a
 
 ## Open questions
 
-1. **Which hosted model?** It needs an API key and costs money. The smoke run in T6 measures tokens first, so the full-run cost is known before it starts.
+1. **Which OpenAI model?** Chosen before T6. The smoke run measures tokens first, so the full-run cost is known before it starts.
 2. **Is a 6 GB GPU enough for `qwen3.5:9b`?** It may run partly on the CPU. That is acceptable for an eval run; the report states the hardware and the measured latency.
 
 ## Risks and notes
