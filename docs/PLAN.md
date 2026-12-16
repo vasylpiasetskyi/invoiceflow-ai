@@ -20,12 +20,12 @@ Done when: fresh clone, `docker compose up`, `/ready` returns ok with Ollama run
 
 ## M1. Dataset and eval harness
 
-- [ ] Ground truth schema (Pydantic) for the fields in `CLAUDE.md`
-- [ ] Generator: at least 4 layouts, 2+ currencies, 1-15 line items plus about 5% long invoices (25-40 lines, can run onto a second page), renders PDF plus JSON truth
-- [ ] Injected problems with labels: wrong total, PO mismatch, duplicate, missing field (about 20% of docs)
-- [ ] Dataset v1: about 150 documents, fixed seed, plus a small PO and supplier master table
-- [ ] `evals/run.py` computes all metrics in `CLAUDE.md` from a predictions file, grouped by model; tested on hand-made predictions
-- [ ] Report template (markdown) with date, git SHA, dataset version, model, prompt version, hardware for local runs
+- [x] Ground truth schema (Pydantic) for the fields in `CLAUDE.md`
+- [x] Generator: at least 4 layouts, 2+ currencies, 1-15 line items plus about 5% long invoices (25-40 lines, can run onto a second page), renders PDF plus JSON truth
+- [x] Injected problems with labels: wrong total, PO mismatch, duplicate, missing field (about 20% of docs)
+- [x] Dataset v1: about 150 documents, fixed seed, plus a small PO and supplier master table
+- [x] `evals/run.py` computes all metrics in `CLAUDE.md` from a predictions file, grouped by model; tested on hand-made predictions
+- [x] Report template (markdown) with date, git SHA, dataset version, model, prompt version, hardware for local runs
 
 Done when: `evals.run` on a perfect and a deliberately broken predictions file gives the expected numbers.
 

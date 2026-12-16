@@ -75,11 +75,11 @@ Each task is one small commit. Tests ship with the code.
 
 ## Verification before calling M1 done
 
-- [ ] ruff, mypy (`src` and `evals`), pytest all green; CI green on the branch.
-- [ ] `generate.py` with the v1 seed reproduces the committed dataset (checksums match).
-- [ ] The PDF self-check passes for all v1 documents.
-- [ ] `evals.run` on the perfect and the broken predictions gives the expected numbers.
-- [ ] No real company names or data anywhere in the dataset.
+- [x] ruff, mypy (`src` and `evals`), pytest all green; CI green on the branch.
+- [x] `generate.py` with the v1 seed reproduces the committed dataset (checksums match).
+- [x] The PDF self-check passes for all v1 documents.
+- [x] `evals.run` on the perfect and the broken predictions gives the expected numbers.
+- [x] No real company names or data anywhere in the dataset.
 
 ## Risks and notes
 
