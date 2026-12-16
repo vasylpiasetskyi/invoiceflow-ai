@@ -45,11 +45,12 @@ Each task is one small commit. Tests ship with the code. Unit tests never call a
 - Tests with the fake provider: valid answer; answer in a code fence; invalid JSON then a fixed answer; two invalid answers give a failed result with the error; European numbers and dotted dates normalized; ambiguous date becomes `null`; usage and cost summed over both attempts.
 
 ### T4. Batch runner
-- `evals/extract.py`: `uv run python -m evals.extract --dataset v1 --provider ... --model ... --out evals/runs/<name>.jsonl`.
-- Writes one `Prediction` per document as it goes, so a stopped run resumes where it left off; never overwrites a finished file.
-- Records hardware for local runs (CPU, GPU, RAM) and the prompt version.
-- `--limit N` for smoke runs on the first N documents.
-- Tests: full run over a small dataset with the fake provider gives a predictions file that `evals.run` accepts; resume skips finished documents; a provider error on one document is recorded as a failed extraction and the run continues.
+- `evals/extract.py`: `uv run python -m evals.extract --dataset v1 --out evals/runs/<name>.jsonl`, with LLM settings from `.env` or `--env-file`, and `--model` to override the model.
+- Writes one `Prediction` per document as it goes, so a stopped run resumes where it left off; never overwrites a finished file. Each prediction also keeps attempts, tokens and the failure reason for the error analysis.
+- Run details go to `<name>.meta.json`: dataset, model, prompt version, provider settings, commits, start and finish time, and hardware for local runs (CPU, GPU, RAM). A resume with other settings is refused. `evals.run` takes the hardware from this file.
+- `--limit N` for smoke runs on the first N documents; `--max-cost USD` stops a hosted run at a spending limit. The run ends with a summary that estimates the cost of the full dataset.
+- A provider error on one document (timeout, bad request, empty answer) is recorded as a failed extraction and the run continues. Errors that would fail every document (server down, bad key, rate limit or no credits) stop the run, and a resume retries that document.
+- Tests: full run over a few dataset documents with the fake provider gives a predictions file that `evals.run` accepts; resume skips finished documents; a provider error on one document is recorded and the run continues; finished runs, foreign files and changed settings are refused; the spending limit stops the run.
 
 ### T5. Local runs
 - Smoke run with `--limit 10` on both sizes; fix prompt or code problems found, before any full run.

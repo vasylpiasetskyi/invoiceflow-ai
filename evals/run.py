@@ -96,6 +96,15 @@ def git_describe(repo: Path) -> str:
     return f"{commit}-dirty" if git("status", "--porcelain") else commit
 
 
+def hardware_from_meta(predictions_path: Path) -> str | None:
+    """The hardware that `evals.extract` recorded next to the predictions, if any."""
+    meta = predictions_path.with_suffix(".meta.json")
+    if not meta.exists():
+        return None
+    hardware = json.loads(meta.read_text()).get("hardware")
+    return hardware if isinstance(hardware, str) else None
+
+
 def report_name(date: str, dataset: str, runs: list[Run]) -> str:
     models = "-vs-".join(sorted({run.model for run in runs}))
     return re.sub(r"[^a-z0-9.-]+", "-", f"{date}-{dataset}-{models}".lower()).strip("-")
@@ -118,6 +127,8 @@ def write_report(
     predictions = load_predictions(predictions_path, {truth.doc_id for truth in truths})
     runs = score_runs(truths, predictions)
 
+    if hardware is None:
+        hardware = hardware_from_meta(predictions_path)
     date = today or datetime.now(UTC).date().isoformat()
     header = ReportHeader(
         date=date,
@@ -146,7 +157,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--dataset", required=True, help="dataset version, for example v1")
     parser.add_argument("--predictions", type=Path, required=True, help="JSON Lines file")
     parser.add_argument("--out", type=Path, default=REPORTS, help="folder for the report")
-    parser.add_argument("--hardware", help="machine used for local models, for the report")
+    parser.add_argument(
+        "--hardware", help="machine used for local models (default: from <predictions>.meta.json)"
+    )
     parser.add_argument("--name", help="report file name without extension")
     args = parser.parse_args(argv)
 
