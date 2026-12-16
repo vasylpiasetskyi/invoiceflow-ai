@@ -1,0 +1,89 @@
+# M2 task plan: Extraction v1 and first quality report
+
+Source of truth: `docs/PLAN.md`, section M2. This file only breaks M2 into tasks. It does not change scope.
+
+**Done when (from PLAN.md):** report v1 is committed with real numbers for all three models side by side, including cost and latency.
+
+M2 is the first real extraction: PDF text goes to an LLM, the answer is validated against the `Invoice` schema, and the batch runner writes a predictions file that the M1 harness scores. The extractor is a library function in `src/invoiceflow/extraction/`; the API and worker that call it come in M3. Checks and routing are not part of M2, so the report shows them as not available.
+
+## Decisions
+
+1. **PDF text with pypdf, layout mode.** pypdf is pure Python and already reads back every dataset PDF in the self-check. Layout mode keeps table columns on one line, which helps line items. pypdf moves from the `evals` group to the app dependencies. Text PDFs only; scans are out of scope.
+2. **The model sees text, not images.** Text is cheaper, works with every provider including small local models, and matches the text-PDF scope. Vision input can be compared in a later milestone.
+3. **Provider interface, three implementations.** `OpenAICompatibleProvider` (Ollama by default, any OpenAI-compatible server), one hosted provider, and `FakeProvider` that replays recorded responses for tests. The provider returns text plus usage (input and output tokens, latency); it knows nothing about invoices.
+4. **Structured output via JSON schema.** The JSON schema of the model's output is sent with every request where the server supports it (Ollama and hosted APIs do). The answer is always validated with Pydantic anyway; the schema request reduces failures but is never trusted.
+5. **A raw output model, then normalization.** The model answers in a `RawInvoice` with string values. Code turns it into `Invoice` with the M1 normalizers. The prompt asks for ISO dates and plain numbers; normalization is the safety net for "14.03.2026" or "1.234,56". An ambiguous value becomes `null`, never a guess.
+6. **One retry, then failed.** If the answer is not valid JSON or does not validate, the extractor sends one follow-up with the validation error. A second failure gives `invoice = null`, counted as a failed extraction (and, from M5, sent to review).
+7. **Prompts are versioned files.** `prompts/extraction/v1.md`, with its version id stored in every prediction. A prompt change is a new file and a new report, never an edit of v1.
+8. **Cost from a committed price table.** Tokens times price per million tokens, from `src/invoiceflow/llm/prices.toml` with the date the prices were checked. Local models cost 0, with hardware named in the report.
+9. **Predictions files are committed** under `evals/runs/`, next to the reports that score them, so every number can be recomputed without calling a model.
+10. **Qwen thinking mode off for v1.** Thinking makes answers slower and longer; extraction is a lookup task. Turning it on is a candidate experiment for a later report.
+
+## Tasks
+
+Each task is one small commit. Tests ship with the code. Unit tests never call a real LLM.
+
+### T1. PDF text extraction
+- `src/invoiceflow/extraction/pdf_text.py`: bytes in, text out, page by page with page markers; rejects files that are not PDF or have no text layer (clear error, not an empty string).
+- Move `pypdf` to the app dependencies.
+- Tests: every v1 layout gives text that contains all truth values (reusing the dataset self-check); a two-page invoice keeps its page order; a non-PDF and an image-only PDF raise the right errors.
+
+### T2. LLM layer
+- `src/invoiceflow/llm/`: `Provider` protocol, `LLMResponse` (text, model, input and output tokens, latency), errors (unreachable, timeout, refused, rate limited).
+- `OpenAICompatibleProvider` over the `openai` SDK (base URL, model, key from settings; JSON schema response format; timeout and no hidden retries).
+- Hosted provider: see open question 1.
+- `FakeProvider`: replays responses from JSON fixtures; records what it was asked.
+- `prices.toml` and `cost_usd(model, usage)`; unknown model gives "not available", never 0.
+- One structured log line per call: model, prompt version, tokens, cost, latency, outcome. No document content in logs.
+- Settings: provider choice and model per provider; `.env.example` updated; no key is required for the local default.
+- Tests: fake provider; OpenAI-compatible provider against a mocked HTTP transport (request shape, usage parsing, error mapping); cost table.
+
+### T3. Prompt v1 and extractor
+- `prompts/extraction/v1.md`: task, field definitions (supplier is the seller, not the buyer; total is the amount due including tax), output rules (ISO dates, plain numbers, `null` when a field is not on the document, never invent).
+- `src/invoiceflow/extraction/extractor.py`: `extract(pdf_text, provider, prompt) -> ExtractionResult` with the `Invoice` (or `None`), attempts, usage, cost, latency, and the error when it failed.
+- `RawInvoice` and its conversion to `Invoice` with the normalizers.
+- Tests with the fake provider: valid answer; answer in a code fence; invalid JSON then a fixed answer; two invalid answers give a failed result with the error; European numbers and dotted dates normalized; ambiguous date becomes `null`; usage and cost summed over both attempts.
+
+### T4. Batch runner
+- `evals/extract.py`: `uv run python -m evals.extract --dataset v1 --provider ... --model ... --out evals/runs/<name>.jsonl`.
+- Writes one `Prediction` per document as it goes, so a stopped run resumes where it left off; never overwrites a finished file.
+- Records hardware for local runs (CPU, GPU, RAM) and the prompt version.
+- `--limit N` for smoke runs on the first N documents.
+- Tests: full run over a small dataset with the fake provider gives a predictions file that `evals.run` accepts; resume skips finished documents; a provider error on one document is recorded as a failed extraction and the run continues.
+
+### T5. Local runs
+- Smoke run with `--limit 10` on both sizes; fix prompt or code problems found, before any full run.
+- Full runs on dataset v1 with `qwen3.5:4b` and `qwen3.5:9b` through Ollama. Predictions committed in `evals/runs/`.
+
+### T6. Hosted run
+- Smoke run with `--limit 10`, then the expected cost for 150 documents from the measured tokens, before the full run.
+- Full run on dataset v1. The API key lives only in the local `.env`.
+
+### T7. Error analysis
+- `evals/analyze.py`: per document and model, which fields and rows are wrong, with truth and predicted values side by side; the 10 worst documents per model; counts by error type (wrong value, missing value, invented value, line rows missing or extra, failed extraction).
+- The causes (for example "took the buyer's VAT ID", "read a European number wrong") are written by hand in the report, from the tool's output, not guessed by a model.
+- Tests: error types on hand-made predictions.
+
+### T8. Quality report v1
+- `evals.run` over the three predictions files; report v1 committed in `evals/reports/` with the error analysis section.
+- README: key metrics table that links to the report, naming dataset v1 (synthetic) and each model.
+- Tag `v0.1.0` on the commit that adds report v1, after review.
+
+## Verification before calling M2 done
+
+- [ ] ruff, mypy, pytest green; CI green on the branch; no test calls a real LLM.
+- [ ] Report v1 committed with all three models side by side, including cost and latency.
+- [ ] Every number in the README comes from report v1.
+- [ ] The predictions files in `evals/runs/` reproduce report v1 with `evals.run`.
+- [ ] No API key or document content in logs, commits or reports.
+
+## Open questions
+
+1. **Which hosted model?** It needs an API key and costs money. The smoke run in T6 measures tokens first, so the full-run cost is known before it starts.
+2. **Is a 6 GB GPU enough for `qwen3.5:9b`?** It may run partly on the CPU. That is acceptable for an eval run; the report states the hardware and the measured latency.
+
+## Risks and notes
+
+- **Small models break JSON.** The schema request, the retry and normalization exist for this; the failure rate is itself a reported number.
+- **Long invoices.** Two-page invoices with 40 lines give long prompts and outputs; local models may cut them off. Output token limits are set high enough, and truncation is a reported cause, not hidden.
+- **Prompt overfitting.** Tuning the prompt on dataset v1 and then scoring on v1 inflates numbers. Prompt v1 is written from the field definitions, and only the 10-document smoke run is used to fix obvious problems; the report says so.
