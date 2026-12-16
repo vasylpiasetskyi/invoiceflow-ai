@@ -22,12 +22,13 @@ import platform
 import shutil
 import subprocess
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import httpx
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from evals.dataset.build import DATASETS, REPO
@@ -54,6 +55,7 @@ STOP_ERRORS = (LLMAuthError, LLMRateLimitError, LLMUnavailableError)
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "host.docker.internal"}
 
 Print = Callable[[str], None]
+ContextProbe = Callable[[], Awaitable[int | None]]
 
 
 class RunError(RuntimeError):
@@ -81,6 +83,9 @@ class RunMeta(BaseModel):
     settings: RunSettings
     hardware: str | None
     git_commits: list[str]  # more than one when the code changed during a resumed run
+    # Context window the local server gave the model (input and output share it).
+    # More than one value means the server setting changed during the run.
+    server_context_lengths: list[int] = []
     started_at: str
     finished_at: str | None = None
 
@@ -211,6 +216,7 @@ async def run_extraction(
     hardware: str | None = None,
     datasets: Path = DATASETS,
     git_commit: str | None = None,
+    context_probe: ContextProbe | None = None,
     echo: Print = print,
 ) -> RunMeta:
     """Extract every document not done yet, appending one prediction per line."""
@@ -254,6 +260,11 @@ async def run_extraction(
             done.append(prediction)
             spent += prediction.cost_usd or Decimal(0)
             echo(f"[{len(done)}/{len(pdfs)}] {_progress(prediction)}")
+            if context_probe is not None:
+                context = await context_probe()  # the model is loaded now
+                if context is not None and context not in meta.server_context_lengths:
+                    meta.server_context_lengths.append(context)
+                    _write_meta(out, meta)
 
     if len(done) == len(pdfs):
         meta.finished_at = _now()
@@ -305,6 +316,28 @@ def detect_hardware() -> str:
 
 def is_local(base_url: str) -> bool:
     return (urlsplit(base_url).hostname or "") in LOCAL_HOSTS
+
+
+async def ollama_context_length(
+    base_url: str, model: str, transport: httpx.AsyncBaseTransport | None = None
+) -> int | None:
+    """The context window Ollama gave the loaded model, or None if that cannot be read.
+
+    The OpenAI-compatible API has no field for it, so this asks Ollama's own API.
+    """
+    root = base_url.rstrip("/").removesuffix("/v1")
+    try:
+        async with httpx.AsyncClient(timeout=5, transport=transport) as client:
+            response = await client.get(f"{root}/api/ps")
+            response.raise_for_status()
+            loaded = response.json().get("models", [])
+    except (httpx.HTTPError, ValueError, AttributeError):
+        return None
+    for item in loaded:
+        if model in (item.get("name"), item.get("model")):
+            value = item.get("context_length")
+            return value if isinstance(value, int) else None
+    return None
 
 
 def _nvidia_gpu() -> str | None:
@@ -413,7 +446,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.exit(2, f"error: LLM settings are incomplete:\n{error}\n")
     except (RunError, FileNotFoundError) as error:
         parser.exit(2, f"error: {error}\n")
-    hardware = args.hardware or (detect_hardware() if is_local(settings.llm_base_url) else None)
+    local = is_local(settings.llm_base_url)
+    hardware = args.hardware or (detect_hardware() if local else None)
+
+    async def context_probe() -> int | None:
+        return await ollama_context_length(settings.llm_base_url, settings.llm_model)
 
     async def go() -> None:
         provider = create_provider(settings)
@@ -428,6 +465,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 limit=args.limit,
                 max_cost=args.max_cost,
                 hardware=hardware,
+                context_probe=context_probe if local else None,
             )
         finally:
             await provider.aclose()

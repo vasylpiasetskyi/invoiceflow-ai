@@ -3,6 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 
 from evals.dataset.build import DATASETS
@@ -12,6 +13,7 @@ from evals.extract import (
     is_local,
     load_settings,
     meta_path,
+    ollama_context_length,
     run_extraction,
     summary,
 )
@@ -301,3 +303,44 @@ def test_settings_come_from_the_env_file_and_the_model_flag(
 )
 def test_hardware_is_detected_only_for_local_servers(url: str, local: bool) -> None:
     assert is_local(url) is local
+
+
+async def test_server_context_length_is_recorded_and_changes_are_kept(tmp_path: Path) -> None:
+    answers = iter([8192, 8192, 4096])
+
+    async def probe() -> int | None:
+        return next(answers)
+
+    out, _, _ = await extract(
+        tmp_path, [perfect_reply(doc) for doc in DOC_IDS], context_probe=probe
+    )
+
+    assert meta(out)["server_context_lengths"] == [8192, 4096]
+
+
+async def test_ollama_context_length_reads_the_loaded_model() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url == "http://localhost:11434/api/ps"
+        return httpx.Response(
+            200,
+            json={
+                "models": [
+                    {"name": "other:1b", "model": "other:1b", "context_length": 2048},
+                    {"name": "qwen3.5:4b", "model": "qwen3.5:4b", "context_length": 8192},
+                ]
+            },
+        )
+
+    transport = httpx.MockTransport(handler)
+    url = "http://localhost:11434/v1"
+
+    assert await ollama_context_length(url, "qwen3.5:4b", transport) == 8192
+    assert await ollama_context_length(url, "qwen3.5:9b", transport) is None
+
+
+async def test_ollama_context_length_is_none_when_the_server_cannot_tell() -> None:
+    not_ollama = httpx.MockTransport(lambda request: httpx.Response(404))
+    garbage = httpx.MockTransport(lambda request: httpx.Response(200, text="<html>"))
+
+    assert await ollama_context_length("http://localhost:8000/v1", "m", not_ollama) is None
+    assert await ollama_context_length("http://localhost:8000/v1", "m", garbage) is None

@@ -18,6 +18,7 @@ M2 is the first real extraction: PDF text goes to an LLM, the answer is validate
 8. **Cost from a committed price table.** Tokens times price per million tokens, from `src/invoiceflow/llm/prices.toml` with the date the prices were checked. Local models cost 0, with hardware named in the report.
 9. **Predictions files are committed** under `evals/runs/`, next to the reports that score them, so every number can be recomputed without calling a model.
 10. **Qwen thinking mode off for v1.** With thinking on, `qwen3.5:4b` spent a 2000-token output budget on reasoning and returned no answer; with `reasoning_effort: none` it answered in under a second. Extraction is a lookup task. Turning thinking on is a candidate experiment for a later report.
+11. **Ollama context of 8192 tokens.** Ollama's default context is 4096 tokens, shared by input and output. In the first smoke run a 36-line invoice needed 2177 input and 2466 output tokens and was cut off; with 8192 it was extracted exactly. The largest v1 invoice (40 lines) with one retry needs about 8000. The server setting is `OLLAMA_CONTEXT_LENGTH`, because the OpenAI-compatible API cannot set it per request; every local run records the context the server used.
 
 ## Tasks
 
