@@ -9,7 +9,7 @@ from contextlib import AsyncExitStack, asynccontextmanager
 import httpx
 from fastapi import FastAPI
 
-from invoiceflow.api.routes import health
+from invoiceflow.api.routes import health, me
 from invoiceflow.db.session import create_engine, create_sessionmaker
 from invoiceflow.health.probes import DatabaseProbe, LLMProbe, Probe, StorageProbe
 from invoiceflow.logs import configure_logging
@@ -57,4 +57,5 @@ def create_app(
         lifespan=lifespan,
     )
     app.include_router(health.router)
+    app.include_router(me.router)
     return app
