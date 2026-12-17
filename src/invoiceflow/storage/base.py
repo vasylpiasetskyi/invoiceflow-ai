@@ -12,9 +12,14 @@ from typing import Protocol
 DOCUMENTS_PREFIX = "documents/"
 
 
-def new_document_key() -> str:
+def tenant_documents_prefix(tenant_id: uuid.UUID) -> str:
+    """Where one tenant's files live, so maintenance can work tenant by tenant."""
+    return f"{DOCUMENTS_PREFIX}{tenant_id}/"
+
+
+def new_document_key(tenant_id: uuid.UUID) -> str:
     """A random object key for an uploaded file. Never derived from the user's file name."""
-    return f"{DOCUMENTS_PREFIX}{uuid.uuid4()}"
+    return f"{tenant_documents_prefix(tenant_id)}{uuid.uuid4()}"
 
 
 @dataclass(frozen=True, slots=True)

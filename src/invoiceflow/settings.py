@@ -88,6 +88,13 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     # Max time for each /ready probe (DB, storage, LLM), in seconds.
     readiness_timeout_seconds: float = Field(default=2.0, gt=0, le=30)
 
+    # Upload guards. Bigger or longer PDFs are refused before they reach storage.
+    max_upload_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
+    max_upload_pages: int = Field(default=10, gt=0)
+
+    # Queue: a job that keeps failing with errors worth a retry goes to `dead` after this.
+    job_max_attempts: int = Field(default=5, gt=0)
+
 
 @lru_cache
 def get_settings() -> Settings:

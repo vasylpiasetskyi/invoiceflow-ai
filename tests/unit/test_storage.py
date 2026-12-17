@@ -1,4 +1,5 @@
 import re
+import uuid
 from datetime import UTC, datetime
 
 import pytest
@@ -10,6 +11,7 @@ from invoiceflow.storage.base import (
     ObjectNotFoundError,
     StorageError,
     new_document_key,
+    tenant_documents_prefix,
 )
 from invoiceflow.storage.memory import MemoryStorage
 from invoiceflow.storage.s3 import S3Storage, create_s3_client
@@ -22,12 +24,14 @@ class TestMemoryStorage(StorageContract):
         return MemoryStorage()
 
 
-def test_document_keys_are_random_uuids_under_the_prefix() -> None:
-    keys = {new_document_key() for _ in range(100)}
+def test_document_keys_are_random_uuids_under_the_tenant_prefix() -> None:
+    tenant_id = uuid.uuid4()
+    keys = {new_document_key(tenant_id) for _ in range(100)}
 
     assert len(keys) == 100
     for key in keys:
-        assert re.fullmatch(rf"{DOCUMENTS_PREFIX}[0-9a-f-]{{36}}", key)
+        assert key.startswith(tenant_documents_prefix(tenant_id))
+        assert re.fullmatch(rf"{DOCUMENTS_PREFIX}{tenant_id}/[0-9a-f-]{{36}}", key)
 
 
 @pytest.mark.anyio

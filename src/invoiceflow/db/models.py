@@ -49,6 +49,10 @@ class JobStatus(StrEnum):
     DEAD = "dead"  # gave up: a permanent error, or too many attempts
 
 
+class JobKind(StrEnum):
+    EXTRACT = "extract"  # read the PDF and extract the invoice
+
+
 def _one_of(column: str, values: type[StrEnum]) -> str:
     listed = ", ".join(f"'{value}'" for value in values)
     return f"{column} IN ({listed})"
