@@ -10,6 +10,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy.engine import Connection
 
+from invoiceflow.db import models  # noqa: F401  # registers the tables on Base.metadata
 from invoiceflow.db.base import Base
 from invoiceflow.db.session import create_engine
 from invoiceflow.settings import DatabaseSettings
