@@ -1,19 +1,34 @@
-"""Documents: upload (read endpoints and export follow)."""
+"""Documents: upload, list, detail, download link and export.
+
+Every read goes through the tenant-scoped repository. Another tenant's document is a
+404, never a 403, so ids do not reveal what exists.
+"""
 
 import logging
 import uuid
 from datetime import datetime
-from typing import Any
+from decimal import Decimal
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, HTTPException, Request, Response, status
-from pydantic import BaseModel, ConfigDict
+from fastapi import APIRouter, HTTPException, Query, Request, Response, status
+from pydantic import AwareDatetime, BaseModel, ConfigDict, TypeAdapter
 
 # request.form() gives Starlette's UploadFile (FastAPI's is a subclass of it).
 from starlette.datastructures import UploadFile
 
-from invoiceflow.api.auth import AdminUser
+from invoiceflow.api.auth import AdminUser, CurrentUser
 from invoiceflow.api.deps import AppSettings, SessionDep, StorageDep
+from invoiceflow.api.pagination import InvalidCursorError, decode_cursor, encode_cursor
+from invoiceflow.db.models import Document, DocumentStatus, Extraction, Job
+from invoiceflow.db.repositories import DocumentFilter, DocumentRepository, Position
+from invoiceflow.documents.export import (
+    TooManyToExportError,
+    collect_rows,
+    stored_invoice,
+    to_csv,
+)
 from invoiceflow.documents.upload import UploadLimits, upload_document
+from invoiceflow.extraction.schema import Invoice
 from invoiceflow.guards.pdf import (
     EmptyFileError,
     FileTooLargeError,
@@ -57,16 +72,88 @@ _UPLOAD_FORM: dict[str, Any] = {
 }
 
 
-class DocumentOut(BaseModel):
+class DocumentSummary(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
-    status: str
+    status: DocumentStatus
     original_filename: str
     size_bytes: int
     pages: int
-    file_sha256: str
     created_at: datetime
+    updated_at: datetime
+
+
+class DocumentOut(DocumentSummary):
+    file_sha256: str
+
+
+class DocumentPage(BaseModel):
+    items: list[DocumentSummary]
+    next_cursor: str | None  # pass as `cursor` for the next page; null on the last page
+
+
+class ExtractionOut(BaseModel):
+    invoice: Invoice | None  # null when extraction failed; see `error`
+    error: str | None
+    problems: list[str]
+    model: str
+    prompt_id: str
+    attempts: int
+    input_tokens: int
+    output_tokens: int
+    cost_usd: Decimal | None  # null when the model has no price
+    latency_ms: float
+    created_at: datetime
+
+    @classmethod
+    def of(cls, extraction: Extraction) -> "ExtractionOut":
+        return cls(
+            invoice=stored_invoice(extraction),
+            error=extraction.error,
+            problems=extraction.problems,
+            model=extraction.model,
+            prompt_id=extraction.prompt_id,
+            attempts=extraction.attempts,
+            input_tokens=extraction.input_tokens,
+            output_tokens=extraction.output_tokens,
+            cost_usd=extraction.cost_usd,
+            latency_ms=extraction.latency_ms,
+            created_at=extraction.created_at,
+        )
+
+
+class JobOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    status: str
+    attempts: int
+    max_attempts: int
+    last_error: str | None
+    run_after: datetime
+    updated_at: datetime
+
+
+class DocumentDetail(DocumentOut):
+    extraction: ExtractionOut | None  # the latest processing run, if any
+    job: JobOut | None
+    checks: None = None  # business checks arrive in a later milestone
+
+
+class DownloadOut(BaseModel):
+    url: str
+    expires_in: int  # seconds
+
+
+class ExportItem(BaseModel):
+    id: uuid.UUID
+    status: DocumentStatus
+    original_filename: str
+    created_at: datetime
+    invoice: Invoice | None
+
+
+_EXPORT_JSON = TypeAdapter(list[ExportItem])
 
 
 def _reject(code: int, detail: str) -> HTTPException:
@@ -165,3 +252,134 @@ async def upload(
     else:
         response.status_code = status.HTTP_200_OK
     return DocumentOut.model_validate(result.document)
+
+
+# Reads ------------------------------------------------------------------------------------
+
+CreatedFrom = Annotated[
+    AwareDatetime | None, Query(description="Uploaded at or after (with timezone, e.g. ...Z)")
+]
+CreatedTo = Annotated[AwareDatetime | None, Query(description="Uploaded before (with timezone)")]
+
+
+def _not_found() -> HTTPException:
+    return HTTPException(status.HTTP_404_NOT_FOUND, detail="document not found")
+
+
+@router.get("")
+async def list_documents(
+    principal: CurrentUser,
+    session: SessionDep,
+    status_: Annotated[DocumentStatus | None, Query(alias="status")] = None,
+    created_from: CreatedFrom = None,
+    created_to: CreatedTo = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
+    cursor: Annotated[str | None, Query(description="next_cursor of the previous page")] = None,
+) -> DocumentPage:
+    """This tenant's documents, newest first, a page at a time."""
+    try:
+        after = decode_cursor(cursor) if cursor else None
+    except InvalidCursorError as exc:
+        raise _reject(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+    documents = DocumentRepository(session, principal.tenant_id)
+    filters = DocumentFilter(status=status_, created_from=created_from, created_to=created_to)
+    # One extra row tells whether another page follows.
+    rows = await documents.list_page(filters, after=after, limit=limit + 1)
+    page = rows[:limit]
+    next_cursor = None
+    if len(rows) > limit:
+        next_cursor = encode_cursor(Position(page[-1].created_at, page[-1].id))
+    return DocumentPage(
+        items=[DocumentSummary.model_validate(doc) for doc in page], next_cursor=next_cursor
+    )
+
+
+@router.get(
+    "/export",
+    response_model=list[ExportItem],
+    responses={
+        200: {
+            "description": "JSON: documents with their invoice. CSV: one row per document.",
+            "content": {"text/csv": {}},
+        },
+        422: {"description": "Too many documents match; narrow the filters"},
+    },
+)
+async def export_documents(
+    principal: CurrentUser,
+    session: SessionDep,
+    settings: AppSettings,
+    export_format: Annotated[Literal["json", "csv"], Query(alias="format")] = "json",
+    status_: Annotated[DocumentStatus | None, Query(alias="status")] = None,
+    created_from: CreatedFrom = None,
+    created_to: CreatedTo = None,
+) -> Response:
+    """All matching documents with their latest extracted invoice, newest first."""
+    documents = DocumentRepository(session, principal.tenant_id)
+    filters = DocumentFilter(status=status_, created_from=created_from, created_to=created_to)
+    try:
+        rows = await collect_rows(documents, filters, max_documents=settings.export_max_documents)
+    except TooManyToExportError as exc:
+        raise _reject(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+
+    if export_format == "csv":
+        return Response(
+            content=to_csv(rows),
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="documents.csv"'},
+        )
+    items = [
+        ExportItem(
+            id=row.document.id,
+            status=DocumentStatus(row.document.status),
+            original_filename=row.document.original_filename,
+            created_at=row.document.created_at,
+            invoice=row.invoice,
+        )
+        for row in rows
+    ]
+    return Response(
+        content=_EXPORT_JSON.dump_json(items),
+        media_type="application/json",
+        headers={"Content-Disposition": 'attachment; filename="documents.json"'},
+    )
+
+
+@router.get("/{document_id}", responses={404: {"description": "No such document"}})
+async def get_document(
+    document_id: uuid.UUID, principal: CurrentUser, session: SessionDep
+) -> DocumentDetail:
+    """One document with its latest extraction and its job."""
+    documents = DocumentRepository(session, principal.tenant_id)
+    document = await documents.get(document_id)
+    if document is None:
+        raise _not_found()
+    extraction = (await documents.latest_extractions([document.id])).get(document.id)
+    job = (await documents.latest_jobs([document.id])).get(document.id)
+    return _detail(document, extraction, job)
+
+
+def _detail(document: Document, extraction: Extraction | None, job: Job | None) -> DocumentDetail:
+    base = DocumentOut.model_validate(document)
+    return DocumentDetail(
+        **base.model_dump(),
+        extraction=ExtractionOut.of(extraction) if extraction else None,
+        job=JobOut.model_validate(job) if job else None,
+    )
+
+
+@router.get("/{document_id}/file", responses={404: {"description": "No such document"}})
+async def download_link(
+    document_id: uuid.UUID,
+    principal: CurrentUser,
+    session: SessionDep,
+    storage: StorageDep,
+    settings: AppSettings,
+) -> DownloadOut:
+    """A short-lived link to the original PDF. Open it without the API key."""
+    document = await DocumentRepository(session, principal.tenant_id).get(document_id)
+    if document is None:
+        raise _not_found()
+    expires_in = settings.download_url_seconds
+    url = await storage.presigned_url(document.storage_key, expires_in=expires_in)
+    return DownloadOut(url=url, expires_in=expires_in)

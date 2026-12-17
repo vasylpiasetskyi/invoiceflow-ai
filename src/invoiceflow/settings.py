@@ -92,6 +92,10 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     max_upload_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
     max_upload_pages: int = Field(default=10, gt=0)
 
+    # How long a download link works, and the most documents one export may hold.
+    download_url_seconds: int = Field(default=300, gt=0, le=3600)
+    export_max_documents: int = Field(default=10_000, gt=0)
+
     # Queue: a job that keeps failing with errors worth a retry goes to `dead` after this.
     job_max_attempts: int = Field(default=5, gt=0)
 

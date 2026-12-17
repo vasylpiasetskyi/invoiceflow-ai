@@ -6,18 +6,93 @@ does not query tenant-owned tables directly.
 """
 
 import uuid
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
+from dataclasses import dataclass
+from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import Select, select, tuple_
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from invoiceflow.db.models import Document, Job, JobKind
+from invoiceflow.db.models import Document, DocumentStatus, Extraction, Job, JobKind
+
+
+@dataclass(frozen=True)
+class DocumentFilter:
+    status: DocumentStatus | None = None
+    created_from: datetime | None = None  # inclusive
+    created_to: datetime | None = None  # exclusive
+
+
+@dataclass(frozen=True)
+class Position:
+    """Where a page ended, for keyset pagination (newest first)."""
+
+    created_at: datetime
+    id: uuid.UUID
 
 
 class DocumentRepository:
     def __init__(self, session: AsyncSession, tenant_id: uuid.UUID) -> None:
         self._session = session
         self.tenant_id = tenant_id
+
+    async def get(self, document_id: uuid.UUID) -> Document | None:
+        return await self._session.scalar(
+            select(Document).where(Document.tenant_id == self.tenant_id, Document.id == document_id)
+        )
+
+    async def list_page(
+        self, filters: DocumentFilter, *, after: Position | None, limit: int
+    ) -> list[Document]:
+        """Documents newest first, starting after `after`.
+
+        Keyset pagination: a page is "older than the last row seen", so documents
+        uploaded meanwhile never shift later pages (no duplicates, no gaps).
+        """
+        query = self._filtered(filters)
+        if after is not None:
+            query = query.where(
+                tuple_(Document.created_at, Document.id) < tuple_(after.created_at, after.id)
+            )
+        query = query.order_by(Document.created_at.desc(), Document.id.desc()).limit(limit)
+        return list(await self._session.scalars(query))
+
+    def _filtered(self, filters: DocumentFilter) -> Select[Document]:
+        query = select(Document).where(Document.tenant_id == self.tenant_id)
+        if filters.status is not None:
+            query = query.where(Document.status == filters.status)
+        if filters.created_from is not None:
+            query = query.where(Document.created_at >= filters.created_from)
+        if filters.created_to is not None:
+            query = query.where(Document.created_at < filters.created_to)
+        return query
+
+    async def latest_extractions(
+        self, document_ids: Sequence[uuid.UUID]
+    ) -> dict[uuid.UUID, Extraction]:
+        """The newest extraction of each document that has one."""
+        if not document_ids:
+            return {}
+        rows = await self._session.scalars(
+            select(Extraction)
+            .where(Extraction.tenant_id == self.tenant_id, Extraction.document_id.in_(document_ids))
+            .ext(distinct_on(Extraction.document_id))
+            .order_by(Extraction.document_id, Extraction.created_at.desc(), Extraction.id.desc())
+        )
+        return {row.document_id: row for row in rows}
+
+    async def latest_jobs(self, document_ids: Sequence[uuid.UUID]) -> dict[uuid.UUID, Job]:
+        """The newest job of each document."""
+        if not document_ids:
+            return {}
+        rows = await self._session.scalars(
+            select(Job)
+            .where(Job.tenant_id == self.tenant_id, Job.document_id.in_(document_ids))
+            .ext(distinct_on(Job.document_id))
+            .order_by(Job.document_id, Job.created_at.desc(), Job.id.desc())
+        )
+        return {row.document_id: row for row in rows}
 
     async def by_sha256(self, file_sha256: str) -> Document | None:
         return await self._session.scalar(
