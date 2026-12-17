@@ -18,9 +18,9 @@ from typing import Any
 
 from evals.dataset.build import DATASETS
 from evals.dataset.models import DocumentTruth
+from evals.loading import PredictionsError, load_prediction_files, load_truths
 from evals.metrics import FIELDS, field_matches, pair_line_items, row_matches
 from evals.predictions import Prediction
-from evals.run import PredictionsError, load_predictions, load_truths
 from invoiceflow.extraction.schema import LineItem
 
 DEFAULT_WORST = 10
@@ -157,18 +157,22 @@ def analyze(
     ]
 
 
-def render_markdown(analyses: Sequence[ModelAnalysis], worst: int = DEFAULT_WORST) -> str:
-    parts = ["# Error analysis", ""]
+def render_markdown(
+    analyses: Sequence[ModelAnalysis], worst: int = DEFAULT_WORST, level: int = 1
+) -> str:
+    """Markdown with `level` as the top heading level (2 inside a quality report)."""
+    parts = [f"{'#' * level} Error analysis", ""]
     for analysis in analyses:
-        parts += _render_model(analysis, worst)
+        parts += _render_model(analysis, worst, level + 1)
     return "\n".join(parts).rstrip() + "\n"
 
 
-def _render_model(analysis: ModelAnalysis, worst: int) -> list[str]:
+def _render_model(analysis: ModelAnalysis, worst: int, level: int) -> list[str]:
+    title, section = "#" * level, "#" * (level + 1)
     docs = analysis.documents
     correct = sum(doc.correct for doc in docs)
     lines = [
-        f"## {analysis.model} (prompt {analysis.prompt_version})",
+        f"{title} {analysis.model} (prompt {analysis.prompt_version})",
         "",
         f"{correct} of {len(docs)} documents fully correct; "
         f"{len(analysis.failures)} failed extractions.",
@@ -187,7 +191,7 @@ def _render_model(analysis: ModelAnalysis, worst: int) -> list[str]:
         lines += [f"Failed extractions by reason: {listed}.", ""]
 
     lines += [
-        "### Header fields",
+        f"{section} Header fields",
         "",
         "| Field | Wrong | Missing | Invented | Right only after normalization |",
         "|---|---:|---:|---:|---:|",
@@ -203,7 +207,7 @@ def _render_model(analysis: ModelAnalysis, worst: int) -> list[str]:
     ok_docs = [doc for doc in docs if doc.failure is None]
     lines += [
         "",
-        "### Line items",
+        f"{section} Line items",
         "",
         f"In {len(ok_docs)} extracted documents with "
         f"{sum(doc.truth_rows for doc in ok_docs)} rows: "
@@ -211,7 +215,7 @@ def _render_model(analysis: ModelAnalysis, worst: int) -> list[str]:
         f"{sum(len(doc.rows_missing) for doc in ok_docs)} missing, "
         f"{sum(len(doc.rows_extra) for doc in ok_docs)} extra.",
         "",
-        "### Documents with errors by layout",
+        f"{section} Documents with errors by layout",
         "",
         "| Layout | Documents | With errors |",
         "|---|---:|---:|",
@@ -224,7 +228,7 @@ def _render_model(analysis: ModelAnalysis, worst: int) -> list[str]:
         lines.append(f"| {layout} | {len(layout_docs)} | {with_errors} |")
 
     chosen = analysis.worst(worst)
-    lines += ["", f"### Worst {len(chosen)} documents", ""]
+    lines += ["", f"{section} Worst {len(chosen)} documents", ""]
     if not chosen:
         return [*lines, "No document has an error.", ""]
     lines += [
@@ -291,7 +295,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         truths = load_truths(DATASETS / args.dataset)
         doc_ids = {truth.doc_id for truth in truths}
-        predictions = [p for path in args.predictions for p in load_predictions(path, doc_ids)]
+        predictions = load_prediction_files(args.predictions, doc_ids)
     except PredictionsError as error:
         parser.exit(2, f"error: {error}\n")
     markdown = render_markdown(analyze(truths, predictions), worst=args.worst)

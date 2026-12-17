@@ -145,7 +145,7 @@ async def test_full_run_writes_predictions_that_the_report_accepts(tmp_path: Pat
 
     markdown, _ = write_report(
         dataset="v1",
-        predictions_path=out,
+        predictions_paths=[out],
         out_dir=tmp_path / "reports",
         git_commit="abc123",
         today="2026-12-16",
