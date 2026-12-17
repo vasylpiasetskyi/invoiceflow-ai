@@ -45,8 +45,14 @@ class StorageSettings(BaseSettings):
     s3_access_key: SecretStr
     s3_secret_key: SecretStr
     s3_region: str = "us-east-1"
+    # Where browsers and Postman reach storage, if not at S3_ENDPOINT_URL (inside Docker the
+    # app uses http://minio:9000, which the host cannot resolve). Used only to sign
+    # download URLs. Empty means S3_ENDPOINT_URL.
+    s3_public_endpoint_url: str | None = None
 
-    _strip_endpoint = field_validator("s3_endpoint_url")(_strip_trailing_slash)
+    _strip_endpoint = field_validator("s3_endpoint_url", "s3_public_endpoint_url")(
+        _strip_trailing_slash
+    )
 
 
 class LLMSettings(BaseSettings):

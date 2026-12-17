@@ -23,6 +23,8 @@ x-app: &app
     # whose values point at localhost for running the app directly on the host.
     DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
     S3_ENDPOINT_URL: http://minio:9000
+    # Download links are signed for the host's address of MinIO, so Postman can open them.
+    S3_PUBLIC_ENDPOINT_URL: http://localhost:${MINIO_PORT:-9000}
     LLM_BASE_URL: ${LLM_BASE_URL_IN_DOCKER:-http://host.docker.internal:11434/v1}
   extra_hosts:
     # Makes host.docker.internal resolve to the host on Linux (built in on Mac and Windows).
