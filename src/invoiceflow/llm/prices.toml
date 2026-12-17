@@ -1,0 +1,23 @@
+# US dollars per million tokens, by model name as configured in LLM_MODEL.
+# Before a hosted run, read the provider's price page and update `checked`.
+# A model missing here gets no cost in reports ("n/a"), never 0.
+
+[models."qwen3.5:4b"]
+input_per_million = 0
+output_per_million = 0
+local = true
+checked = "2026-12-16"
+source = "local model via Ollama; electricity and hardware are not counted"
+
+[models."qwen3.5:9b"]
+input_per_million = 0
+output_per_million = 0
+local = true
+checked = "2026-12-16"
+source = "local model via Ollama; electricity and hardware are not counted"
+
+[models."gpt-6-luna"]
+input_per_million = 0.10
+output_per_million = 0.50
+checked = "2026-12-16"
+source = "https://developers.openai.com/api/docs/pricing (standard tier)"

@@ -1,17 +1,24 @@
 """Application settings, read from environment variables (and `.env` in dev).
 
-Small groups (`DatabaseSettings`, `StorageSettings`) let one-off commands such as
-migrations and bucket setup run with only the variables they need.
+Small groups (`DatabaseSettings`, `StorageSettings`, `LLMSettings`) let one-off commands
+such as migrations, bucket setup and eval runs work with only the variables they need.
 """
 
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import BeforeValidator, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # env_ignore_empty: `LLM_API_KEY=` in .env means "not set", not an empty secret.
 _CONFIG = SettingsConfigDict(env_file=".env", extra="ignore", env_ignore_empty=True)
+
+
+def _default_means_none(value: object) -> object:
+    """Let an env var say "use the server's default" (an empty value means "not set")."""
+    if isinstance(value, str) and value.strip().lower() == "default":
+        return None
+    return value
 
 
 def _strip_trailing_slash(value: str | None) -> str | None:
@@ -42,23 +49,38 @@ class StorageSettings(BaseSettings):
     _strip_endpoint = field_validator("s3_endpoint_url")(_strip_trailing_slash)
 
 
-class Settings(DatabaseSettings, StorageSettings):
-    """All deploy-specific config. Nothing here has a hardcoded host."""
+class LLMSettings(BaseSettings):
+    """What an LLM provider needs. The eval runner reads only this group."""
 
     model_config = _CONFIG
 
-    # LLM. Only the OpenAI-compatible provider exists in M0; others arrive in M2.
-    llm_provider: Literal["openai_compatible"] = "openai_compatible"
+    # openai_compatible: Ollama and similar servers. openai: the OpenAI API.
+    llm_provider: Literal["openai_compatible", "openai"] = "openai_compatible"
     llm_base_url: str = Field(min_length=1)
     llm_model: str = Field(min_length=1)
     llm_api_key: SecretStr | None = None  # local Ollama needs no key
+    # Qwen 3.5 thinks at length by default and can spend its whole output budget on it;
+    # "none" turns that off. Leave unset for models that do not accept the parameter.
+    llm_reasoning_effort: str | None = None
+    # "default" sends no temperature, for models that accept only their own default.
+    llm_temperature: Annotated[float | None, BeforeValidator(_default_means_none)] = Field(
+        default=0.0, ge=0, le=2
+    )
+    llm_max_output_tokens: int = Field(default=4096, gt=0)
+    llm_timeout_seconds: float = Field(default=180.0, gt=0)
+
+    _strip_llm_url = field_validator("llm_base_url")(_strip_trailing_slash)
+
+
+class Settings(DatabaseSettings, StorageSettings, LLMSettings):
+    """All deploy-specific config. Nothing here has a hardcoded host."""
+
+    model_config = _CONFIG
 
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
     # Max time for each /ready probe (DB, storage, LLM), in seconds.
     readiness_timeout_seconds: float = Field(default=2.0, gt=0, le=30)
-
-    _strip_llm_url = field_validator("llm_base_url")(_strip_trailing_slash)
 
 
 @lru_cache

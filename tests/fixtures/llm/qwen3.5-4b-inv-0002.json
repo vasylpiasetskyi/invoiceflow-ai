@@ -1,0 +1,14 @@
+{
+  "model": "qwen3.5:4b",
+  "recorded": "2026-12-16",
+  "document": "dataset v1 inv-0002 (synthetic)",
+  "prompt": "extraction-v1",
+  "replies": [
+    {
+      "text": "{\n  \"supplier_name\": \"Corrisand Cleaning GmbH\",\n  \"supplier_vat_id\": \"DE218401107\",\n  \"invoice_number\": \"1612\",\n  \"invoice_date\": null,\n  \"due_date\": \"2026-06-07\",\n  \"currency\": \"EUR\",\n  \"po_number\": \"PO-2026-07042\",\n  \"subtotal_amount\": 3344.87,\n  \"tax_amount\": 234.14,\n  \"total_amount\": 3579.01,\n  \"line_items\": [\n    {\n      \"description\": \"Carpet deep clean per room, large\",\n      \"quantity\": 2,\n      \"unit_price\": 99.93,\n      \"amount\": 199.86\n    },\n    {\n      \"description\": \"Paper towels, case, single fold\",\n      \"quantity\": 1,\n      \"unit_price\": 34.45,\n      \"amount\": 34.45\n    },\n    {\n      \"description\": \"Office cleaning, hours, weekend\",\n      \"quantity\": 5,\n      \"unit_price\": 24.96,\n      \"amount\": 124.8\n    },\n    {\n      \"description\": \"Window cleaning, exterior\",\n      \"quantity\": 2,\n      \"unit_price\": 207.83,\n      \"amount\": 415.66\n    },\n    {\n      \"description\": \"Carpet deep clean per room, small\",\n      \"quantity\": 6,\n      \"unit_price\": 150.3,\n      \"amount\": 901.8\n    },\n    {\n      \"description\": \"Office cleaning, hours, weekday\",\n      \"quantity\": 67,\n      \"unit_price\": 24.9,\n      \"amount\": 1668.3\n    }\n  ]\n}",
+      "input_tokens": 865,
+      "output_tokens": 470,
+      "finish_reason": "stop"
+    }
+  ]
+}

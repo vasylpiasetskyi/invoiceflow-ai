@@ -29,3 +29,11 @@ class Prediction(BaseModel):
     route: Route | None = None
     cost_usd: Decimal | None = Field(default=None, ge=0)
     latency_ms: float | None = Field(default=None, ge=0)
+    # Run details for error analysis; the scores do not use them.
+    attempts: int | None = Field(default=None, ge=0)
+    input_tokens: int | None = Field(default=None, ge=0)
+    output_tokens: int | None = Field(default=None, ge=0)
+    error: str | None = Field(default=None, description="Why extraction failed.")
+    validation_problems: list[str] = Field(
+        default_factory=list, description="What was wrong with the last invalid answer."
+    )

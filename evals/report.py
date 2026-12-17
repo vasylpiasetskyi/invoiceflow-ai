@@ -1,13 +1,17 @@
 """Turn metrics into a quality report: markdown for people, JSON with the same numbers."""
 
-from dataclasses import dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
+from evals.analyze import DEFAULT_WORST, ModelAnalysis
+from evals.analyze import render_markdown as render_analysis
 from evals.dataset.models import ProblemKind
 from evals.metrics import SCORING_RULES, LineItemScore, ModelMetrics, Ratio
 
-REPORT_FORMAT_VERSION = 1
+# 2: several predictions files, each with its run details.
+REPORT_FORMAT_VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -24,15 +28,21 @@ class Run:
 
 
 @dataclass(frozen=True)
+class PredictionsFile:
+    file: str
+    sha256: str
+    run: dict[str, Any] | None = None  # what `evals.extract` recorded, if it made the file
+
+
+@dataclass(frozen=True)
 class ReportHeader:
     date: str
     git_commit: str
     dataset_version: str
     dataset_commit: str
     documents: int
-    predictions_file: str
-    predictions_sha256: str
-    hardware: str | None
+    predictions: list[PredictionsFile] = field(default_factory=list)
+    hardware: str | None = None
 
 
 # JSON -----------------------------------------------------------------------------------
@@ -113,7 +123,10 @@ def report_to_dict(header: ReportHeader, runs: list[Run]) -> dict[str, Any]:
             "documents": header.documents,
             "generator_commit": header.dataset_commit,
         },
-        "predictions": {"file": header.predictions_file, "sha256": header.predictions_sha256},
+        "predictions": [
+            {"file": item.file, "sha256": item.sha256, "run": item.run}
+            for item in header.predictions
+        ],
         "hardware": header.hardware,
         "scoring_rules": list(SCORING_RULES),
         "runs": [
@@ -163,7 +176,67 @@ def _table(header: list[str], rows: list[list[str]]) -> list[str]:
     return lines
 
 
-def render_markdown(header: ReportHeader, runs: list[Run]) -> str:
+def _run_settings(files: Sequence[PredictionsFile]) -> list[str]:
+    """How each predictions file was made, from its run details."""
+    made = [item for item in files if item.run]
+    if not made:
+        return []
+
+    def setting(item: PredictionsFile, name: str) -> str:
+        value = (item.run or {}).get("settings", {}).get(name)
+        return "server default" if value is None else str(value)
+
+    def commits(item: PredictionsFile) -> str:
+        return ", ".join(
+            f"`{commit[:7]}{'-dirty' if commit.endswith('-dirty') else ''}`"
+            for commit in (item.run or {}).get("git_commits", [])
+        )
+
+    def context(item: PredictionsFile) -> str:
+        lengths = (item.run or {}).get("server_context_lengths") or []
+        return ", ".join(str(length) for length in lengths) or "not recorded"
+
+    rows = [
+        [
+            f"`{item.file}`",
+            setting(item, "model"),
+            setting(item, "prompt_version"),
+            setting(item, "temperature"),
+            setting(item, "reasoning_effort"),
+            setting(item, "max_output_tokens"),
+            context(item),
+            commits(item),
+        ]
+        for item in made
+    ]
+    header = [
+        "Predictions",
+        "Model",
+        "Prompt",
+        "Temperature",
+        "Reasoning effort",
+        "Max output tokens",
+        "Context (server)",
+        "Code commit",
+    ]
+    return [
+        "## Run settings",
+        "",
+        "| " + " | ".join(header) + " |",
+        "|" + "|".join(["---"] * len(header)) + "|",
+        *("| " + " | ".join(row) + " |" for row in rows),
+        "",
+    ]
+
+
+def render_markdown(
+    header: ReportHeader,
+    runs: list[Run],
+    *,
+    analyses: Sequence[ModelAnalysis] = (),
+    notes: str | None = None,
+    worst: int = DEFAULT_WORST,
+) -> str:
     columns = ["Metric", *(run.label for run in runs)]
 
     def row(name: str, cell: Any) -> list[str]:
@@ -179,7 +252,10 @@ def render_markdown(header: ReportHeader, runs: list[Run]) -> str:
         f"- Date: {header.date}",
         f"- Git commit: `{header.git_commit}`",
         f"- Dataset: {header.dataset_version}, generator commit `{header.dataset_commit[:12]}`",
-        f"- Predictions: `{header.predictions_file}` (sha256 `{header.predictions_sha256[:12]}`)",
+        *(
+            f"- Predictions: `{item.file}` (sha256 `{item.sha256[:12]}`)"
+            for item in header.predictions
+        ),
         f"- Hardware for local runs: {header.hardware or 'not stated'}",
         "- Runs: " + ", ".join(run.label for run in runs),
         "",
@@ -210,6 +286,11 @@ def render_markdown(header: ReportHeader, runs: list[Run]) -> str:
             ],
         ),
         "",
+    ]
+    if notes:
+        out += ["## Findings (written by hand)", "", notes.strip(), ""]
+    out += [
+        *_run_settings(header.predictions),
         "## Fields",
         "",
         "Normalized match with interval; exact match after the slash.",
@@ -277,6 +358,10 @@ def render_markdown(header: ReportHeader, runs: list[Run]) -> str:
             ],
         ),
         "",
+    ]
+    if analyses:
+        out += [render_analysis(analyses, worst=worst, level=2).rstrip(), ""]
+    out += [
         "## How it is scored",
         "",
         *(f"- {rule}" for rule in SCORING_RULES),

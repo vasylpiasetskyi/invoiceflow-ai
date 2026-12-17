@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "dataset": "v1",
+    "documents": 150,
+    "model": "qwen3.5:4b",
+    "prompt_version": "extraction-v1",
+    "provider": "openai_compatible",
+    "temperature": 0.0,
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU 6 GB, 12th Gen Intel(R) Core(TM) i5-12500H, 31 GB RAM",
+  "git_commits": [
+    "3540d05d15a0a306e0a7279d38f8c74e36443a46"
+  ],
+  "server_context_lengths": [
+    8192
+  ],
+  "started_at": "2026-12-16T16:27:37+00:00",
+  "finished_at": "2026-12-16T16:48:32+00:00"
+}

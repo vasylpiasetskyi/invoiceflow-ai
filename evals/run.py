@@ -1,10 +1,14 @@
-"""Score a predictions file against a dataset version and write a quality report.
+"""Score predictions files against a dataset version and write a quality report.
 
-    uv run python -m evals.run --dataset v1 --predictions runs/qwen.jsonl --hardware "..."
+    uv run python -m evals.run --dataset v1 \\
+        --predictions evals/runs/v1-qwen3.5-4b.jsonl evals/runs/v1-qwen3.5-9b.jsonl \\
+        --notes findings.md
 
-The predictions file is JSON Lines, one `evals.predictions.Prediction` per line. It
+A predictions file is JSON Lines, one `evals.predictions.Prediction` per line. The files
 may hold several models and prompt versions; each pair is scored separately and the
-report shows them side by side.
+report shows them side by side, with an error analysis per model. Run details that
+`evals.extract` wrote next to a file (`<name>.meta.json`) go into the report. Findings
+written by a person (`--notes`, markdown) go in their own section.
 """
 
 import argparse
@@ -17,55 +21,36 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
-from pydantic import ValidationError
-
+from evals.analyze import DEFAULT_WORST, analyze
 from evals.dataset.build import DATASETS, REPO
-from evals.dataset.manifest import load_manifest, verify
+from evals.dataset.manifest import load_manifest
 from evals.dataset.models import DocumentTruth
+from evals.loading import (
+    PredictionsError,
+    load_prediction_files,
+    load_predictions,
+    load_truths,
+    read_run_meta,
+)
 from evals.metrics import score_model
 from evals.predictions import Prediction
-from evals.report import ReportHeader, Run, render_markdown, report_to_dict
+from evals.report import PredictionsFile, ReportHeader, Run, render_markdown, report_to_dict
+
+__all__ = [
+    "PredictionsError",
+    "git_describe",
+    "load_predictions",
+    "load_truths",
+    "main",
+    "report_name",
+    "score_runs",
+    "write_report",
+]
 
 REPORTS = REPO / "evals" / "reports"
-
-
-class PredictionsError(ValueError):
-    """The predictions file cannot be scored as it is."""
-
-
-def load_truths(dataset_dir: Path) -> list[DocumentTruth]:
-    """Ground truth of a dataset version, after checking its files against the manifest."""
-    errors = verify(dataset_dir)
-    if errors:
-        raise PredictionsError(f"dataset {dataset_dir.name} does not match its manifest: {errors}")
-    paths = sorted((dataset_dir / "documents").glob("*.json"))
-    return [DocumentTruth.model_validate_json(path.read_text()) for path in paths]
-
-
-def load_predictions(path: Path, doc_ids: set[str]) -> list[Prediction]:
-    """Read and check a predictions file. Any bad line stops the run with its line number."""
-    predictions: list[Prediction] = []
-    seen: set[tuple[str, str, str]] = set()
-    for number, line in enumerate(path.read_text().splitlines(), start=1):
-        if not line.strip():
-            continue
-        try:
-            prediction = Prediction.model_validate_json(line)
-        except ValidationError as error:
-            raise PredictionsError(f"{path.name} line {number}: {error}") from error
-        if prediction.doc_id not in doc_ids:
-            raise PredictionsError(f"{path.name} line {number}: unknown doc_id {prediction.doc_id}")
-        key = (prediction.model, prediction.prompt_version, prediction.doc_id)
-        if key in seen:
-            raise PredictionsError(
-                f"{path.name} line {number}: second prediction for {prediction.doc_id} "
-                f"by {prediction.model} (prompt {prediction.prompt_version})"
-            )
-        seen.add(key)
-        predictions.append(prediction)
-    if not predictions:
-        raise PredictionsError(f"{path.name} has no predictions")
-    return predictions
+RUNS = REPO / "evals" / "runs"
+# Outputs of runs and reports, not code: they never make the tree count as changed.
+OUTPUT_DIRS = ("evals/runs", "evals/reports")
 
 
 def score_runs(truths: list[DocumentTruth], predictions: list[Prediction]) -> list[Run]:
@@ -79,8 +64,11 @@ def score_runs(truths: list[DocumentTruth], predictions: list[Prediction]) -> li
     ]
 
 
-def git_describe(repo: Path) -> str:
-    """The current commit, marked `-dirty` when the tree has uncommitted changes."""
+def git_describe(repo: Path, ignore: Sequence[str] = OUTPUT_DIRS) -> str:
+    """The current commit, marked `-dirty` when the tree has uncommitted changes.
+
+    Changes under `ignore` (run and report outputs) do not count.
+    """
 
     def git(*args: str) -> str:
         result = subprocess.run(  # noqa: S603
@@ -93,7 +81,8 @@ def git_describe(repo: Path) -> str:
         return result.stdout.strip()
 
     commit = git("rev-parse", "HEAD")
-    return f"{commit}-dirty" if git("status", "--porcelain") else commit
+    excluded = [f":(exclude){path}" for path in ignore]
+    return f"{commit}-dirty" if git("status", "--porcelain", "--", ".", *excluded) else commit
 
 
 def report_name(date: str, dataset: str, runs: list[Run]) -> str:
@@ -101,13 +90,35 @@ def report_name(date: str, dataset: str, runs: list[Run]) -> str:
     return re.sub(r"[^a-z0-9.-]+", "-", f"{date}-{dataset}-{models}".lower()).strip("-")
 
 
+def describe_file(path: Path) -> PredictionsFile:
+    resolved = path.resolve()
+    shown = resolved.relative_to(REPO) if resolved.is_relative_to(REPO) else Path(path.name)
+    return PredictionsFile(
+        file=shown.as_posix(),
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        run=read_run_meta(path),
+    )
+
+
+def hardware_from_runs(files: Sequence[PredictionsFile]) -> str | None:
+    """The hardware the run details name; several machines are listed in file order."""
+    found: list[str] = []
+    for item in files:
+        hardware = (item.run or {}).get("hardware")
+        if isinstance(hardware, str) and hardware not in found:
+            found.append(hardware)
+    return "; ".join(found) or None
+
+
 def write_report(
     *,
     dataset: str,
-    predictions_path: Path,
+    predictions_paths: Sequence[Path],
     out_dir: Path,
     hardware: str | None = None,
     name: str | None = None,
+    notes: str | None = None,
+    worst: int = DEFAULT_WORST,
     datasets: Path = DATASETS,
     git_commit: str | None = None,
     today: str | None = None,
@@ -115,9 +126,10 @@ def write_report(
     """Score and write `<name>.md` and `<name>.json`. Never overwrites a report."""
     dataset_dir = datasets / dataset
     truths = load_truths(dataset_dir)
-    predictions = load_predictions(predictions_path, {truth.doc_id for truth in truths})
+    predictions = load_prediction_files(predictions_paths, {truth.doc_id for truth in truths})
     runs = score_runs(truths, predictions)
 
+    files = [describe_file(path) for path in predictions_paths]
     date = today or datetime.now(UTC).date().isoformat()
     header = ReportHeader(
         date=date,
@@ -125,9 +137,8 @@ def write_report(
         dataset_version=dataset,
         dataset_commit=load_manifest(dataset_dir)["generator_commit"],
         documents=len(truths),
-        predictions_file=predictions_path.name,
-        predictions_sha256=hashlib.sha256(predictions_path.read_bytes()).hexdigest(),
-        hardware=hardware,
+        predictions=files,
+        hardware=hardware or hardware_from_runs(files),
     )
 
     base = name or report_name(date, dataset, runs)
@@ -136,7 +147,10 @@ def write_report(
         if path.exists():
             raise FileExistsError(f"{path} exists; reports are never overwritten (use --name)")
     out_dir.mkdir(parents=True, exist_ok=True)
-    markdown_path.write_text(render_markdown(header, runs))
+    analyses = analyze(truths, predictions)
+    markdown_path.write_text(
+        render_markdown(header, runs, analyses=analyses, notes=notes, worst=worst)
+    )
     json_path.write_text(json.dumps(report_to_dict(header, runs), indent=2) + "\n")
     return markdown_path, json_path
 
@@ -144,21 +158,32 @@ def write_report(
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score predictions and write a quality report.")
     parser.add_argument("--dataset", required=True, help="dataset version, for example v1")
-    parser.add_argument("--predictions", type=Path, required=True, help="JSON Lines file")
+    parser.add_argument(
+        "--predictions", type=Path, nargs="+", required=True, help="JSON Lines files"
+    )
     parser.add_argument("--out", type=Path, default=REPORTS, help="folder for the report")
-    parser.add_argument("--hardware", help="machine used for local models, for the report")
+    parser.add_argument(
+        "--hardware", help="machine used for local models (default: from the run details)"
+    )
     parser.add_argument("--name", help="report file name without extension")
+    parser.add_argument("--notes", type=Path, help="markdown file with findings written by hand")
+    parser.add_argument(
+        "--worst", type=int, default=DEFAULT_WORST, help="documents listed per model"
+    )
     args = parser.parse_args(argv)
 
     try:
+        notes = args.notes.read_text() if args.notes else None
         markdown_path, json_path = write_report(
             dataset=args.dataset,
-            predictions_path=args.predictions,
+            predictions_paths=args.predictions,
             out_dir=args.out,
             hardware=args.hardware,
             name=args.name,
+            notes=notes,
+            worst=args.worst,
         )
-    except (PredictionsError, FileExistsError) as error:
+    except (PredictionsError, FileExistsError, FileNotFoundError) as error:
         parser.exit(2, f"error: {error}\n")
     print(f"wrote {markdown_path} and {json_path.name}")
     return 0
