@@ -31,14 +31,14 @@ Done when: `evals.run` on a perfect and a deliberately broken predictions file g
 
 ## M2. Extraction v1 and first quality report
 
-- [ ] PDF text extraction (text PDFs only)
-- [ ] `Provider` interface: OpenAI-compatible (Ollama default), hosted implementation, fake provider for tests
-- [ ] Extraction prompt v1 with structured output, Pydantic validation, one retry with the validation error, normalization (dates, amounts)
-- [ ] Token, cost, latency logged per call
-- [ ] Batch runner over the dataset writes predictions
-- [ ] Runs with 2 local Qwen sizes on dataset v1 (the hosted model run moved to M8, see below)
-- [ ] Error analysis: the 10 worst documents per model, grouped by cause
-- [ ] **Quality report v1** committed in `evals/reports/`
+- [x] PDF text extraction (text PDFs only)
+- [x] `Provider` interface: OpenAI-compatible (Ollama default), hosted implementation, fake provider for tests
+- [x] Extraction prompt v1 with structured output, Pydantic validation, one retry with the validation error, normalization (dates, amounts)
+- [x] Token, cost, latency logged per call
+- [x] Batch runner over the dataset writes predictions
+- [x] Runs with 2 local Qwen sizes on dataset v1 (the hosted model run moved to M8, see below)
+- [x] Error analysis: the 10 worst documents per model, grouped by cause
+- [x] **Quality report v1** committed in `evals/reports/`
 
 Done when: report v1 is committed with real numbers for both local models side by side, including cost and latency.
 

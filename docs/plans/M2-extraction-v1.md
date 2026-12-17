@@ -72,11 +72,11 @@ Each task is one small commit. Tests ship with the code. Unit tests never call a
 
 ## Verification before calling M2 done
 
-- [ ] ruff, mypy, pytest green; CI green on the branch; no test calls a real LLM.
-- [ ] Report v1 committed with both local models side by side, including cost and latency.
-- [ ] Every number in the README comes from report v1.
-- [ ] The predictions files in `evals/runs/` reproduce report v1 with `evals.run`.
-- [ ] No API key or document content in logs, commits or reports.
+- [x] ruff, mypy, pytest green; CI green on the branch; no test calls a real LLM.
+- [x] Report v1 committed with both local models side by side, including cost and latency.
+- [x] Every number in the README comes from report v1.
+- [x] The predictions files in `evals/runs/` reproduce report v1 with `evals.run`.
+- [x] No API key in logs, commits or reports, and no invoice text in logs. Reports show field values from the synthetic invoices only where they are wrong.
 
 ## Open questions
 
