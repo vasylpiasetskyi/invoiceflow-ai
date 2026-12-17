@@ -1,0 +1,598 @@
+{
+  "report_format_version": 2,
+  "date": "2026-12-17",
+  "git_commit": "915478c936548ee641d649745f33a60647cd2ee0",
+  "dataset": {
+    "version": "v1",
+    "synthetic": true,
+    "documents": 150,
+    "generator_commit": "43a1bb5d0c269a16b42c55f9217ae623486029d6"
+  },
+  "predictions": [
+    {
+      "file": "evals/runs/v1-qwen3.5-4b.jsonl",
+      "sha256": "7ea02e312ee126ffde9b612412487e6d4dacea70f3ed3af1b2faa36f68e63930",
+      "run": {
+        "settings": {
+          "dataset": "v1",
+          "documents": 150,
+          "model": "qwen3.5:4b",
+          "prompt_version": "extraction-v1",
+          "provider": "openai_compatible",
+          "temperature": 0.0,
+          "reasoning_effort": "none",
+          "max_output_tokens": 4096
+        },
+        "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU 6 GB, 12th Gen Intel(R) Core(TM) i5-12500H, 31 GB RAM",
+        "git_commits": [
+          "3540d05d15a0a306e0a7279d38f8c74e36443a46"
+        ],
+        "server_context_lengths": [
+          8192
+        ],
+        "started_at": "2026-12-16T16:27:37+00:00",
+        "finished_at": "2026-12-16T16:48:32+00:00"
+      }
+    },
+    {
+      "file": "evals/runs/v1-qwen3.5-9b.jsonl",
+      "sha256": "6c81d61abd49ece278b8fbeee3c6ae76629843add3bf7a26fea3eaa5af8da992",
+      "run": {
+        "settings": {
+          "dataset": "v1",
+          "documents": 150,
+          "model": "qwen3.5:9b",
+          "prompt_version": "extraction-v1",
+          "provider": "openai_compatible",
+          "temperature": 0.0,
+          "reasoning_effort": "none",
+          "max_output_tokens": 4096
+        },
+        "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU 6 GB, 12th Gen Intel(R) Core(TM) i5-12500H, 31 GB RAM",
+        "git_commits": [
+          "84bb6a17a233fd4e1d450f5449bd29c74325c644"
+        ],
+        "server_context_lengths": [
+          8192
+        ],
+        "started_at": "2026-12-16T21:02:44+00:00",
+        "finished_at": "2026-12-16T22:16:48+00:00"
+      }
+    }
+  ],
+  "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU 6 GB, 12th Gen Intel(R) Core(TM) i5-12500H, 31 GB RAM",
+  "scoring_rules": [
+    "A document without a prediction, or with a failed extraction, is wrong on every field and line item. It is never skipped.",
+    "A field that is not on the document is correct only if the prediction also leaves it empty. A value for a missing field counts as wrong.",
+    "Exact match compares typed values (1234.5 equals 1234.50; text as is). Normalized match ignores case and punctuation in names, separators in IDs, and rounds money to cents.",
+    "Line items: each predicted row pairs one-to-one with the first unpaired truth row that has the same normalized description. A pair is correct when quantity, unit price and amount also match. Precision and recall are summed over all rows.",
+    "A document is fully correct when every header field matches (normalized) and its line items match exactly, with no missing or extra rows.",
+    "Checks: a problem type is flagged per document; precision and recall per type.",
+    "Routing: a document without a route counts as failed (never auto-approved). A wrong extraction is caught when it is not auto-approved.",
+    "Intervals are Wilson 95%. Latency percentiles are nearest-rank. 'n/a' means the predictions do not include that data; it is never shown as 0."
+  ],
+  "runs": [
+    {
+      "model": "qwen3.5:4b",
+      "prompt_version": "extraction-v1",
+      "metrics": {
+        "documents": 150,
+        "failed_extractions": 0,
+        "document_all_correct": {
+          "successes": 127,
+          "total": 150,
+          "value": 0.8466666666666667,
+          "ci95": [
+            0.7804201682766676,
+            0.8956004622947993
+          ]
+        },
+        "header_all_correct": {
+          "successes": 127,
+          "total": 150,
+          "value": 0.8466666666666667,
+          "ci95": [
+            0.7804201682766676,
+            0.8956004622947993
+          ]
+        },
+        "fields": {
+          "supplier_name": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "supplier_tax_id": {
+            "exact": {
+              "successes": 129,
+              "total": 150,
+              "value": 0.86,
+              "ci95": [
+                0.7954479122405028,
+                0.9065735118144821
+              ]
+            },
+            "normalized": {
+              "successes": 129,
+              "total": 150,
+              "value": 0.86,
+              "ci95": [
+                0.7954479122405028,
+                0.9065735118144821
+              ]
+            }
+          },
+          "invoice_number": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "invoice_date": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "due_date": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "currency": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "po_number": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "subtotal": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "tax": {
+            "exact": {
+              "successes": 148,
+              "total": 150,
+              "value": 0.9866666666666667,
+              "ci95": [
+                0.9526930912996325,
+                0.9963358708487731
+              ]
+            },
+            "normalized": {
+              "successes": 148,
+              "total": 150,
+              "value": 0.9866666666666667,
+              "ci95": [
+                0.9526930912996325,
+                0.9963358708487731
+              ]
+            }
+          },
+          "total": {
+            "exact": {
+              "successes": 148,
+              "total": 150,
+              "value": 0.9866666666666667,
+              "ci95": [
+                0.9526930912996325,
+                0.9963358708487731
+              ]
+            },
+            "normalized": {
+              "successes": 148,
+              "total": 150,
+              "value": 0.9866666666666667,
+              "ci95": [
+                0.9526930912996325,
+                0.9963358708487731
+              ]
+            }
+          }
+        },
+        "line_items": {
+          "correct": 1086,
+          "predicted": 1086,
+          "truth": 1086,
+          "precision": {
+            "successes": 1086,
+            "total": 1086,
+            "value": 1.0,
+            "ci95": [
+              0.9964752131701332,
+              1.0
+            ]
+          },
+          "recall": {
+            "successes": 1086,
+            "total": 1086,
+            "value": 1.0,
+            "ci95": [
+              0.9964752131701332,
+              1.0
+            ]
+          },
+          "f1": 1.0
+        },
+        "checks": null,
+        "routing": null,
+        "cost_latency": {
+          "documents_with_cost": 150,
+          "total_cost_usd": "0",
+          "mean_cost_usd": "0",
+          "latency_p50_ms": 6444.77955000184,
+          "latency_p95_ms": 25237.07696799829
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "prompt_version": "extraction-v1",
+      "metrics": {
+        "documents": 150,
+        "failed_extractions": 0,
+        "document_all_correct": {
+          "successes": 136,
+          "total": 150,
+          "value": 0.9066666666666666,
+          "ci95": [
+            0.8494360687243842,
+            0.9435881325229135
+          ]
+        },
+        "header_all_correct": {
+          "successes": 136,
+          "total": 150,
+          "value": 0.9066666666666666,
+          "ci95": [
+            0.8494360687243842,
+            0.9435881325229135
+          ]
+        },
+        "fields": {
+          "supplier_name": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "supplier_tax_id": {
+            "exact": {
+              "successes": 136,
+              "total": 150,
+              "value": 0.9066666666666666,
+              "ci95": [
+                0.8494360687243842,
+                0.9435881325229135
+              ]
+            },
+            "normalized": {
+              "successes": 136,
+              "total": 150,
+              "value": 0.9066666666666666,
+              "ci95": [
+                0.8494360687243842,
+                0.9435881325229135
+              ]
+            }
+          },
+          "invoice_number": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "invoice_date": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "due_date": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "currency": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "po_number": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "subtotal": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "tax": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "total": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          }
+        },
+        "line_items": {
+          "correct": 1086,
+          "predicted": 1086,
+          "truth": 1086,
+          "precision": {
+            "successes": 1086,
+            "total": 1086,
+            "value": 1.0,
+            "ci95": [
+              0.9964752131701332,
+              1.0
+            ]
+          },
+          "recall": {
+            "successes": 1086,
+            "total": 1086,
+            "value": 1.0,
+            "ci95": [
+              0.9964752131701332,
+              1.0
+            ]
+          },
+          "f1": 1.0
+        },
+        "checks": null,
+        "routing": null,
+        "cost_latency": {
+          "documents_with_cost": 150,
+          "total_cost_usd": "0",
+          "mean_cost_usd": "0",
+          "latency_p50_ms": 22788.81165799976,
+          "latency_p95_ms": 94020.05450399884
+        }
+      }
+    }
+  ]
+}
