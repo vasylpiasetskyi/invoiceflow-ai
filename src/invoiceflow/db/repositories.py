@@ -10,7 +10,7 @@ from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
-from sqlalchemy import Select, select, tuple_
+from sqlalchemy import Select, select, tuple_, update
 from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -119,6 +119,20 @@ class DocumentRepository:
         self._session.add(job)
         await self._session.flush()
         return job
+
+    async def set_status(self, document_id: uuid.UUID, status: DocumentStatus) -> None:
+        await self._session.execute(
+            update(Document)
+            .where(Document.tenant_id == self.tenant_id, Document.id == document_id)
+            .values(status=status)
+            .execution_options(synchronize_session=False)
+        )
+
+    def add_extraction(self, extraction: Extraction) -> None:
+        """Add a processing run's result. The caller commits."""
+        if extraction.tenant_id != self.tenant_id:
+            raise ValueError("extraction belongs to another tenant")
+        self._session.add(extraction)
 
     async def known_storage_keys(self, keys: Collection[str]) -> set[str]:
         """Which of `keys` belong to one of this tenant's documents."""

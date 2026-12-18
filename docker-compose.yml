@@ -5,6 +5,7 @@
 #   migrate       one-off: alembic upgrade head
 #   storage-init  one-off: creates the bucket if missing
 #   api           FastAPI on http://localhost:8000 (/health, /ready, /docs)
+#   worker        processes queued documents (same image as api); scale with --scale worker=N
 #   adminer       database UI on http://localhost:8080
 # Data lives in named volumes (pgdata, miniodata): it survives restarts, `down` and reboots.
 # Only `docker compose down -v` deletes it. Long-running services restart with Docker
@@ -109,6 +110,20 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: ["invoiceflow", "worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+    # On stop the worker finishes its current job first. One job is at most two LLM
+    # calls (2 x LLM_TIMEOUT_SECONDS, 6 minutes by default); after this, Docker kills it
+    # and another worker takes the job over when its lock expires.
+    stop_grace_period: 7m
     restart: unless-stopped
 
 volumes:

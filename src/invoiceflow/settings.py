@@ -5,9 +5,9 @@ such as migrations, bucket setup and eval runs work with only the variables they
 """
 
 from functools import lru_cache
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BeforeValidator, Field, SecretStr, field_validator
+from pydantic import BeforeValidator, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # env_ignore_empty: `LLM_API_KEY=` in .env means "not set", not an empty secret.
@@ -98,6 +98,23 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
 
     # Queue: a job that keeps failing with errors worth a retry goes to `dead` after this.
     job_max_attempts: int = Field(default=5, gt=0)
+    # How long a claimed job stays locked to one worker. Another worker may take it over
+    # after that, so it must be longer than one job: two LLM calls (the answer and its retry).
+    job_visibility_seconds: float = Field(default=600.0, gt=0)
+    # Retry delay: base * 2^(attempt - 1), at most the max, with jitter (50-100% of it).
+    job_retry_base_seconds: float = Field(default=10.0, ge=0)
+    job_retry_max_seconds: float = Field(default=600.0, ge=0)
+    # How long an idle worker waits before it looks at the queue again.
+    worker_poll_seconds: float = Field(default=1.0, gt=0)
+
+    @model_validator(mode="after")
+    def _visibility_covers_one_job(self) -> Self:
+        if self.job_visibility_seconds <= 2 * self.llm_timeout_seconds:
+            raise ValueError(
+                "JOB_VISIBILITY_SECONDS must be longer than two LLM calls "
+                f"(2 x LLM_TIMEOUT_SECONDS = {2 * self.llm_timeout_seconds:g})"
+            )
+        return self
 
 
 @lru_cache

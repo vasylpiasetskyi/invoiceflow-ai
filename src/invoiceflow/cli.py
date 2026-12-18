@@ -2,6 +2,7 @@
 
 invoiceflow create-user --email admin@example.com --role admin --tenant demo
 invoiceflow cleanup-orphans [--dry-run] [--older-than-minutes 60]
+invoiceflow worker
 """
 
 import argparse
@@ -14,9 +15,10 @@ from invoiceflow.auth.users import UserExistsError, create_user
 from invoiceflow.db.models import Role
 from invoiceflow.db.session import create_engine, create_sessionmaker
 from invoiceflow.documents.orphans import DEFAULT_GRACE, cleanup_orphans
-from invoiceflow.settings import DatabaseSettings, StorageSettings
+from invoiceflow.settings import DatabaseSettings, StorageSettings, get_settings
 from invoiceflow.storage.base import StorageError
 from invoiceflow.storage.s3 import S3Storage
+from invoiceflow.worker.main import run_worker
 
 
 class _DatabaseAndStorageSettings(DatabaseSettings, StorageSettings):
@@ -78,6 +80,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     cleanup.add_argument("--dry-run", action="store_true", help="list, do not delete")
 
+    commands.add_parser("worker", help="process queued documents until SIGTERM")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "create-user":
@@ -87,6 +91,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 parser.error("--older-than-minutes must be at least 1")
             grace = timedelta(minutes=args.older_than_minutes)
             return asyncio.run(_cleanup_orphans(grace, dry_run=args.dry_run))
+        if args.command == "worker":
+            asyncio.run(run_worker(get_settings()))
+            return 0
     except StorageError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
