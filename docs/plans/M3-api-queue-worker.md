@@ -64,11 +64,11 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 
 ## Verification before calling M3 done
 
-- [ ] ruff, mypy, pytest green; CI green on the branch, including Newman; no test calls a real LLM.
-- [ ] Integration tests prove: no double processing, retry then dead letter, idempotent re-upload, tenant isolation (list, by ID, download, export).
-- [ ] Full upload, process, inspect flow works from Postman against Compose with local Qwen.
-- [ ] No query on tenant data without `tenant_id`; no upload stored under a user-supplied name or on local disk.
-- [ ] ADR 0001 committed.
+- [x] ruff, mypy, pytest green; CI green on the branch, including Newman; no test calls a real LLM.
+- [x] Integration tests prove: no double processing, retry then dead letter, idempotent re-upload, tenant isolation (list, by ID, download, export).
+- [x] Full upload, process, inspect flow works from Postman against Compose with local Qwen.
+- [x] No query on tenant data without `tenant_id`; no upload stored under a user-supplied name or on local disk.
+- [x] ADR 0001 committed.
 
 ## Open questions
 
