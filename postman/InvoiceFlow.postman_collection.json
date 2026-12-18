@@ -1,0 +1,1120 @@
+{
+  "info": {
+    "_postman_id": "7b9a556c-48c1-5d37-b164-ac8c1130066e",
+    "name": "InvoiceFlow AI",
+    "description": "JSON API of InvoiceFlow AI (portfolio project, reference implementation).\n\nKeys come from `invoiceflow create-user` (see README). Set `adminKey`, `viewerKey` (same tenant) and `otherTenantKey` (another tenant) in the environment. Run folders 1-4 with or without a worker; folder 5 needs the worker and an LLM.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Health and auth",
+      "description": "Liveness, and who a key belongs to. Run these first: they save the tenant ids.",
+      "item": [
+        {
+          "name": "Health",
+          "id": "b9457ced-85e2-5c77-a1b0-be3d5795d2ce",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 ok\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().status).to.eql(\"ok\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "raw": "{{baseUrl}}/health"
+            },
+            "description": "The process is up. Needs no key.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me without a key is 401",
+          "id": "2530a60b-8900-5840-ae70-06b6472fefd5",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"401 without a key\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me"
+              ],
+              "raw": "{{baseUrl}}/me"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me with a wrong key is 401",
+          "id": "50000369-3daa-5dce-b85a-4138eaefe157",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"401 with an unknown key\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me"
+              ],
+              "raw": "{{baseUrl}}/me"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "ifk_not-a-real-key",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me (admin)",
+          "id": "4e692095-a026-5e52-a078-013b049fdfd5",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200, an admin\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().role).to.eql(\"admin\");",
+                  "});",
+                  "pm.collectionVariables.set(\"tenantId\", pm.response.json().tenant.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me"
+              ],
+              "raw": "{{baseUrl}}/me"
+            },
+            "description": "The user and tenant behind `adminKey`."
+          },
+          "response": []
+        },
+        {
+          "name": "Me (viewer)",
+          "id": "6b81df2a-0556-516c-b29e-3d93a8ad7723",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200, a viewer of the same tenant\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const me = pm.response.json();",
+                  "    pm.expect(me.role).to.eql(\"viewer\");",
+                  "    pm.expect(me.tenant.id).to.eql(pm.collectionVariables.get(\"tenantId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me"
+              ],
+              "raw": "{{baseUrl}}/me"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me (other tenant)",
+          "id": "3b2bb6b9-75b5-5930-ac0d-1c10fceab5ce",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200, another tenant\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().tenant.id).to.not.eql(pm.collectionVariables.get(\"tenantId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me"
+              ],
+              "raw": "{{baseUrl}}/me"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherTenantKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Upload",
+      "description": "Upload a PDF (`evals/dataset/v1/documents/inv-0001.pdf`, a synthetic invoice from the eval dataset). File paths are relative to the repository root: in Postman, set Settings > General > Working directory to the repository folder, or pick the file again in the Body tab.",
+      "item": [
+        {
+          "name": "Upload a file that is not a PDF is 415",
+          "id": "9326dac2-f69d-5870-9ce9-e7093533ae0e",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"415 for a file that is not a PDF\", () => pm.response.to.have.status(415));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "raw": "{{baseUrl}}/documents"
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "postman/files/not-a-pdf.txt"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload as a viewer is 403",
+          "id": "3237a892-40dc-5ee5-bf5c-df17ab296738",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403: viewers are read-only\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "raw": "{{baseUrl}}/documents"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerKey}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "evals/dataset/v1/documents/inv-0001.pdf"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload an invoice",
+          "id": "486f7d90-0d03-55a4-be1a-adaa8a5849e6",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 201 the first time; 200 when this tenant already has the same file (idempotent).",
+                  "pm.test(\"201 created, or 200 for a file uploaded before\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "const doc = pm.response.json();",
+                  "pm.test(\"document fields\", () => {",
+                  "    pm.expect(doc.id).to.be.a(\"string\");",
+                  "    pm.expect(doc.original_filename).to.eql(\"inv-0001.pdf\");",
+                  "    pm.expect(doc.pages).to.eql(1);",
+                  "    pm.expect(doc.file_sha256).to.have.lengthOf(64);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Location points at the new document\", () => {",
+                  "        pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/documents/\" + doc.id);",
+                  "    });",
+                  "}",
+                  "pm.collectionVariables.set(\"documentId\", doc.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "raw": "{{baseUrl}}/documents"
+            },
+            "description": "Stores the file, then creates the document and its extraction job in one transaction. Saves `documentId` for the next requests.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "evals/dataset/v1/documents/inv-0001.pdf"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload the same invoice again is 200",
+          "id": "e5045ba9-fc24-53ef-83c1-55557491240f",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 with the same document\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"documentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "raw": "{{baseUrl}}/documents"
+            },
+            "description": "Idempotent: the same file in the same tenant returns the existing document.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "evals/dataset/v1/documents/inv-0001.pdf"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Read and export",
+      "description": "List, detail, download link and export. Viewers may use all of these.",
+      "item": [
+        {
+          "name": "List documents",
+          "id": "e7da2121-a92a-5c76-bfb5-ba42190e2f4c",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200, newest first, holds the uploaded document\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const page = pm.response.json();",
+                  "    pm.expect(page.items.map((d) => d.id)).to.include(pm.collectionVariables.get(\"documentId\"));",
+                  "    const times = page.items.map((d) => d.created_at);",
+                  "    pm.expect(times).to.eql([...times].sort().reverse());",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ],
+              "raw": "{{baseUrl}}/documents?limit=50"
+            },
+            "description": "Filters: `status`, `created_from`, `created_to` (with a timezone). `limit` 1-100. Pass `next_cursor` as `cursor` for the next page."
+          },
+          "response": []
+        },
+        {
+          "name": "List one per page",
+          "id": "42cf2d33-ef01-5e27-a102-b2883d5b9f5d",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200, at most one item\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().items.length).to.be.at.most(1);",
+                  "});",
+                  "const cursor = pm.response.json().next_cursor;",
+                  "if (cursor) pm.collectionVariables.set(\"cursor\", cursor);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "1"
+                }
+              ],
+              "raw": "{{baseUrl}}/documents?limit=1"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List with a broken cursor is 422",
+          "id": "fbd8d093-889b-5562-894b-2f13a5ad4f45",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"422 for a cursor the API did not make\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "not-a-cursor"
+                }
+              ],
+              "raw": "{{baseUrl}}/documents?cursor=not-a-cursor"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List by status",
+          "id": "0a79cb7f-f890-5ae4-a46a-1965366c88e7",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200, only that status\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.response.json().items.forEach((d) => pm.expect(d.status).to.eql(\"queued\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "queued"
+                }
+              ],
+              "raw": "{{baseUrl}}/documents?status=queued"
+            },
+            "description": "Statuses: queued, processing, extracted, failed."
+          },
+          "response": []
+        },
+        {
+          "name": "Document detail",
+          "id": "1c305371-3c1a-57e5-b806-c67bae3b83d7",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 with the job and the latest extraction\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const doc = pm.response.json();",
+                  "    pm.expect(doc.id).to.eql(pm.collectionVariables.get(\"documentId\"));",
+                  "    pm.expect(doc).to.have.property(\"extraction\"); // null until the worker has run",
+                  "    pm.expect(doc.job.max_attempts).to.be.above(0);",
+                  "    pm.expect(doc.checks).to.eql(null); // business checks come in a later milestone",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Document detail as a viewer",
+          "id": "58ec9876-5a10-5fa5-8be8-7edc773be15f",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200: viewers can read\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Document that does not exist is 404",
+          "id": "2207aa48-ace5-549f-bc8d-57905a4033f6",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "00000000-0000-4000-8000-000000000000"
+              ],
+              "raw": "{{baseUrl}}/documents/00000000-0000-4000-8000-000000000000"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Download link",
+          "id": "b9e21662-a37c-5655-82ef-7a1925427d28",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 with a short-lived link\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const link = pm.response.json();",
+                  "    pm.expect(link.url).to.match(/^https?:\\/\\//);",
+                  "    pm.expect(link.expires_in).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "file"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}/file"
+            },
+            "description": "A presigned storage URL. Open it in a browser within `expires_in` seconds."
+          },
+          "response": []
+        },
+        {
+          "name": "Export JSON",
+          "id": "88246616-8fe8-5376-a95e-bfaf9b0544ad",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200, a JSON list with the document\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().map((d) => d.id)).to.include(pm.collectionVariables.get(\"documentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "export"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json"
+                }
+              ],
+              "raw": "{{baseUrl}}/documents/export?format=json"
+            },
+            "description": "Same filters as the list. Line items included."
+          },
+          "response": []
+        },
+        {
+          "name": "Export CSV",
+          "id": "81a4c09b-da53-5317-aee5-b7b5f80a415b",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200, CSV with a header row and the document\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/csv\");",
+                  "    const text = pm.response.text();",
+                  "    pm.expect(text.split(\"\\n\")[0]).to.include(\"document_id,status\");",
+                  "    pm.expect(text).to.include(pm.collectionVariables.get(\"documentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "export"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "csv"
+                }
+              ],
+              "raw": "{{baseUrl}}/documents/export?format=csv"
+            },
+            "description": "One row per document. Cells that would start a spreadsheet formula are prefixed with '."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Tenant isolation",
+      "description": "A key of another tenant sees nothing of this tenant: 404, never 403.",
+      "item": [
+        {
+          "name": "Other tenant: detail is 404",
+          "id": "0d05a74a-3a46-52e2-a8da-6d3d6e9ac084",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherTenantKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Other tenant: download link is 404",
+          "id": "ce4f4ed0-5c38-5f96-9287-9648defd625b",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "file"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}/file"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherTenantKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Other tenant: list does not show it",
+          "id": "789dc27a-b0c2-5651-9a4d-ecb77b7cf382",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 without the document\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().items.map((d) => d.id)).to.not.include(pm.collectionVariables.get(\"documentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ],
+              "raw": "{{baseUrl}}/documents?limit=100"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherTenantKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Other tenant: export does not show it",
+          "id": "1dca0b23-9193-5151-a4ea-b9c2f1f69c09",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 without the document\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().map((d) => d.id)).to.not.include(pm.collectionVariables.get(\"documentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "export"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json"
+                }
+              ],
+              "raw": "{{baseUrl}}/documents/export?format=json"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherTenantKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Processing (needs the worker and an LLM)",
+      "description": "Waits for the worker to extract the uploaded invoice, then checks the result. Run with `docker compose up` and Ollama on the host. CI skips this folder.",
+      "item": [
+        {
+          "name": "Wait until processed",
+          "id": "54d96d27-5877-5a0a-8278-7f0dd40972ea",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Repeats itself every 5 s (in the Collection Runner or Newman) while the job waits or runs.",
+                  "const doc = pm.response.json();",
+                  "const tries = Number(pm.collectionVariables.get(\"pollTries\") || 0);",
+                  "if ([\"queued\", \"processing\"].includes(doc.status) && tries < 120) {",
+                  "    pm.collectionVariables.set(\"pollTries\", tries + 1);",
+                  "    setTimeout(() => {}, 5000);",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "    pm.collectionVariables.unset(\"pollTries\");",
+                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"extracted\", \"failed\"]));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Extracted invoice",
+          "id": "dd7de82e-97d3-5ac1-9f77-00dc45eb60fa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const doc = pm.response.json();",
+                  "pm.test(\"extracted\", () => pm.expect(doc.status).to.eql(\"extracted\"));",
+                  "pm.test(\"the invoice and how it was made\", () => {",
+                  "    const ex = doc.extraction;",
+                  "    pm.expect(ex.invoice.invoice_number).to.be.a(\"string\").and.not.empty;",
+                  "    pm.expect(ex.invoice.total).to.not.eql(null);",
+                  "    pm.expect(ex.invoice.line_items).to.be.an(\"array\").and.not.empty;",
+                  "    pm.expect(ex.prompt_id).to.eql(\"extraction-v1\");",
+                  "    pm.expect(ex.model).to.be.a(\"string\");",
+                  "    pm.expect(doc.job.status).to.eql(\"done\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}"
+            },
+            "description": "The fields the model extracted, with model, prompt id, tokens, cost and latency."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "tenantId",
+      "value": ""
+    },
+    {
+      "key": "documentId",
+      "value": ""
+    },
+    {
+      "key": "cursor",
+      "value": ""
+    }
+  ]
+}

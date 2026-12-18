@@ -2,7 +2,7 @@
 
 A service that extracts structured data from supplier invoice PDFs with an LLM, checks it against purchase orders and business rules, and sends only uncertain or failing invoices to a human reviewer, with field-level accuracy measured against ground truth.
 
-> **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, on top of the service skeleton (API with health and readiness checks, Postgres, S3-compatible storage, migrations, Docker Compose, CI). Business checks, review, the full API and the web app are not built yet. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
+> **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, and a JSON API around it: API keys, PDF upload to S3-compatible storage, a Postgres job queue with a worker, document list, detail, download and export, with a Postman collection. Business checks, review and the web app are not built yet. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
 
 ## What it does
 
@@ -10,6 +10,8 @@ Built:
 
 - Extracts supplier, tax ID, invoice number, dates, currency, PO number, totals and line items from text-based invoice PDFs, with a JSON schema request, Pydantic validation and one retry that shows the model its errors.
 - Measures every extraction field by field against a synthetic dataset with known answers, and lists what each model got wrong.
+- JSON API with per-user API keys and tenant isolation: upload a PDF (size, page and type guards; the same file twice returns the same document), list and filter documents, see the extracted fields, get a short-lived download link, export as JSON or CSV.
+- Background processing: a Postgres queue (`SKIP LOCKED`) and a worker with retries, backoff, a dead-letter state and a fencing token ([ADR 0001](docs/adr/0001-postgres-queue.md)).
 
 Planned:
 
@@ -43,7 +45,7 @@ docker compose up -d
 curl http://localhost:8000/ready
 ```
 
-`/ready` returns `200` with `"status": "ok"` when the database, storage and LLM endpoint are all reachable, and `503` with the reason for each failing check otherwise.
+This starts the API, the worker, Postgres and MinIO. `/ready` returns `200` with `"status": "ok"` when the database, storage and LLM endpoint are all reachable, and `503` with the reason for each failing check otherwise.
 
 | Service | URL |
 |---|---|
@@ -75,6 +77,43 @@ sudo ufw default deny incoming
 sudo ufw allow from 172.16.0.0/12 to any port 11434 proto tcp
 sudo ufw enable
 ```
+
+## API and Postman
+
+The API uses Bearer API keys. There is no sign-up: create users from the command line. Each command prints a key once.
+
+```bash
+docker compose exec api invoiceflow create-user --email admin@example.com --role admin --tenant demo
+docker compose exec api invoiceflow create-user --email viewer@example.com --role viewer --tenant demo
+docker compose exec api invoiceflow create-user --email other@example.com --role admin --tenant other
+```
+
+`admin` can upload; `viewer` can only read. A document of another tenant is always `404`.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /documents` | Upload a PDF (multipart field `file`). `201` new, `200` for a file this tenant already uploaded. |
+| `GET /documents` | List, newest first. Filters `status`, `created_from`, `created_to`; `limit` and `cursor` for pages. |
+| `GET /documents/{id}` | The document, its job and the latest extraction (fields, model, prompt, tokens, cost, latency). |
+| `GET /documents/{id}/file` | A short-lived download link. |
+| `GET /documents/export?format=json\|csv` | Export with the same filters as the list. |
+| `GET /me` | The user and tenant behind a key. |
+
+The full reference is at http://localhost:8000/docs.
+
+**Postman.** Import `postman/InvoiceFlow.postman_collection.json` and `postman/local.postman_environment.json`. In the environment, set `adminKey`, `viewerKey` (same tenant) and `otherTenantKey` (another tenant) to the keys from above. The upload requests send `evals/dataset/v1/documents/inv-0001.pdf` (a synthetic invoice): set Postman's Settings > General > Working directory to this repository, or pick a file in the request's Body tab. Run the collection with the Collection Runner:
+
+- Folders 1-4 check auth, upload, read, export and tenant isolation. They need no worker.
+- Folder 5 waits until the worker has extracted the invoice (it checks every 5 seconds, for up to 10 minutes), then checks the fields.
+
+**Newman.** The same collection runs from the command line. The script creates fresh users and needs Node.js:
+
+```bash
+postman/run-newman.sh                     # folders 1-4
+postman/run-newman.sh --with-processing   # also folder 5: needs the worker and Ollama
+```
+
+CI runs folders 1-4 against Docker Compose on every push, without a worker or an LLM.
 
 ## Development
 
