@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "7b9a556c-48c1-5d37-b164-ac8c1130066e",
     "name": "InvoiceFlow AI",
-    "description": "JSON API of InvoiceFlow AI (portfolio project, reference implementation).\n\nKeys come from `invoiceflow create-user` (see README). Set `adminKey`, `viewerKey` (same tenant) and `otherTenantKey` (another tenant) in the environment. Run folders 1-4 with or without a worker; folder 5 needs the worker and an LLM.",
+    "description": "JSON API of InvoiceFlow AI (portfolio project, reference implementation).\n\nKeys come from `invoiceflow create-user` (see README). Set `adminKey`, `viewerKey` (same tenant) and `otherTenantKey` (another tenant) in the environment. Run folders 1-4 with or without a worker; folders 5 and 6 need the worker and an LLM, and folder 6 the dataset's suppliers and purchase orders (`invoiceflow import-master-data`, see `run-newman.sh`).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -617,7 +617,7 @@
                   "    pm.expect(doc.id).to.eql(pm.collectionVariables.get(\"documentId\"));",
                   "    pm.expect(doc).to.have.property(\"extraction\"); // null until the worker has run",
                   "    pm.expect(doc.job.max_attempts).to.be.above(0);",
-                  "    pm.expect(doc.checks).to.eql(null); // business checks come in a later milestone",
+                  "    pm.expect(doc).to.have.property(\"checks\"); // null until the worker has run",
                   "});"
                 ]
               }
@@ -1078,6 +1078,17 @@
                   "    pm.expect(ex.prompt_id).to.eql(\"extraction-v1\");",
                   "    pm.expect(ex.model).to.be.a(\"string\");",
                   "    pm.expect(doc.job.status).to.eql(\"done\");",
+                  "});",
+                  "pm.test(\"business checks ran\", () => {",
+                  "    const checks = doc.checks;",
+                  "    pm.expect(checks.version).to.eql(\"checks-v1\");",
+                  "    pm.expect(checks.results.map((r) => r.name)).to.eql(",
+                  "        [\"required_fields\", \"arithmetic\", \"date_sanity\", \"po_match\", \"duplicate\"]",
+                  "    );",
+                  "    checks.results.forEach((r) => {",
+                  "        pm.expect(r.outcome).to.be.oneOf([\"passed\", \"failed\", \"skipped\"]);",
+                  "        pm.expect(r.reasons).to.be.an(\"array\");",
+                  "    });",
                   "});"
                 ]
               }
@@ -1096,7 +1107,133 @@
               ],
               "raw": "{{baseUrl}}/documents/{{documentId}}"
             },
-            "description": "The fields the model extracted, with model, prompt id, tokens, cost and latency."
+            "description": "The fields the model extracted, with model, prompt id, tokens, cost and latency, and the results of the business checks."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Business checks (needs the worker and an LLM)",
+      "description": "Uploads dataset invoice `inv-0007`, whose total is 10.00 more than subtotal + tax, and checks that the `arithmetic` check fails with a reason. Needs the worker, an LLM, and the dataset's suppliers and purchase orders imported for the tenant (`run-newman.sh` does it). CI skips this folder.",
+      "item": [
+        {
+          "name": "Upload an invoice with a wrong total",
+          "id": "8cf2c7c1-6f88-5dae-8a6c-20d000c3373b",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 created, or 200 for a file uploaded before\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.collectionVariables.set(\"checkedDocumentId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "raw": "{{baseUrl}}/documents"
+            },
+            "description": "A synthetic invoice with an injected problem. Saves `checkedDocumentId`.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "evals/dataset/v1/documents/inv-0007.pdf"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Wait until the wrong total is processed",
+          "id": "73f7b204-c0a3-57d1-9ee4-a35e7c2bd550",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Repeats itself every 5 s (in the Collection Runner or Newman) while the job waits or runs.",
+                  "const doc = pm.response.json();",
+                  "const tries = Number(pm.collectionVariables.get(\"pollTries\") || 0);",
+                  "if ([\"queued\", \"processing\"].includes(doc.status) && tries < 120) {",
+                  "    pm.collectionVariables.set(\"pollTries\", tries + 1);",
+                  "    setTimeout(() => {}, 5000);",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "    pm.collectionVariables.unset(\"pollTries\");",
+                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"extracted\", \"failed\"]));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{checkedDocumentId}}"
+              ],
+              "raw": "{{baseUrl}}/documents/{{checkedDocumentId}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Arithmetic check failed",
+          "id": "f77a67e6-a3a1-57eb-abda-d4a3b936ce74",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const doc = pm.response.json();",
+                  "pm.test(\"extracted\", () => pm.expect(doc.status).to.eql(\"extracted\"));",
+                  "pm.test(\"arithmetic failed, with the reason\", () => {",
+                  "    const arithmetic = doc.checks.results.find((r) => r.name === \"arithmetic\");",
+                  "    pm.expect(arithmetic.outcome).to.eql(\"failed\");",
+                  "    pm.expect(arithmetic.reasons.some((r) => r.startsWith(\"total 11801.46 is not subtotal\"))).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{checkedDocumentId}}"
+              ],
+              "raw": "{{baseUrl}}/documents/{{checkedDocumentId}}"
+            },
+            "description": "`checks.results` lists every check with its outcome and the reasons a person reads in review."
           },
           "response": []
         }
@@ -1114,6 +1251,10 @@
     },
     {
       "key": "cursor",
+      "value": ""
+    },
+    {
+      "key": "checkedDocumentId",
       "value": ""
     }
   ]

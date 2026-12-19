@@ -3,10 +3,11 @@
 #
 #   docker compose up -d --wait api        # api, Postgres, MinIO; no worker needed
 #   postman/run-newman.sh                  # folders 1-4: auth, upload, read, isolation
-#   postman/run-newman.sh --with-processing   # also folder 5: needs the worker and Ollama
+#   postman/run-newman.sh --with-processing   # also folders 5-6: need the worker and Ollama
 #
 # Creates fresh users for each run (an admin and a viewer in tenant "postman-a", an admin
-# in tenant "postman-b") with `invoiceflow create-user` inside the api container.
+# in tenant "postman-b") with `invoiceflow create-user` inside the api container, and
+# imports the dataset's suppliers and purchase orders into "postman-a" for the checks.
 # Needs Node.js (npx). BASE_URL defaults to http://localhost:${API_PORT:-8000}.
 set -euo pipefail
 
@@ -36,6 +37,14 @@ new_key() {
 admin_key="$(new_key admin admin postman-a)"
 viewer_key="$(new_key viewer viewer postman-a)"
 other_key="$(new_key other admin postman-b)"
+
+# The image holds no dataset files: copy the master data in, import it (idempotent).
+master="evals/dataset/v1"
+for file in suppliers.json purchase_orders.json; do
+  docker compose cp "$master/$file" "api:/tmp/$file"
+done
+docker compose exec -T api invoiceflow import-master-data --tenant postman-a \
+  --suppliers /tmp/suppliers.json --purchase-orders /tmp/purchase_orders.json
 
 npx --yes "newman@$NEWMAN_VERSION" run postman/InvoiceFlow.postman_collection.json \
   --environment postman/local.postman_environment.json \
