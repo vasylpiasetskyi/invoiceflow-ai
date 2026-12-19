@@ -1,0 +1,1082 @@
+{
+  "report_format_version": 3,
+  "business_checks": {
+    "setup": {
+      "version": "checks-v1",
+      "reference_date": "2026-07-01",
+      "amount_tolerance": "0.01",
+      "max_invoice_age_days": "365",
+      "max_payment_term_days": "120",
+      "po_quantity_tolerance_percent": "5",
+      "po_price_tolerance_percent": "2",
+      "duplicate_window_days": "7"
+    },
+    "ground_truth": {
+      "wrong_total": {
+        "precision": {
+          "successes": 8,
+          "total": 8,
+          "value": 1.0,
+          "ci95": [
+            0.6755924351161198,
+            1.0
+          ]
+        },
+        "recall": {
+          "successes": 8,
+          "total": 8,
+          "value": 1.0,
+          "ci95": [
+            0.6755924351161198,
+            1.0
+          ]
+        }
+      },
+      "po_mismatch": {
+        "precision": {
+          "successes": 8,
+          "total": 8,
+          "value": 1.0,
+          "ci95": [
+            0.6755924351161198,
+            1.0
+          ]
+        },
+        "recall": {
+          "successes": 8,
+          "total": 8,
+          "value": 1.0,
+          "ci95": [
+            0.6755924351161198,
+            1.0
+          ]
+        }
+      },
+      "duplicate": {
+        "precision": {
+          "successes": 7,
+          "total": 7,
+          "value": 1.0,
+          "ci95": [
+            0.6456695649333126,
+            1.0
+          ]
+        },
+        "recall": {
+          "successes": 7,
+          "total": 7,
+          "value": 1.0,
+          "ci95": [
+            0.6456695649333126,
+            1.0
+          ]
+        }
+      },
+      "missing_field": {
+        "precision": {
+          "successes": 7,
+          "total": 7,
+          "value": 1.0,
+          "ci95": [
+            0.6456695649333126,
+            1.0
+          ]
+        },
+        "recall": {
+          "successes": 7,
+          "total": 7,
+          "value": 1.0,
+          "ci95": [
+            0.6456695649333126,
+            1.0
+          ]
+        }
+      }
+    },
+    "date_sanity_false_alarms": {
+      "ground truth": 0,
+      "qwen3.5:4b (prompt extraction-v1)": 0,
+      "qwen3.5:9b (prompt extraction-v1)": 0
+    },
+    "flags": {
+      "ground truth": [],
+      "qwen3.5:4b (prompt extraction-v1)": [
+        {
+          "doc_id": "inv-0005",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0009",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0019",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0022",
+          "kind": "false alarm",
+          "problem": "wrong_total",
+          "detail": "tax 222.075 has more than 2 decimals; total 2724.255 has more than 2 decimals"
+        },
+        {
+          "doc_id": "inv-0062",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0065",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0069",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0070",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0073",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0074",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0089",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0090",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0092",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0096",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0099",
+          "kind": "false alarm",
+          "problem": "wrong_total",
+          "detail": "tax 35.625 has more than 2 decimals; total 436.945 has more than 2 decimals"
+        },
+        {
+          "doc_id": "inv-0100",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0117",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0124",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0128",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0132",
+          "kind": "false alarm",
+          "problem": "missing_field",
+          "detail": "supplier tax ID is missing"
+        },
+        {
+          "doc_id": "inv-0135",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0149",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        }
+      ],
+      "qwen3.5:9b (prompt extraction-v1)": [
+        {
+          "doc_id": "inv-0005",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0009",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0062",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0065",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0070",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0073",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0074",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0089",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID GB418229057 is not the vendor master's GB706690743"
+        },
+        {
+          "doc_id": "inv-0090",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0096",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0100",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0124",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0128",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        },
+        {
+          "doc_id": "inv-0132",
+          "kind": "false alarm",
+          "problem": "po_mismatch",
+          "detail": "supplier tax ID EIN 78-6907366 is not the vendor master's 78-6907366"
+        }
+      ]
+    }
+  },
+  "date": "2026-12-19",
+  "git_commit": "9b5a1b403d42e04b39aea08281a33b94fdead344",
+  "dataset": {
+    "version": "v1",
+    "synthetic": true,
+    "documents": 150,
+    "generator_commit": "43a1bb5d0c269a16b42c55f9217ae623486029d6"
+  },
+  "predictions": [
+    {
+      "file": "evals/runs/v1-qwen3.5-4b.jsonl",
+      "sha256": "7ea02e312ee126ffde9b612412487e6d4dacea70f3ed3af1b2faa36f68e63930",
+      "run": {
+        "settings": {
+          "dataset": "v1",
+          "documents": 150,
+          "model": "qwen3.5:4b",
+          "prompt_version": "extraction-v1",
+          "provider": "openai_compatible",
+          "temperature": 0.0,
+          "reasoning_effort": "none",
+          "max_output_tokens": 4096
+        },
+        "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU 6 GB, 12th Gen Intel(R) Core(TM) i5-12500H, 31 GB RAM",
+        "git_commits": [
+          "3540d05d15a0a306e0a7279d38f8c74e36443a46"
+        ],
+        "server_context_lengths": [
+          8192
+        ],
+        "started_at": "2026-12-16T16:27:37+00:00",
+        "finished_at": "2026-12-16T16:48:32+00:00"
+      }
+    },
+    {
+      "file": "evals/runs/v1-qwen3.5-9b.jsonl",
+      "sha256": "6c81d61abd49ece278b8fbeee3c6ae76629843add3bf7a26fea3eaa5af8da992",
+      "run": {
+        "settings": {
+          "dataset": "v1",
+          "documents": 150,
+          "model": "qwen3.5:9b",
+          "prompt_version": "extraction-v1",
+          "provider": "openai_compatible",
+          "temperature": 0.0,
+          "reasoning_effort": "none",
+          "max_output_tokens": 4096
+        },
+        "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU 6 GB, 12th Gen Intel(R) Core(TM) i5-12500H, 31 GB RAM",
+        "git_commits": [
+          "84bb6a17a233fd4e1d450f5449bd29c74325c644"
+        ],
+        "server_context_lengths": [
+          8192
+        ],
+        "started_at": "2026-12-16T21:02:44+00:00",
+        "finished_at": "2026-12-16T22:16:48+00:00"
+      }
+    }
+  ],
+  "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU 6 GB, 12th Gen Intel(R) Core(TM) i5-12500H, 31 GB RAM",
+  "scoring_rules": [
+    "A document without a prediction, or with a failed extraction, is wrong on every field and line item. It is never skipped.",
+    "A field that is not on the document is correct only if the prediction also leaves it empty. A value for a missing field counts as wrong.",
+    "Exact match compares typed values (1234.5 equals 1234.50; text as is). Normalized match ignores case and punctuation in names, separators in IDs, and rounds money to cents.",
+    "Line items: each predicted row pairs one-to-one with the first unpaired truth row that has the same normalized description. A pair is correct when quantity, unit price and amount also match. Precision and recall are summed over all rows.",
+    "A document is fully correct when every header field matches (normalized) and its line items match exactly, with no missing or extra rows.",
+    "Checks: a problem type is flagged per document; precision and recall per type.",
+    "Routing: a document without a route counts as failed (never auto-approved). A wrong extraction is caught when it is not auto-approved.",
+    "Intervals are Wilson 95%. Latency percentiles are nearest-rank. 'n/a' means the predictions do not include that data; it is never shown as 0."
+  ],
+  "runs": [
+    {
+      "model": "qwen3.5:4b",
+      "prompt_version": "extraction-v1",
+      "metrics": {
+        "documents": 150,
+        "failed_extractions": 0,
+        "document_all_correct": {
+          "successes": 127,
+          "total": 150,
+          "value": 0.8466666666666667,
+          "ci95": [
+            0.7804201682766676,
+            0.8956004622947993
+          ]
+        },
+        "header_all_correct": {
+          "successes": 127,
+          "total": 150,
+          "value": 0.8466666666666667,
+          "ci95": [
+            0.7804201682766676,
+            0.8956004622947993
+          ]
+        },
+        "fields": {
+          "supplier_name": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "supplier_tax_id": {
+            "exact": {
+              "successes": 129,
+              "total": 150,
+              "value": 0.86,
+              "ci95": [
+                0.7954479122405028,
+                0.9065735118144821
+              ]
+            },
+            "normalized": {
+              "successes": 129,
+              "total": 150,
+              "value": 0.86,
+              "ci95": [
+                0.7954479122405028,
+                0.9065735118144821
+              ]
+            }
+          },
+          "invoice_number": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "invoice_date": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "due_date": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "currency": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "po_number": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "subtotal": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "tax": {
+            "exact": {
+              "successes": 148,
+              "total": 150,
+              "value": 0.9866666666666667,
+              "ci95": [
+                0.9526930912996325,
+                0.9963358708487731
+              ]
+            },
+            "normalized": {
+              "successes": 148,
+              "total": 150,
+              "value": 0.9866666666666667,
+              "ci95": [
+                0.9526930912996325,
+                0.9963358708487731
+              ]
+            }
+          },
+          "total": {
+            "exact": {
+              "successes": 148,
+              "total": 150,
+              "value": 0.9866666666666667,
+              "ci95": [
+                0.9526930912996325,
+                0.9963358708487731
+              ]
+            },
+            "normalized": {
+              "successes": 148,
+              "total": 150,
+              "value": 0.9866666666666667,
+              "ci95": [
+                0.9526930912996325,
+                0.9963358708487731
+              ]
+            }
+          }
+        },
+        "line_items": {
+          "correct": 1086,
+          "predicted": 1086,
+          "truth": 1086,
+          "precision": {
+            "successes": 1086,
+            "total": 1086,
+            "value": 1.0,
+            "ci95": [
+              0.9964752131701332,
+              1.0
+            ]
+          },
+          "recall": {
+            "successes": 1086,
+            "total": 1086,
+            "value": 1.0,
+            "ci95": [
+              0.9964752131701332,
+              1.0
+            ]
+          },
+          "f1": 1.0
+        },
+        "checks": {
+          "wrong_total": {
+            "precision": {
+              "successes": 8,
+              "total": 10,
+              "value": 0.8,
+              "ci95": [
+                0.49016247153664183,
+                0.9433178485456247
+              ]
+            },
+            "recall": {
+              "successes": 8,
+              "total": 8,
+              "value": 1.0,
+              "ci95": [
+                0.6755924351161198,
+                1.0
+              ]
+            }
+          },
+          "po_mismatch": {
+            "precision": {
+              "successes": 8,
+              "total": 17,
+              "value": 0.47058823529411764,
+              "ci95": [
+                0.26165106442409436,
+                0.6903676493999558
+              ]
+            },
+            "recall": {
+              "successes": 8,
+              "total": 8,
+              "value": 1.0,
+              "ci95": [
+                0.6755924351161198,
+                1.0
+              ]
+            }
+          },
+          "duplicate": {
+            "precision": {
+              "successes": 7,
+              "total": 7,
+              "value": 1.0,
+              "ci95": [
+                0.6456695649333126,
+                1.0
+              ]
+            },
+            "recall": {
+              "successes": 7,
+              "total": 7,
+              "value": 1.0,
+              "ci95": [
+                0.6456695649333126,
+                1.0
+              ]
+            }
+          },
+          "missing_field": {
+            "precision": {
+              "successes": 7,
+              "total": 18,
+              "value": 0.3888888888888889,
+              "ci95": [
+                0.2030524657216362,
+                0.613809583977621
+              ]
+            },
+            "recall": {
+              "successes": 7,
+              "total": 7,
+              "value": 1.0,
+              "ci95": [
+                0.6456695649333126,
+                1.0
+              ]
+            }
+          }
+        },
+        "routing": null,
+        "cost_latency": {
+          "documents_with_cost": 150,
+          "total_cost_usd": "0",
+          "mean_cost_usd": "0",
+          "latency_p50_ms": 6444.77955000184,
+          "latency_p95_ms": 25237.07696799829
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "prompt_version": "extraction-v1",
+      "metrics": {
+        "documents": 150,
+        "failed_extractions": 0,
+        "document_all_correct": {
+          "successes": 136,
+          "total": 150,
+          "value": 0.9066666666666666,
+          "ci95": [
+            0.8494360687243842,
+            0.9435881325229135
+          ]
+        },
+        "header_all_correct": {
+          "successes": 136,
+          "total": 150,
+          "value": 0.9066666666666666,
+          "ci95": [
+            0.8494360687243842,
+            0.9435881325229135
+          ]
+        },
+        "fields": {
+          "supplier_name": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "supplier_tax_id": {
+            "exact": {
+              "successes": 136,
+              "total": 150,
+              "value": 0.9066666666666666,
+              "ci95": [
+                0.8494360687243842,
+                0.9435881325229135
+              ]
+            },
+            "normalized": {
+              "successes": 136,
+              "total": 150,
+              "value": 0.9066666666666666,
+              "ci95": [
+                0.8494360687243842,
+                0.9435881325229135
+              ]
+            }
+          },
+          "invoice_number": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "invoice_date": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "due_date": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "currency": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "po_number": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "subtotal": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "tax": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          },
+          "total": {
+            "exact": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            },
+            "normalized": {
+              "successes": 150,
+              "total": 150,
+              "value": 1.0,
+              "ci95": [
+                0.9750297556319235,
+                1.0
+              ]
+            }
+          }
+        },
+        "line_items": {
+          "correct": 1086,
+          "predicted": 1086,
+          "truth": 1086,
+          "precision": {
+            "successes": 1086,
+            "total": 1086,
+            "value": 1.0,
+            "ci95": [
+              0.9964752131701332,
+              1.0
+            ]
+          },
+          "recall": {
+            "successes": 1086,
+            "total": 1086,
+            "value": 1.0,
+            "ci95": [
+              0.9964752131701332,
+              1.0
+            ]
+          },
+          "f1": 1.0
+        },
+        "checks": {
+          "wrong_total": {
+            "precision": {
+              "successes": 8,
+              "total": 8,
+              "value": 1.0,
+              "ci95": [
+                0.6755924351161198,
+                1.0
+              ]
+            },
+            "recall": {
+              "successes": 8,
+              "total": 8,
+              "value": 1.0,
+              "ci95": [
+                0.6755924351161198,
+                1.0
+              ]
+            }
+          },
+          "po_mismatch": {
+            "precision": {
+              "successes": 8,
+              "total": 22,
+              "value": 0.36363636363636365,
+              "ci95": [
+                0.19733204670366125,
+                0.5704829190986899
+              ]
+            },
+            "recall": {
+              "successes": 8,
+              "total": 8,
+              "value": 1.0,
+              "ci95": [
+                0.6755924351161198,
+                1.0
+              ]
+            }
+          },
+          "duplicate": {
+            "precision": {
+              "successes": 7,
+              "total": 7,
+              "value": 1.0,
+              "ci95": [
+                0.6456695649333126,
+                1.0
+              ]
+            },
+            "recall": {
+              "successes": 7,
+              "total": 7,
+              "value": 1.0,
+              "ci95": [
+                0.6456695649333126,
+                1.0
+              ]
+            }
+          },
+          "missing_field": {
+            "precision": {
+              "successes": 7,
+              "total": 7,
+              "value": 1.0,
+              "ci95": [
+                0.6456695649333126,
+                1.0
+              ]
+            },
+            "recall": {
+              "successes": 7,
+              "total": 7,
+              "value": 1.0,
+              "ci95": [
+                0.6456695649333126,
+                1.0
+              ]
+            }
+          }
+        },
+        "routing": null,
+        "cost_latency": {
+          "documents_with_cost": 150,
+          "total_cost_usd": "0",
+          "mean_cost_usd": "0",
+          "latency_p50_ms": 22788.81165799976,
+          "latency_p95_ms": 94020.05450399884
+        }
+      }
+    }
+  ]
+}

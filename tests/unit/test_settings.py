@@ -1,8 +1,10 @@
 from collections.abc import Iterator
+from decimal import Decimal
 
 import pytest
 from pydantic import ValidationError
 
+from invoiceflow.checks import CheckSettings
 from invoiceflow.settings import Settings, get_settings
 
 REQUIRED_ENV = {
@@ -22,6 +24,9 @@ OPTIONAL_ENV = [
     "READINESS_TIMEOUT_SECONDS",
     "LLM_TIMEOUT_SECONDS",
     "JOB_VISIBILITY_SECONDS",
+    "CHECK_AMOUNT_TOLERANCE",
+    "CHECK_MAX_INVOICE_AGE_DAYS",
+    "CHECK_MAX_PAYMENT_TERM_DAYS",
 ]
 
 
@@ -130,3 +135,15 @@ def test_job_lock_must_outlast_two_llm_calls(monkeypatch: pytest.MonkeyPatch) ->
 
     monkeypatch.setenv("JOB_VISIBILITY_SECONDS", "401")
     assert load().job_visibility_seconds == 401
+
+
+def test_check_limits_come_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert load().check_settings() == CheckSettings()  # same defaults in both places
+
+    monkeypatch.setenv("CHECK_AMOUNT_TOLERANCE", "0.05")
+    monkeypatch.setenv("CHECK_MAX_INVOICE_AGE_DAYS", "90")
+    monkeypatch.setenv("CHECK_MAX_PAYMENT_TERM_DAYS", "30")
+
+    assert load().check_settings() == CheckSettings(
+        amount_tolerance=Decimal("0.05"), max_invoice_age_days=90, max_payment_term_days=30
+    )

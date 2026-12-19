@@ -30,6 +30,7 @@ def config_from(settings: Settings) -> WorkerConfig:
         retry_base_seconds=settings.job_retry_base_seconds,
         retry_max_seconds=settings.job_retry_max_seconds,
         poll_seconds=settings.worker_poll_seconds,
+        checks=settings.check_settings(),
     )
 
 

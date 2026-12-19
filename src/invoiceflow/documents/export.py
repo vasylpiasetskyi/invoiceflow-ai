@@ -15,6 +15,7 @@ from decimal import Decimal
 
 from pydantic import ValidationError
 
+from invoiceflow.checks import CheckReport
 from invoiceflow.db.models import Document, Extraction
 from invoiceflow.db.repositories import DocumentFilter, DocumentRepository, Position
 from invoiceflow.extraction.schema import Invoice
@@ -37,6 +38,7 @@ CSV_COLUMNS = (
     "tax",
     "total",
     "line_items",
+    "failed_checks",
 )
 
 _FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
@@ -51,6 +53,7 @@ class TooManyToExportError(ValueError):
 class ExportRow:
     document: Document
     invoice: Invoice | None
+    checks: CheckReport | None = None
 
 
 def stored_invoice(extraction: Extraction | None) -> Invoice | None:
@@ -59,6 +62,17 @@ def stored_invoice(extraction: Extraction | None) -> Invoice | None:
         return None
     try:
         return Invoice.model_validate(extraction.invoice)
+    except ValidationError:
+        return None
+
+
+def stored_checks(extraction: Extraction | None) -> CheckReport | None:
+    """The check results stored with an extraction, or None (no extraction, it failed,
+    or the stored results no longer parse)."""
+    if extraction is None or extraction.checks is None:
+        return None
+    try:
+        return CheckReport.model_validate(extraction.checks)
     except ValidationError:
         return None
 
@@ -78,7 +92,14 @@ async def collect_rows(
                 f"more than {max_documents} documents match; narrow the filters"
             )
         extractions = await documents.latest_extractions([doc.id for doc in batch])
-        rows.extend(ExportRow(doc, stored_invoice(extractions.get(doc.id))) for doc in batch)
+        rows.extend(
+            ExportRow(
+                doc,
+                stored_invoice(extractions.get(doc.id)),
+                stored_checks(extractions.get(doc.id)),
+            )
+            for doc in batch
+        )
         after = Position(batch[-1].created_at, batch[-1].id)
 
 
@@ -107,12 +128,14 @@ def _csv_values(row: ExportRow) -> list[str | date | datetime | Decimal | int | 
     ]
     if invoice is None:
         return values + [None] * (len(CSV_COLUMNS) - len(values))
-    header_fields = [getattr(invoice, name) for name in CSV_COLUMNS[4:-1]]
-    return [*values, *header_fields, len(invoice.line_items)]
+    header_fields = [getattr(invoice, name) for name in CSV_COLUMNS[4:-2]]
+    failed = " ".join(row.checks.failed()) if row.checks else None
+    return [*values, *header_fields, len(invoice.line_items), failed]
 
 
 def to_csv(rows: list[ExportRow]) -> str:
-    """One row per document with the invoice header fields and its line-item count."""
+    """One row per document: the invoice header fields, the line-item count, and the
+    names of the failed checks separated by spaces (empty when none failed)."""
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(CSV_COLUMNS)

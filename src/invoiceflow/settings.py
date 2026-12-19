@@ -4,13 +4,18 @@ Small groups (`DatabaseSettings`, `StorageSettings`, `LLMSettings`) let one-off 
 such as migrations, bucket setup and eval runs work with only the variables they need.
 """
 
+from decimal import Decimal
 from functools import lru_cache
 from typing import Annotated, Literal, Self
 
 from pydantic import BeforeValidator, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from invoiceflow.checks.base import CheckSettings
+
 # env_ignore_empty: `LLM_API_KEY=` in .env means "not set", not an empty secret.
+_CHECKS = CheckSettings()  # the defaults of the business checks
+
 _CONFIG = SettingsConfigDict(env_file=".env", extra="ignore", env_ignore_empty=True)
 
 
@@ -106,6 +111,27 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     job_retry_max_seconds: float = Field(default=600.0, ge=0)
     # How long an idle worker waits before it looks at the queue again.
     worker_poll_seconds: float = Field(default=1.0, gt=0)
+
+    # Business checks: rounding tolerance for amounts, date limits, how far an invoice
+    # may exceed its PO, and the near-duplicate window.
+    check_amount_tolerance: Decimal = Field(default=_CHECKS.amount_tolerance, ge=0)
+    check_max_invoice_age_days: int = Field(default=_CHECKS.max_invoice_age_days, gt=0)
+    check_max_payment_term_days: int = Field(default=_CHECKS.max_payment_term_days, gt=0)
+    po_quantity_tolerance_percent: Decimal = Field(
+        default=_CHECKS.po_quantity_tolerance_percent, ge=0
+    )
+    po_price_tolerance_percent: Decimal = Field(default=_CHECKS.po_price_tolerance_percent, ge=0)
+    duplicate_window_days: int = Field(default=_CHECKS.duplicate_window_days, ge=0)
+
+    def check_settings(self) -> CheckSettings:
+        return CheckSettings(
+            amount_tolerance=self.check_amount_tolerance,
+            max_invoice_age_days=self.check_max_invoice_age_days,
+            max_payment_term_days=self.check_max_payment_term_days,
+            po_quantity_tolerance_percent=self.po_quantity_tolerance_percent,
+            po_price_tolerance_percent=self.po_price_tolerance_percent,
+            duplicate_window_days=self.duplicate_window_days,
+        )
 
     @model_validator(mode="after")
     def _visibility_covers_one_job(self) -> Self:

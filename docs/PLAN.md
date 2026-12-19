@@ -59,12 +59,12 @@ Done when: the full upload, process, inspect flow works from Postman against `do
 
 ## M4. Business checks
 
-- [ ] Arithmetic checks with rounding tolerance
-- [ ] PO match: supplier, totals, line quantities and prices within configurable tolerance
-- [ ] Duplicate detection (supplier + invoice number, plus near-duplicate on amount and date)
-- [ ] Required fields and date sanity
-- [ ] Each check returns a typed result with a human-readable reason, exposed in the API and Postman
-- [ ] Check precision and recall on injected problems added to the eval report
+- [x] Arithmetic checks with rounding tolerance
+- [x] PO match: supplier, totals, line quantities and prices within configurable tolerance
+- [x] Duplicate detection (supplier + invoice number, plus near-duplicate on amount and date)
+- [x] Required fields and date sanity
+- [x] Each check returns a typed result with a human-readable reason, exposed in the API and Postman
+- [x] Check precision and recall on injected problems added to the eval report
 
 Done when: checks are unit tested and their recall on injected problems is in a committed report.
 

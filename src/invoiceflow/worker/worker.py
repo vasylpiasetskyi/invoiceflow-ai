@@ -1,4 +1,4 @@
-"""The worker: claim a job, extract the invoice, store the result, repeat.
+"""The worker: claim a job, extract the invoice, check it, store the result, repeat.
 
 One job at a time per process; run more processes to go faster. No database session
 is held open while the LLM works: the claim, the document read and the result are
@@ -15,13 +15,15 @@ import logging
 import random
 from collections.abc import Callable
 from contextlib import suppress
-from dataclasses import dataclass
-from datetime import timedelta
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from invoiceflow.checks import CheckSettings
 from invoiceflow.db.models import DocumentStatus, Extraction, JobKind
 from invoiceflow.db.repositories import DocumentRepository
+from invoiceflow.documents.checking import check_invoice
 from invoiceflow.extraction.extractor import ExtractionResult, extract_invoice
 from invoiceflow.extraction.pdf_text import PdfTextError, extract_pdf_text
 from invoiceflow.llm.base import LLMError, Provider
@@ -40,12 +42,17 @@ from invoiceflow.worker.queue import (
 logger = logging.getLogger(__name__)
 
 
+def _utc_today() -> date:
+    return datetime.now(UTC).date()
+
+
 @dataclass(frozen=True)
 class WorkerConfig:
     visibility: timedelta
     retry_base_seconds: float
     retry_max_seconds: float
     poll_seconds: float
+    checks: CheckSettings = field(default_factory=CheckSettings)
 
 
 class PermanentError(Exception):
@@ -75,6 +82,7 @@ class Worker:
         config: WorkerConfig,
         *,
         rand: Callable[[], float] = random.random,
+        today: Callable[[], date] = _utc_today,
     ) -> None:
         self._sessions = sessions
         self._storage = storage
@@ -83,6 +91,7 @@ class Worker:
         self._prices = prices
         self._config = config
         self._rand = rand
+        self._today = today  # the reference date of the date checks
 
     async def run(self, stop: asyncio.Event) -> None:
         """Work until `stop` is set. The job in progress is always finished first."""
@@ -153,34 +162,51 @@ class Worker:
         return await extract_invoice(pdf.text, self._provider, self._prompt, self._prices)
 
     async def _save(self, job: ClaimedJob, result: ExtractionResult) -> None:
-        """Store the run and finish the job in one transaction (the job change first,
-        so a lost lock writes nothing)."""
+        """Check the invoice, store the run and finish the job, in one transaction.
+
+        The job change goes first, so a lost lock writes nothing. The checks run inside
+        the transaction, under the duplicate check's advisory lock.
+        """
         async with self._sessions() as session:
-            if result.ok:
+            extraction = Extraction(
+                tenant_id=job.tenant_id,
+                document_id=job.document_id,
+                error=result.error,
+                problems=result.problems,
+                model=result.model,
+                prompt_id=result.prompt_id,
+                attempts=result.attempts,
+                input_tokens=result.usage.input_tokens,
+                output_tokens=result.usage.output_tokens,
+                cost_usd=result.cost_usd,
+                latency_ms=result.latency_ms,
+            )
+            failed_checks: list[str] = []
+            if result.invoice is not None:
                 await complete_job(session, job)
+                checked = await check_invoice(
+                    session,
+                    tenant_id=job.tenant_id,
+                    document_id=job.document_id,
+                    invoice=result.invoice,
+                    settings=self._config.checks,
+                    today=self._today(),
+                )
+                extraction.invoice = result.invoice.model_dump(mode="json")
+                extraction.checks = checked.report.model_dump(mode="json")
+                extraction.supplier_key = checked.keys.supplier_key
+                extraction.invoice_number_key = checked.keys.invoice_number_key
+                extraction.total = checked.keys.total
+                extraction.invoice_date = checked.keys.invoice_date
+                failed_checks = [str(name) for name in checked.report.failed()]
             else:
                 await bury_job(session, job, error=f"invalid answer: {result.error}")
             repo = DocumentRepository(session, job.tenant_id)
-            repo.add_extraction(
-                Extraction(
-                    tenant_id=job.tenant_id,
-                    document_id=job.document_id,
-                    invoice=result.invoice.model_dump(mode="json") if result.invoice else None,
-                    error=result.error,
-                    problems=result.problems,
-                    model=result.model,
-                    prompt_id=result.prompt_id,
-                    attempts=result.attempts,
-                    input_tokens=result.usage.input_tokens,
-                    output_tokens=result.usage.output_tokens,
-                    cost_usd=result.cost_usd,
-                    latency_ms=result.latency_ms,
-                )
-            )
+            repo.add_extraction(extraction)
             status = DocumentStatus.EXTRACTED if result.ok else DocumentStatus.FAILED
             await repo.set_status(job.document_id, status)
             await session.commit()
-        _log_job(job, status.value)
+        _log_job(job, status.value, failed_checks=failed_checks)
 
     async def _retry_or_fail(self, job: ClaimedJob, error: str) -> None:
         if job.last_attempt:

@@ -1,4 +1,5 @@
-"""ORM models: tenants, users, API keys, documents, extractions and the job queue.
+"""ORM models: tenants, users, API keys, documents, extractions, the job queue and the
+vendor master (suppliers and purchase orders).
 
 Every tenant-owned table has `tenant_id`. Rows that point at another tenant-owned row
 use a composite foreign key `(tenant_id, <id>)`, so the database itself refuses, for
@@ -6,13 +7,14 @@ example, a job whose document belongs to another tenant.
 """
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from enum import StrEnum
 from typing import Any
 
 from sqlalchemy import (
     CheckConstraint,
+    Date,
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
@@ -147,6 +149,8 @@ class Extraction(Base):
             ondelete="CASCADE",
         ),
         Index("ix_extractions_document_id_created_at", "document_id", "created_at"),
+        # The duplicate check looks up earlier invoices of the same supplier.
+        Index("ix_extractions_tenant_id_supplier_key", "tenant_id", "supplier_key"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
@@ -162,6 +166,14 @@ class Extraction(Base):
     output_tokens: Mapped[int] = mapped_column(Integer)
     cost_usd: Mapped[Decimal | None] = mapped_column(Numeric(12, 6))  # None: no price
     latency_ms: Mapped[float]
+    # Business check results for this invoice (`CheckReport` as JSON); None when the
+    # extraction failed.
+    checks: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    # Normalized keys the duplicate check compares (see `invoiceflow.checks.invoice_keys`).
+    supplier_key: Mapped[str | None] = mapped_column(String(300))
+    invoice_number_key: Mapped[str | None] = mapped_column(String(100))
+    total: Mapped[Decimal | None] = mapped_column(Numeric(18, 4))
+    invoice_date: Mapped[date | None] = mapped_column(Date)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
 
 
@@ -204,3 +216,72 @@ class Job(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=_now(), onupdate=_now()
     )
+
+
+class Supplier(Base):
+    """A supplier in the tenant's vendor master. `code` is the tenant's own vendor number."""
+
+    __tablename__ = "suppliers"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "code"),
+        UniqueConstraint("tenant_id", "id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    code: Mapped[str] = mapped_column(String(50))
+    name: Mapped[str] = mapped_column(String(255))
+    tax_id: Mapped[str | None] = mapped_column(String(50))
+    currency: Mapped[str] = mapped_column(String(3))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=_now(), onupdate=_now()
+    )
+
+
+class PurchaseOrder(Base):
+    __tablename__ = "purchase_orders"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "po_number"),
+        UniqueConstraint("tenant_id", "po_key"),
+        UniqueConstraint("tenant_id", "id"),
+        ForeignKeyConstraint(["tenant_id", "supplier_id"], ["suppliers.tenant_id", "suppliers.id"]),
+        Index("ix_purchase_orders_supplier_id", "supplier_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    po_number: Mapped[str] = mapped_column(String(50))
+    # The PO number normalized (`normalize_id`), so `po 2026 07041` on an invoice finds
+    # `PO-2026-07041`.
+    po_key: Mapped[str] = mapped_column(String(50))
+    supplier_id: Mapped[uuid.UUID] = mapped_column()
+    order_date: Mapped[date] = mapped_column(Date)
+    currency: Mapped[str] = mapped_column(String(3))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=_now(), onupdate=_now()
+    )
+
+
+class PurchaseOrderLine(Base):
+    __tablename__ = "purchase_order_lines"
+    __table_args__ = (
+        UniqueConstraint("purchase_order_id", "line_no"),
+        ForeignKeyConstraint(
+            ["tenant_id", "purchase_order_id"],
+            ["purchase_orders.tenant_id", "purchase_orders.id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint("line_no > 0", name="line_no_positive"),
+        CheckConstraint("quantity > 0", name="quantity_positive"),
+        CheckConstraint("unit_price >= 0", name="unit_price_not_negative"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    purchase_order_id: Mapped[uuid.UUID] = mapped_column()
+    line_no: Mapped[int] = mapped_column(Integer)  # 1-based, in PO order
+    description: Mapped[str] = mapped_column(String(500))
+    quantity: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    unit_price: Mapped[Decimal] = mapped_column(Numeric(14, 4))
