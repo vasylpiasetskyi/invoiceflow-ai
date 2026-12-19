@@ -20,6 +20,8 @@ OPTIONAL_ENV = [
     "LLM_API_KEY",
     "LOG_LEVEL",
     "READINESS_TIMEOUT_SECONDS",
+    "LLM_TIMEOUT_SECONDS",
+    "JOB_VISIBILITY_SECONDS",
 ]
 
 
@@ -117,3 +119,14 @@ def test_trailing_slash_is_removed_from_urls(monkeypatch: pytest.MonkeyPatch) ->
 
 def test_get_settings_is_cached() -> None:
     assert get_settings() is get_settings()
+
+
+def test_job_lock_must_outlast_two_llm_calls(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "200")
+    monkeypatch.setenv("JOB_VISIBILITY_SECONDS", "400")
+
+    with pytest.raises(ValidationError, match="JOB_VISIBILITY_SECONDS must be longer"):
+        load()
+
+    monkeypatch.setenv("JOB_VISIBILITY_SECONDS", "401")
+    assert load().job_visibility_seconds == 401

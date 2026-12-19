@@ -63,3 +63,19 @@ jobs:
       - run: uv sync --locked
       # CI=true is set by GitHub: integration tests fail instead of skipping if Docker is missing.
       - run: uv run pytest -ra
+
+  postman:
+    name: API (Postman collection via Newman, no LLM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The dev values from .env.example; the stack runs only inside this job.
+      - run: cp .env.example .env
+      # api with Postgres, MinIO, migrations and the bucket; no worker, so no LLM is needed.
+      - run: docker compose up -d --build --wait api
+      - run: postman/run-newman.sh
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down -v

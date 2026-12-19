@@ -9,30 +9,46 @@ from contextlib import AsyncExitStack, asynccontextmanager
 import httpx
 from fastapi import FastAPI
 
-from invoiceflow.api.routes import health
+from invoiceflow.api.routes import documents, health, me
 from invoiceflow.db.session import create_engine, create_sessionmaker
 from invoiceflow.health.probes import DatabaseProbe, LLMProbe, Probe, StorageProbe
 from invoiceflow.logs import configure_logging
 from invoiceflow.settings import Settings, get_settings
-from invoiceflow.storage.s3 import create_s3_client
+from invoiceflow.storage.base import Storage
+from invoiceflow.storage.s3 import S3Storage, create_s3_client
 
 
 def create_app(
-    settings: Settings | None = None, *, probes: Sequence[Probe] | None = None
+    settings: Settings | None = None,
+    *,
+    probes: Sequence[Probe] | None = None,
+    storage: Storage | None = None,
 ) -> FastAPI:
-    """Build the app. Tests pass `probes` to replace the real DB, storage and LLM checks."""
+    """Build the app.
+
+    Tests pass `probes` to replace the real DB, storage and LLM checks (and then set
+    `app.state.sessionmaker` themselves), and `storage` to replace S3.
+    """
     settings = settings or get_settings()
     configure_logging(settings.log_level)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        app.state.settings = settings
         app.state.readiness_timeout_seconds = settings.readiness_timeout_seconds
-        if probes is not None:
-            app.state.probes = list(probes)
-            yield
-            return
-
         async with AsyncExitStack() as stack:
+            if storage is None:
+                s3_storage = S3Storage.from_settings(settings)
+                stack.callback(s3_storage.close)
+                app.state.storage = s3_storage
+            else:
+                app.state.storage = storage
+
+            if probes is not None:
+                app.state.probes = list(probes)
+                yield
+                return
+
             timeout = settings.readiness_timeout_seconds
             engine = create_engine(settings)
             stack.push_async_callback(engine.dispose)
@@ -57,4 +73,6 @@ def create_app(
         lifespan=lifespan,
     )
     app.include_router(health.router)
+    app.include_router(me.router)
+    app.include_router(documents.router)
     return app

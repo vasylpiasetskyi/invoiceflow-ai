@@ -1,0 +1,107 @@
+"""The `invoiceflow` command.
+
+invoiceflow create-user --email admin@example.com --role admin --tenant demo
+invoiceflow cleanup-orphans [--dry-run] [--older-than-minutes 60]
+invoiceflow worker
+"""
+
+import argparse
+import asyncio
+import sys
+from collections.abc import Sequence
+from datetime import timedelta
+
+from invoiceflow.auth.users import UserExistsError, create_user
+from invoiceflow.db.models import Role
+from invoiceflow.db.session import create_engine, create_sessionmaker
+from invoiceflow.documents.orphans import DEFAULT_GRACE, cleanup_orphans
+from invoiceflow.settings import DatabaseSettings, StorageSettings, get_settings
+from invoiceflow.storage.base import StorageError
+from invoiceflow.storage.s3 import S3Storage
+from invoiceflow.worker.main import run_worker
+
+
+class _DatabaseAndStorageSettings(DatabaseSettings, StorageSettings):
+    pass
+
+
+async def _create_user(email: str, role: Role, tenant: str) -> int:
+    settings = DatabaseSettings()  # pyright: ignore[reportCallIssue]  # reads DATABASE_URL
+    engine = create_engine(settings)
+    try:
+        async with create_sessionmaker(engine)() as session:
+            user, key = await create_user(session, email=email, role=role, tenant_name=tenant)
+            await session.commit()
+    finally:
+        await engine.dispose()
+    print(f"created {user.role} {user.email} in tenant {tenant.strip()}")
+    print("API key (shown once; store it now, it cannot be shown again):")
+    print(key.key)
+    return 0
+
+
+async def _cleanup_orphans(grace: timedelta, *, dry_run: bool) -> int:
+    settings = _DatabaseAndStorageSettings()  # pyright: ignore[reportCallIssue]  # from env
+    engine = create_engine(settings)
+    storage = S3Storage.from_settings(settings)
+    try:
+        report = await cleanup_orphans(
+            create_sessionmaker(engine), storage, grace=grace, dry_run=dry_run
+        )
+    finally:
+        storage.close()
+        await engine.dispose()
+    verb = "would delete" if dry_run else "deleted"
+    for key in report.orphans:
+        print(f"{verb} {key}")
+    print(f"checked {report.checked} objects; {verb} {len(report.orphans)} orphans")
+    return 0
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="invoiceflow", description="InvoiceFlow AI admin commands."
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    create = commands.add_parser("create-user", help="create a user and print an API key")
+    create.add_argument("--email", required=True)
+    create.add_argument("--role", required=True, choices=[role.value for role in Role])
+    create.add_argument("--tenant", required=True, help="tenant name; created if new")
+
+    cleanup = commands.add_parser(
+        "cleanup-orphans", help="delete stored files that no document points to"
+    )
+    cleanup.add_argument(
+        "--older-than-minutes",
+        type=int,
+        default=int(DEFAULT_GRACE.total_seconds() // 60),
+        help="only files at least this old, so uploads in progress are left alone",
+    )
+    cleanup.add_argument("--dry-run", action="store_true", help="list, do not delete")
+
+    commands.add_parser("worker", help="process queued documents until SIGTERM")
+
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "create-user":
+            return asyncio.run(_create_user(args.email, Role(args.role), args.tenant))
+        if args.command == "cleanup-orphans":
+            if args.older_than_minutes < 1:
+                parser.error("--older-than-minutes must be at least 1")
+            grace = timedelta(minutes=args.older_than_minutes)
+            return asyncio.run(_cleanup_orphans(grace, dry_run=args.dry_run))
+        if args.command == "worker":
+            asyncio.run(run_worker(get_settings()))
+            return 0
+    except StorageError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    except (UserExistsError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    parser.error(f"unknown command {args.command}")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

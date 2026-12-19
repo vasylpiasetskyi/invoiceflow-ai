@@ -46,14 +46,14 @@ Scope change: the hosted model run moved from M2 to M8. Hosted runs cost money a
 
 ## M3. API, storage, queue, worker, Postman
 
-- [ ] Users and tenants tables; `invoiceflow create-user` CLI prints an API key; Bearer auth on the API; roles `admin` and `viewer`
-- [ ] Storage adapter (S3 API; MinIO locally), random keys, presigned download URLs
-- [ ] `POST /documents` (multipart): size, page and type guards; idempotency by file hash per tenant; S3 object, then document row + job in one DB transaction; orphan objects cleaned up
-- [ ] `GET /documents` (filters, pagination), `GET /documents/{id}` (fields, checks, status), `GET /documents/{id}/file`, export as JSON and CSV
-- [ ] Worker with `FOR UPDATE SKIP LOCKED`, visibility timeout, retries with backoff, dead-letter status after N attempts, graceful shutdown
-- [ ] Tenant-scoped repository layer and isolation tests (list, by ID, download)
-- [ ] `postman/InvoiceFlow.postman_collection.json` + `postman/local.postman_environment.json` (base URL, API key variable), with test scripts on key requests; runnable in CI with Newman against Compose
-- [ ] ADR 0001: Postgres queue instead of Kafka
+- [x] Users and tenants tables; `invoiceflow create-user` CLI prints an API key; Bearer auth on the API; roles `admin` and `viewer`
+- [x] Storage adapter (S3 API; MinIO locally), random keys, presigned download URLs
+- [x] `POST /documents` (multipart): size, page and type guards; idempotency by file hash per tenant; S3 object, then document row + job in one DB transaction; orphan objects cleaned up
+- [x] `GET /documents` (filters, pagination), `GET /documents/{id}` (fields, checks, status), `GET /documents/{id}/file`, export as JSON and CSV
+- [x] Worker with `FOR UPDATE SKIP LOCKED`, visibility timeout, retries with backoff, dead-letter status after N attempts, graceful shutdown
+- [x] Tenant-scoped repository layer and isolation tests (list, by ID, download)
+- [x] `postman/InvoiceFlow.postman_collection.json` + `postman/local.postman_environment.json` (base URL, API key variable), with test scripts on key requests; runnable in CI with Newman against Compose
+- [x] ADR 0001: Postgres queue instead of Kafka
 
 Done when: the full upload, process, inspect flow works from Postman against `docker compose up` with local Qwen, and integration tests prove no double processing, retry then DLQ, idempotent re-upload, and tenant isolation.
 

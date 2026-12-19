@@ -5,9 +5,9 @@ such as migrations, bucket setup and eval runs work with only the variables they
 """
 
 from functools import lru_cache
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BeforeValidator, Field, SecretStr, field_validator
+from pydantic import BeforeValidator, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # env_ignore_empty: `LLM_API_KEY=` in .env means "not set", not an empty secret.
@@ -45,8 +45,14 @@ class StorageSettings(BaseSettings):
     s3_access_key: SecretStr
     s3_secret_key: SecretStr
     s3_region: str = "us-east-1"
+    # Where browsers and Postman reach storage, if not at S3_ENDPOINT_URL (inside Docker the
+    # app uses http://minio:9000, which the host cannot resolve). Used only to sign
+    # download URLs. Empty means S3_ENDPOINT_URL.
+    s3_public_endpoint_url: str | None = None
 
-    _strip_endpoint = field_validator("s3_endpoint_url")(_strip_trailing_slash)
+    _strip_endpoint = field_validator("s3_endpoint_url", "s3_public_endpoint_url")(
+        _strip_trailing_slash
+    )
 
 
 class LLMSettings(BaseSettings):
@@ -81,6 +87,34 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
 
     # Max time for each /ready probe (DB, storage, LLM), in seconds.
     readiness_timeout_seconds: float = Field(default=2.0, gt=0, le=30)
+
+    # Upload guards. Bigger or longer PDFs are refused before they reach storage.
+    max_upload_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
+    max_upload_pages: int = Field(default=10, gt=0)
+
+    # How long a download link works, and the most documents one export may hold.
+    download_url_seconds: int = Field(default=300, gt=0, le=3600)
+    export_max_documents: int = Field(default=10_000, gt=0)
+
+    # Queue: a job that keeps failing with errors worth a retry goes to `dead` after this.
+    job_max_attempts: int = Field(default=5, gt=0)
+    # How long a claimed job stays locked to one worker. Another worker may take it over
+    # after that, so it must be longer than one job: two LLM calls (the answer and its retry).
+    job_visibility_seconds: float = Field(default=600.0, gt=0)
+    # Retry delay: base * 2^(attempt - 1), at most the max, with jitter (50-100% of it).
+    job_retry_base_seconds: float = Field(default=10.0, ge=0)
+    job_retry_max_seconds: float = Field(default=600.0, ge=0)
+    # How long an idle worker waits before it looks at the queue again.
+    worker_poll_seconds: float = Field(default=1.0, gt=0)
+
+    @model_validator(mode="after")
+    def _visibility_covers_one_job(self) -> Self:
+        if self.job_visibility_seconds <= 2 * self.llm_timeout_seconds:
+            raise ValueError(
+                "JOB_VISIBILITY_SECONDS must be longer than two LLM calls "
+                f"(2 x LLM_TIMEOUT_SECONDS = {2 * self.llm_timeout_seconds:g})"
+            )
+        return self
 
 
 @lru_cache

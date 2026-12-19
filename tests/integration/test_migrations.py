@@ -10,6 +10,7 @@ from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
 from sqlalchemy import Engine, create_engine, inspect, text
 
+from invoiceflow.db import models  # noqa: F401  # registers the tables
 from invoiceflow.db.base import Base
 
 
@@ -38,7 +39,7 @@ def test_upgrade_to_head_then_downgrade_to_base(
     head = ScriptDirectory.from_config(alembic_config).get_current_head()
 
     command.upgrade(alembic_config, "head")
-    assert current_revision(sync_engine) == head == "0001"
+    assert current_revision(sync_engine) == head == "0002"
 
     command.downgrade(alembic_config, "base")
     assert current_revision(sync_engine) is None
@@ -55,9 +56,24 @@ def test_migrations_match_the_models(alembic_config: Config, sync_engine: Engine
 
 
 def test_first_migration_creates_no_tables(alembic_config: Config, sync_engine: Engine) -> None:
-    command.upgrade(alembic_config, "head")
+    command.upgrade(alembic_config, "0001")
 
     tables = set(inspect(sync_engine).get_table_names())
     assert tables == {"alembic_version"}
     with sync_engine.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM alembic_version")).scalar_one() == 1
+
+
+def test_head_creates_the_m3_tables(alembic_config: Config, sync_engine: Engine) -> None:
+    command.upgrade(alembic_config, "head")
+
+    tables = set(inspect(sync_engine).get_table_names())
+    assert tables == {
+        "alembic_version",
+        "tenants",
+        "users",
+        "api_keys",
+        "documents",
+        "extractions",
+        "jobs",
+    }
