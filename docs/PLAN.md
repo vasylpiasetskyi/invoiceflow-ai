@@ -77,6 +77,8 @@ Done when: checks are unit tested and their recall on injected problems is in a 
 
 Done when: review works end to end from Postman and routing metrics are reported.
 
+Scope note: the routing rule "low agreement across a cheap re-check" from `CLAUDE.md` is not built in M5. It needs a second LLM call per document and its own measurement; it is one of the options for the measured improvement attempt in M8.
+
 ## M6. Web app
 
 - [ ] Session login for users from the CLI; CSRF; login rate limit
