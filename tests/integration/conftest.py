@@ -116,7 +116,17 @@ def alembic_config(database_url: str) -> Config:
     return config
 
 
-TABLES = ("jobs", "extractions", "documents", "api_keys", "users", "tenants")
+TABLES = (
+    "jobs",
+    "extractions",
+    "documents",
+    "api_keys",
+    "users",
+    "purchase_order_lines",
+    "purchase_orders",
+    "suppliers",
+    "tenants",
+)
 
 
 @pytest.fixture

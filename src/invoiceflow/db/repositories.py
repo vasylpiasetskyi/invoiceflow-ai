@@ -10,11 +10,20 @@ from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
-from sqlalchemy import Select, select, tuple_, update
+from sqlalchemy import Select, delete, select, tuple_, update
 from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from invoiceflow.db.models import Document, DocumentStatus, Extraction, Job, JobKind
+from invoiceflow.db.models import (
+    Document,
+    DocumentStatus,
+    Extraction,
+    Job,
+    JobKind,
+    PurchaseOrder,
+    PurchaseOrderLine,
+    Supplier,
+)
 
 
 @dataclass(frozen=True)
@@ -144,3 +153,63 @@ class DocumentRepository:
             )
         )
         return set(found)
+
+
+class MasterDataRepository:
+    """The tenant's vendor master: suppliers and purchase orders with their lines."""
+
+    def __init__(self, session: AsyncSession, tenant_id: uuid.UUID) -> None:
+        self._session = session
+        self.tenant_id = tenant_id
+
+    async def suppliers(self) -> list[Supplier]:
+        """Every supplier of the tenant. A vendor master is small enough to load whole."""
+        return list(
+            await self._session.scalars(
+                select(Supplier).where(Supplier.tenant_id == self.tenant_id).order_by(Supplier.code)
+            )
+        )
+
+    async def purchase_orders(self) -> list[PurchaseOrder]:
+        return list(
+            await self._session.scalars(
+                select(PurchaseOrder)
+                .where(PurchaseOrder.tenant_id == self.tenant_id)
+                .order_by(PurchaseOrder.po_number)
+            )
+        )
+
+    async def purchase_order(self, po_number: str) -> PurchaseOrder | None:
+        return await self._session.scalar(
+            select(PurchaseOrder).where(
+                PurchaseOrder.tenant_id == self.tenant_id, PurchaseOrder.po_number == po_number
+            )
+        )
+
+    async def lines(self, purchase_order_id: uuid.UUID) -> list[PurchaseOrderLine]:
+        return list(
+            await self._session.scalars(
+                select(PurchaseOrderLine)
+                .where(
+                    PurchaseOrderLine.tenant_id == self.tenant_id,
+                    PurchaseOrderLine.purchase_order_id == purchase_order_id,
+                )
+                .order_by(PurchaseOrderLine.line_no)
+            )
+        )
+
+    def add(self, row: Supplier | PurchaseOrder | PurchaseOrderLine) -> None:
+        """Add a new row of this tenant. The caller flushes or commits."""
+        if row.tenant_id != self.tenant_id:
+            raise ValueError("row belongs to another tenant")
+        self._session.add(row)
+
+    async def delete_lines(self, purchase_order_id: uuid.UUID) -> None:
+        await self._session.execute(
+            delete(PurchaseOrderLine)
+            .where(
+                PurchaseOrderLine.tenant_id == self.tenant_id,
+                PurchaseOrderLine.purchase_order_id == purchase_order_id,
+            )
+            .execution_options(synchronize_session=False)
+        )

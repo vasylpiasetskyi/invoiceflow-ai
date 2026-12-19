@@ -39,7 +39,7 @@ def test_upgrade_to_head_then_downgrade_to_base(
     head = ScriptDirectory.from_config(alembic_config).get_current_head()
 
     command.upgrade(alembic_config, "head")
-    assert current_revision(sync_engine) == head == "0002"
+    assert current_revision(sync_engine) == head == "0003"
 
     command.downgrade(alembic_config, "base")
     assert current_revision(sync_engine) is None
@@ -64,7 +64,7 @@ def test_first_migration_creates_no_tables(alembic_config: Config, sync_engine: 
         assert conn.execute(text("SELECT count(*) FROM alembic_version")).scalar_one() == 1
 
 
-def test_head_creates_the_m3_tables(alembic_config: Config, sync_engine: Engine) -> None:
+def test_head_creates_every_table(alembic_config: Config, sync_engine: Engine) -> None:
     command.upgrade(alembic_config, "head")
 
     tables = set(inspect(sync_engine).get_table_names())
@@ -76,4 +76,7 @@ def test_head_creates_the_m3_tables(alembic_config: Config, sync_engine: Engine)
         "documents",
         "extractions",
         "jobs",
+        "suppliers",
+        "purchase_orders",
+        "purchase_order_lines",
     }

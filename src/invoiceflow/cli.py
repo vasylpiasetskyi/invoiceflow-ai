@@ -3,6 +3,7 @@
 invoiceflow create-user --email admin@example.com --role admin --tenant demo
 invoiceflow cleanup-orphans [--dry-run] [--older-than-minutes 60]
 invoiceflow worker
+invoiceflow import-master-data --tenant demo --suppliers suppliers.json --purchase-orders pos.json
 """
 
 import argparse
@@ -10,11 +11,18 @@ import asyncio
 import sys
 from collections.abc import Sequence
 from datetime import timedelta
+from pathlib import Path
 
 from invoiceflow.auth.users import UserExistsError, create_user
 from invoiceflow.db.models import Role
 from invoiceflow.db.session import create_engine, create_sessionmaker
 from invoiceflow.documents.orphans import DEFAULT_GRACE, cleanup_orphans
+from invoiceflow.masterdata.importer import (
+    MasterDataError,
+    import_master_data,
+    read_master_data,
+    tenant_id_by_name,
+)
 from invoiceflow.settings import DatabaseSettings, StorageSettings, get_settings
 from invoiceflow.storage.base import StorageError
 from invoiceflow.storage.s3 import S3Storage
@@ -58,6 +66,25 @@ async def _cleanup_orphans(grace: timedelta, *, dry_run: bool) -> int:
     return 0
 
 
+async def _import_master_data(tenant: str, suppliers: Path, purchase_orders: Path) -> int:
+    data = read_master_data(suppliers, purchase_orders)
+    settings = DatabaseSettings()  # pyright: ignore[reportCallIssue]  # reads DATABASE_URL
+    engine = create_engine(settings)
+    try:
+        async with create_sessionmaker(engine)() as session:
+            tenant_id = await tenant_id_by_name(session, tenant)
+            report = await import_master_data(session, tenant_id, data)
+            await session.commit()
+    finally:
+        await engine.dispose()
+    print(
+        f"tenant {tenant.strip()}: suppliers {report.suppliers_created} created, "
+        f"{report.suppliers_updated} updated; purchase orders "
+        f"{report.purchase_orders_created} created, {report.purchase_orders_updated} updated"
+    )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="invoiceflow", description="InvoiceFlow AI admin commands."
@@ -82,6 +109,15 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     commands.add_parser("worker", help="process queued documents until SIGTERM")
 
+    master = commands.add_parser(
+        "import-master-data", help="create or update a tenant's suppliers and purchase orders"
+    )
+    master.add_argument("--tenant", required=True, help="an existing tenant name")
+    master.add_argument("--suppliers", required=True, type=Path, help="suppliers JSON file")
+    master.add_argument(
+        "--purchase-orders", required=True, type=Path, help="purchase orders JSON file"
+    )
+
     args = parser.parse_args(argv)
     try:
         if args.command == "create-user":
@@ -91,13 +127,20 @@ def main(argv: Sequence[str] | None = None) -> int:
                 parser.error("--older-than-minutes must be at least 1")
             grace = timedelta(minutes=args.older_than_minutes)
             return asyncio.run(_cleanup_orphans(grace, dry_run=args.dry_run))
+        if args.command == "import-master-data":
+            return asyncio.run(
+                _import_master_data(args.tenant, args.suppliers, args.purchase_orders)
+            )
         if args.command == "worker":
             asyncio.run(run_worker(get_settings()))
             return 0
     except StorageError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    except (UserExistsError, ValueError) as error:
+    except OSError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    except (UserExistsError, MasterDataError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     parser.error(f"unknown command {args.command}")
