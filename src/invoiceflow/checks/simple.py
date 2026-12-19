@@ -29,12 +29,26 @@ def check_required_fields(invoice: Invoice, context: CheckContext) -> CheckResul
     return CheckResult.from_findings(CheckName.REQUIRED_FIELDS, missing)
 
 
+# Decimals of a currency's smallest unit (ISO 4217), where it is not 2.
+_MINOR_UNITS: dict[str, int] = {
+    "JPY": 0,
+    "KRW": 0,
+    "ISK": 0,
+    "BHD": 3,
+    "JOD": 3,
+    "KWD": 3,
+    "OMR": 3,
+    "TND": 3,
+}
+
+
 def check_arithmetic(invoice: Invoice, context: CheckContext) -> CheckResult:
     """Lines: quantity x unit price = amount; lines sum to the subtotal; subtotal + tax
-    = total. Each comparison runs only when its values are present; missing values are
-    the required-fields check's business."""
+    = total; no amount has more decimals than its currency has (unit prices may).
+    Each comparison runs only when its values are present; missing values are the
+    required-fields check's business."""
     tolerance = context.settings.amount_tolerance
-    findings: list[str] = []
+    findings = _precision_findings(invoice)
     compared = 0
 
     for number_, line in enumerate(invoice.line_items, start=1):
@@ -66,7 +80,7 @@ def check_arithmetic(invoice: Invoice, context: CheckContext) -> CheckResult:
                 f"tax {money(invoice.tax)} = {money(expected_total)}"
             )
 
-    if compared == 0:
+    if compared == 0 and not findings:
         return CheckResult.skipped(CheckName.ARITHMETIC, "no amounts to compare")
     return CheckResult.from_findings(CheckName.ARITHMETIC, findings)
 
@@ -96,6 +110,26 @@ def check_date_sanity(invoice: Invoice, context: CheckContext) -> CheckResult:
                 f"the longest accepted term is {settings.max_payment_term_days} days"
             )
     return CheckResult.from_findings(CheckName.DATE_SANITY, findings)
+
+
+def _precision_findings(invoice: Invoice) -> list[str]:
+    """An amount with too many decimals is a misread (222.075 for 222.07), even when
+    the sums still agree."""
+    places = _MINOR_UNITS.get(invoice.currency or "", 2)
+    amounts = [
+        *(
+            (f"line {index} amount", line.amount)
+            for index, line in enumerate(invoice.line_items, 1)
+        ),
+        ("subtotal", invoice.subtotal),
+        ("tax", invoice.tax),
+        ("total", invoice.total),
+    ]
+    return [
+        f"{label} {number(amount)} has more than {places} decimals"
+        for label, amount in amounts
+        if amount is not None and amount != amount.quantize(Decimal(1).scaleb(-places))
+    ]
 
 
 def _differ(a: Decimal, b: Decimal, tolerance: Decimal) -> bool:

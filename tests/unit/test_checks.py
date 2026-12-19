@@ -1,6 +1,7 @@
 """Business checks: required fields, arithmetic, dates, PO match and duplicates."""
 
 import json
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -162,7 +163,7 @@ def test_arithmetic_errors_are_explained(changes: dict[str, Any], expected: list
     assert reasons(result) == expected
 
 
-@pytest.mark.parametrize("off_by", ["0.01", "-0.01", "0.005"])
+@pytest.mark.parametrize("off_by", ["0.01", "-0.01"])
 def test_a_cent_of_rounding_passes(off_by: str) -> None:
     total = Decimal("268.63") + Decimal(off_by)
     assert check_arithmetic(invoice(total=total), CONTEXT).outcome is Outcome.PASSED
@@ -206,6 +207,42 @@ def test_missing_amounts_are_left_out_of_the_comparison() -> None:
     assert reasons(check_arithmetic(partial, CONTEXT)) == [
         "total 300.00 is not subtotal 223.86 + tax 44.77 = 268.63"
     ]
+
+
+def test_an_amount_with_too_many_decimals_fails() -> None:
+    # Misread as 44.775 and 268.635: the sums still agree within a cent.
+    misread = invoice(tax=Decimal("44.775"), total=Decimal("268.635"))
+    assert reasons(check_arithmetic(misread, CONTEXT)) == [
+        "tax 44.775 has more than 2 decimals",
+        "total 268.635 has more than 2 decimals",
+    ]
+
+
+def test_trailing_zeros_and_precise_unit_prices_pass() -> None:
+    precise = invoice(
+        line_items=[line("2", "99.9300", "199.8600"), line("1.5", "16.004", "24.00")],
+        subtotal=Decimal("223.860"),
+    )
+    assert check_arithmetic(precise, CONTEXT).outcome is Outcome.PASSED
+
+
+def test_decimals_follow_the_currency() -> None:
+    yen = invoice(
+        currency="JPY",
+        line_items=[line("2", "1000", "2000")],
+        subtotal=Decimal(2000),
+        tax=Decimal("200.5"),
+        total=Decimal("2200.5"),
+    )
+    assert reasons(check_arithmetic(yen, CONTEXT)) == [
+        "tax 200.5 has more than 0 decimals",
+        "total 2200.5 has more than 0 decimals",
+    ]
+
+
+def test_too_many_decimals_fails_even_with_nothing_to_compare() -> None:
+    bare = invoice(line_items=[], subtotal=None, tax=None, total=Decimal("10.001"))
+    assert reasons(check_arithmetic(bare, CONTEXT)) == ["total 10.001 has more than 2 decimals"]
 
 
 def test_nothing_to_compare_is_skipped() -> None:
@@ -371,10 +408,33 @@ def test_an_unknown_supplier_fails() -> None:
     ]
 
 
-def test_the_supplier_is_found_by_name_when_the_tax_id_is_wrong() -> None:
-    # A model may read the buyer's tax ID as the supplier's.
+def test_a_tax_id_other_than_the_vendor_masters_fails() -> None:
+    # A model may read the buyer's tax ID as the supplier's; the name still finds the
+    # supplier, so only the tax ID is reported.
     misread = invoice(supplier_tax_id="GB418229057", supplier_name="QUELLMARK LOGISTICS LTD.")
-    assert check_po_match(misread, CONTEXT).outcome is Outcome.PASSED
+    assert reasons(check_po_match(misread, CONTEXT)) == [
+        "supplier tax ID GB418229057 is not the vendor master's GB068124158"
+    ]
+
+
+def test_a_labelled_tax_id_fails() -> None:
+    # The prompt asks for the ID without its label; "VAT GB..." is a different ID.
+    assert po_findings(supplier_tax_id="VAT GB068124158") == [
+        "supplier tax ID VAT GB068124158 is not the vendor master's GB068124158"
+    ]
+
+
+@pytest.mark.parametrize("written", ["GB 068 124 158", "gb068124158", "GB-068-124-158"])
+def test_a_tax_id_written_differently_passes(written: str) -> None:
+    result = check_po_match(invoice(supplier_tax_id=written), CONTEXT)
+    assert result.outcome is Outcome.PASSED
+
+
+def test_no_tax_id_on_the_invoice_or_in_the_vendor_master_is_not_compared() -> None:
+    assert check_po_match(invoice(supplier_tax_id=None), CONTEXT).outcome is Outcome.PASSED
+    untaxed = replace(QUELLMARK, tax_id=None)
+    context = CheckContext(today=TODAY, vendor=VendorMaster([untaxed], [PO]))
+    assert check_po_match(invoice(), context).outcome is Outcome.PASSED
 
 
 def test_another_currency_fails() -> None:

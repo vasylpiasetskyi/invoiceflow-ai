@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from invoiceflow.checks.base import CheckContext, CheckName, CheckResult, money, number
 from invoiceflow.checks.vendor import PurchaseOrderInfo, PurchaseOrderLineInfo, invoice_keys
-from invoiceflow.extraction.normalize import normalize_name
+from invoiceflow.extraction.normalize import normalize_id, normalize_name
 from invoiceflow.extraction.schema import Invoice
 
 _HUNDRED = Decimal(100)
@@ -14,7 +14,9 @@ _HUNDRED = Decimal(100)
 def check_po_match(invoice: Invoice, context: CheckContext) -> CheckResult:
     """The PO exists, belongs to the invoice's supplier, has the same currency, lists
     every invoice line, and is not exceeded beyond the tolerances. Lower quantities
-    (a partial delivery) and lower prices pass."""
+    (a partial delivery) and lower prices pass. The supplier's tax ID, when the invoice
+    has one, is the one in the vendor master: a model may read the buyer's tax ID,
+    printed on the same page, as the supplier's."""
     if invoice.po_number is None:
         return CheckResult.skipped(CheckName.PO_MATCH, "no PO number")
     order = context.vendor.purchase_order(invoice.po_number)
@@ -31,10 +33,21 @@ def check_po_match(invoice: Invoice, context: CheckContext) -> CheckResult:
         owner = context.vendor.supplier(order.supplier_code)
         owner_name = owner.name if owner else order.supplier_code
         findings.append(f"PO {order.po_number} belongs to {owner_name}, not to {supplier.name}")
+    if supplier is not None:
+        findings += _tax_id_findings(invoice, supplier.tax_id)
     if invoice.currency is not None and invoice.currency != order.currency:
         findings.append(f"currency {invoice.currency} differs from the PO's {order.currency}")
     findings += _line_findings(invoice, order, context)
     return CheckResult.from_findings(CheckName.PO_MATCH, findings)
+
+
+def _tax_id_findings(invoice: Invoice, known: str | None) -> list[str]:
+    """A missing tax ID is the required-fields check's business."""
+    if invoice.supplier_tax_id is None or known is None:
+        return []
+    if normalize_id(invoice.supplier_tax_id) == normalize_id(known):
+        return []
+    return [f"supplier tax ID {invoice.supplier_tax_id} is not the vendor master's {known}"]
 
 
 def _line_findings(invoice: Invoice, order: PurchaseOrderInfo, context: CheckContext) -> list[str]:
