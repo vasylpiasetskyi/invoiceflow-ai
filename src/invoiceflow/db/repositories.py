@@ -5,14 +5,16 @@ tenant data without `tenant_id` cannot be written by accident. Code outside this
 does not query tenant-owned tables directly.
 """
 
+import hashlib
 import uuid
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
-from sqlalchemy import Select, delete, select, tuple_, update
+from sqlalchemy import Select, delete, func, select, tuple_, update
 from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from invoiceflow.db.models import (
     Document,
@@ -24,6 +26,7 @@ from invoiceflow.db.models import (
     PurchaseOrderLine,
     Supplier,
 )
+from invoiceflow.extraction.normalize import normalize_id
 
 
 @dataclass(frozen=True)
@@ -143,6 +146,46 @@ class DocumentRepository:
             raise ValueError("extraction belongs to another tenant")
         self._session.add(extraction)
 
+    async def lock_supplier(self, supplier_key: str) -> None:
+        """Serialize the duplicate check per tenant and supplier, until the transaction ends.
+
+        Without it, two workers saving an invoice and its duplicate at the same time
+        would each miss the other. A transaction-level advisory lock is released on
+        commit or rollback; it locks no rows.
+        """
+        digest = hashlib.sha256(f"{self.tenant_id}:{supplier_key}".encode()).digest()
+        lock_id = int.from_bytes(digest[:8], "big", signed=True)
+        await self._session.execute(select(func.pg_advisory_xact_lock(lock_id)))
+
+    async def invoices_of_supplier(
+        self, supplier_key: str, *, exclude: uuid.UUID
+    ) -> list[tuple[Document, Extraction]]:
+        """Other documents with a successful extraction of this supplier (the newest one
+        per document). Uses the (tenant_id, supplier_key) index."""
+        latest = (
+            select(Extraction)
+            .where(
+                Extraction.tenant_id == self.tenant_id,
+                Extraction.supplier_key == supplier_key,
+                Extraction.invoice.is_not(None),
+                Extraction.document_id != exclude,
+            )
+            .ext(distinct_on(Extraction.document_id))
+            .order_by(Extraction.document_id, Extraction.created_at.desc(), Extraction.id.desc())
+            .subquery()
+        )
+        found = aliased(Extraction, latest)
+        rows = await self._session.execute(
+            select(Document, found)
+            .join(
+                found,
+                (found.document_id == Document.id) & (found.tenant_id == Document.tenant_id),
+            )
+            .where(Document.tenant_id == self.tenant_id)
+            .order_by(Document.created_at, Document.id)
+        )
+        return [(document, extraction) for document, extraction in rows]
+
     async def known_storage_keys(self, keys: Collection[str]) -> set[str]:
         """Which of `keys` belong to one of this tenant's documents."""
         if not keys:
@@ -180,9 +223,13 @@ class MasterDataRepository:
         )
 
     async def purchase_order(self, po_number: str) -> PurchaseOrder | None:
+        """The PO with this number, written any way `normalize_id` ignores."""
+        po_key = normalize_id(po_number)
+        if po_key is None:
+            return None
         return await self._session.scalar(
             select(PurchaseOrder).where(
-                PurchaseOrder.tenant_id == self.tenant_id, PurchaseOrder.po_number == po_number
+                PurchaseOrder.tenant_id == self.tenant_id, PurchaseOrder.po_key == po_key
             )
         )
 

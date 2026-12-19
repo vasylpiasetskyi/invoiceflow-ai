@@ -19,11 +19,13 @@ from starlette.datastructures import UploadFile
 from invoiceflow.api.auth import AdminUser, CurrentUser
 from invoiceflow.api.deps import AppSettings, SessionDep, StorageDep
 from invoiceflow.api.pagination import InvalidCursorError, decode_cursor, encode_cursor
+from invoiceflow.checks import CheckName, CheckReport
 from invoiceflow.db.models import Document, DocumentStatus, Extraction, Job
 from invoiceflow.db.repositories import DocumentFilter, DocumentRepository, Position
 from invoiceflow.documents.export import (
     TooManyToExportError,
     collect_rows,
+    stored_checks,
     stored_invoice,
     to_csv,
 )
@@ -137,7 +139,9 @@ class JobOut(BaseModel):
 class DocumentDetail(DocumentOut):
     extraction: ExtractionOut | None  # the latest processing run, if any
     job: JobOut | None
-    checks: None = None  # business checks arrive in a later milestone
+    # Business check results of the latest extraction; null while there is none, or
+    # when extraction failed.
+    checks: CheckReport | None
 
 
 class DownloadOut(BaseModel):
@@ -151,6 +155,7 @@ class ExportItem(BaseModel):
     original_filename: str
     created_at: datetime
     invoice: Invoice | None
+    failed_checks: list[CheckName] | None  # null when there are no check results
 
 
 _EXPORT_JSON = TypeAdapter(list[ExportItem])
@@ -335,6 +340,7 @@ async def export_documents(
             original_filename=row.document.original_filename,
             created_at=row.document.created_at,
             invoice=row.invoice,
+            failed_checks=row.checks.failed() if row.checks else None,
         )
         for row in rows
     ]
@@ -365,6 +371,7 @@ def _detail(document: Document, extraction: Extraction | None, job: Job | None) 
         **base.model_dump(),
         extraction=ExtractionOut.of(extraction) if extraction else None,
         job=JobOut.model_validate(job) if job else None,
+        checks=stored_checks(extraction),
     )
 
 

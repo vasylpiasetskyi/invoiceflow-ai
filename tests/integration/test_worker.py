@@ -3,7 +3,6 @@
 import asyncio
 import signal
 import uuid
-from collections.abc import Sequence
 from datetime import datetime, timedelta
 
 import pytest
@@ -11,17 +10,23 @@ from sqlalchemy import func, select
 from sqlalchemy import text as text_sql
 
 from invoiceflow.db.models import Document, DocumentStatus, Extraction, Job, JobStatus
-from invoiceflow.documents.upload import UploadLimits, upload_document
-from invoiceflow.llm.base import JsonSchema, LLMResponse, LLMUnavailableError, Message, Provider
-from invoiceflow.llm.fake import FakeProvider, reply
+from invoiceflow.llm.base import LLMUnavailableError, Provider
+from invoiceflow.llm.fake import FakeProvider
 from invoiceflow.prompts import load_prompt
 from invoiceflow.storage.memory import MemoryStorage
 from invoiceflow.worker.main import install_stop_handlers, remove_stop_handlers
 from invoiceflow.worker.queue import claim_job
 from invoiceflow.worker.worker import Worker, WorkerConfig
 from tests.answers import text
-from tests.integration.helpers import Sessions, TestUser, new_user
-from tests.pdfs import make_pdf, make_text_pdf
+from tests.integration.helpers import (
+    AnswerProvider,
+    GatedProvider,
+    Sessions,
+    TestUser,
+    new_user,
+    queue_document,
+)
+from tests.pdfs import make_pdf
 
 pytestmark = pytest.mark.anyio
 
@@ -35,52 +40,6 @@ EXPIRED_AT_ONCE = WorkerConfig(
 )
 
 
-class AnswerProvider:
-    """Answers every call with a valid invoice, after a short pause."""
-
-    model = "fake-model"
-
-    def __init__(self, delay: float = 0.0) -> None:
-        self.delay = delay
-        self.calls = 0
-
-    async def complete(
-        self,
-        messages: Sequence[Message],
-        *,
-        json_schema: JsonSchema | None = None,
-        schema_name: str = "output",
-    ) -> LLMResponse:
-        self.calls += 1
-        await asyncio.sleep(self.delay)
-        return reply(text())
-
-    async def aclose(self) -> None:
-        pass
-
-
-class GatedProvider(AnswerProvider):
-    """Holds its answer until the test releases it."""
-
-    def __init__(self, invoice_number: str = "1612") -> None:
-        super().__init__()
-        self.invoice_number = invoice_number
-        self.started = asyncio.Event()
-        self.release = asyncio.Event()
-
-    async def complete(
-        self,
-        messages: Sequence[Message],
-        *,
-        json_schema: JsonSchema | None = None,
-        schema_name: str = "output",
-    ) -> LLMResponse:
-        self.calls += 1
-        self.started.set()
-        await self.release.wait()
-        return reply(text(invoice_number=self.invoice_number))
-
-
 @pytest.fixture
 async def user(sessionmaker: Sessions) -> TestUser:
     return await new_user(sessionmaker, "admin@example.com")
@@ -89,29 +48,6 @@ async def user(sessionmaker: Sessions) -> TestUser:
 @pytest.fixture
 def storage() -> MemoryStorage:
     return MemoryStorage()
-
-
-async def queue_document(
-    sessions: Sessions,
-    storage: MemoryStorage,
-    user: TestUser,
-    *,
-    title: str = "1612",
-    data: bytes | None = None,
-    max_attempts: int = 5,
-) -> uuid.UUID:
-    pdf = data if data is not None else make_text_pdf(["INVOICE", f"Invoice number: {title}"])
-    async with sessions() as session:
-        result = await upload_document(
-            session,
-            storage,
-            tenant_id=user.tenant_id,
-            user_id=user.user_id,
-            data=pdf,
-            filename="invoice.pdf",
-            limits=UploadLimits(max_bytes=5_000_000, max_pages=10, job_max_attempts=max_attempts),
-        )
-    return result.document.id
 
 
 def make_worker(

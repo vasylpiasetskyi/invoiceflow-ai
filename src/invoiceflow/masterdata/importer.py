@@ -2,12 +2,12 @@
 
 The format is the synthetic dataset's (`suppliers.json`, `purchase_orders.json`).
 The import is idempotent: a supplier is updated by its code, a purchase order by its
-number (its lines are replaced). A purchase order whose supplier code is not in the
+normalized number (its lines are replaced). A purchase order whose supplier code is not in the
 tenant's vendor master is refused, and then nothing is written.
 """
 
 import uuid
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from invoiceflow.db.models import PurchaseOrder, PurchaseOrderLine, Supplier, Tenant
 from invoiceflow.db.repositories import MasterDataRepository
+from invoiceflow.extraction.normalize import normalize_id
 
 # Extra keys (such as a supplier's address) are allowed and ignored.
 _CONFIG = ConfigDict(extra="ignore", frozen=True, populate_by_name=True)
@@ -105,7 +106,7 @@ async def import_master_data(
 ) -> ImportReport:
     """Create or update the tenant's suppliers and purchase orders. The caller commits."""
     _refuse_repeats("supplier code", [s.code for s in data.suppliers])
-    _refuse_repeats("PO number", [po.po_number for po in data.purchase_orders])
+    _refuse_repeated_po_numbers([po.po_number for po in data.purchase_orders])
     repo = MasterDataRepository(session, tenant_id)
 
     suppliers = {supplier.code: supplier for supplier in await repo.suppliers()}
@@ -128,17 +129,19 @@ async def import_master_data(
     if unknown:
         raise MasterDataError(f"purchase orders name unknown supplier codes: {', '.join(unknown)}")
 
-    orders = {po.po_number: po for po in await repo.purchase_orders()}
+    orders = {po.po_key: po for po in await repo.purchase_orders()}
     orders_created = orders_updated = 0
     for wanted in data.purchase_orders:
-        order = orders.get(wanted.po_number)
+        po_key = _po_key(wanted.po_number)
+        order = orders.get(po_key)
         if order is None:
-            order = PurchaseOrder(tenant_id=tenant_id, po_number=wanted.po_number)
+            order = PurchaseOrder(tenant_id=tenant_id, po_key=po_key)
             repo.add(order)
             orders_created += 1
         else:
             await repo.delete_lines(order.id)
             orders_updated += 1
+        order.po_number = wanted.po_number
         order.supplier_id = suppliers[wanted.supplier_code].id
         order.order_date = wanted.order_date
         order.currency = wanted.currency
@@ -156,6 +159,23 @@ async def import_master_data(
             )
     await session.flush()
     return ImportReport(suppliers_created, suppliers_updated, orders_created, orders_updated)
+
+
+def _po_key(po_number: str) -> str:
+    key = normalize_id(po_number)
+    if key is None:
+        raise MasterDataError(f"PO number {po_number!r} has no letters or digits")
+    return key
+
+
+def _refuse_repeated_po_numbers(numbers: list[str]) -> None:
+    """Numbers that normalize alike (`PO-1`, `po 1`) are the same PO."""
+    by_key: dict[str, list[str]] = defaultdict(list)
+    for po_number in numbers:
+        by_key[_po_key(po_number)].append(po_number)
+    repeated = [" = ".join(same) for same in by_key.values() if len(same) > 1]
+    if repeated:
+        raise MasterDataError(f"PO number listed more than once: {', '.join(repeated)}")
 
 
 def _refuse_repeats(what: str, values: list[str]) -> None:

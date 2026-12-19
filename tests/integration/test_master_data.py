@@ -174,7 +174,8 @@ async def test_a_purchase_order_of_an_unknown_supplier_writes_nothing(
     ("suppliers", "orders", "message"),
     [
         ([supplier(), supplier()], [], "supplier code listed more than once: sup-01"),
-        ([supplier()], [order(), order()], "PO number listed more than once: PO-1"),
+        ([supplier()], [order(), order()], "PO number listed more than once: PO-1 = PO-1"),
+        ([supplier()], [order(), order("po 1")], "PO number listed more than once: PO-1 = po 1"),
     ],
 )
 async def test_repeated_codes_in_the_files_are_refused(
@@ -224,6 +225,7 @@ async def test_the_database_refuses_a_purchase_order_of_another_tenants_supplier
             PurchaseOrder(
                 tenant_id=other,
                 po_number="PO-X",
+                po_key="POX",
                 supplier_id=acme_supplier.id,
                 order_date=acme_supplier.created_at.date(),
                 currency="GBP",
