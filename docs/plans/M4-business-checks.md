@@ -62,7 +62,7 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 
 ## Verification before calling M4 done
 
-- [ ] ruff, mypy, pytest green; CI green on the branch, including Newman; no test calls a real LLM.
+- [x] ruff, mypy, pytest green; CI green on the branch, including Newman; no test calls a real LLM.
 - [x] Every check unit tested on passing and failing cases.
 - [x] Integration tests prove: results stored with the extraction, duplicates flagged under concurrency, no cross-tenant master data.
 - [x] Report with check precision and recall per problem kind, on truth and per local model, committed in `evals/reports/`.
