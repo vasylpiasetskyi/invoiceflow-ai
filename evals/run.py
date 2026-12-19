@@ -2,13 +2,14 @@
 
     uv run python -m evals.run --dataset v1 \\
         --predictions evals/runs/v1-qwen3.5-4b.jsonl evals/runs/v1-qwen3.5-9b.jsonl \\
-        --notes findings.md
+        --notes findings.md --checks
 
 A predictions file is JSON Lines, one `evals.predictions.Prediction` per line. The files
 may hold several models and prompt versions; each pair is scored separately and the
 report shows them side by side, with an error analysis per model. Run details that
 `evals.extract` wrote next to a file (`<name>.meta.json`) go into the report. Findings
-written by a person (`--notes`, markdown) go in their own section.
+written by a person (`--notes`, markdown) go in their own section. With `--checks`, the
+business checks run on the extracted invoices (no LLM calls) and the report scores them.
 """
 
 import argparse
@@ -22,6 +23,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from evals.analyze import DEFAULT_WORST, analyze
+from evals.check_scoring import (
+    GROUND_TRUTH,
+    REFERENCE_DATES,
+    ChecksSetup,
+    apply_checks,
+    dataset_vendor,
+    ground_truth_run,
+)
 from evals.dataset.build import DATASETS, REPO
 from evals.dataset.manifest import load_manifest
 from evals.dataset.models import DocumentTruth
@@ -34,7 +43,15 @@ from evals.loading import (
 )
 from evals.metrics import score_model
 from evals.predictions import Prediction
-from evals.report import PredictionsFile, ReportHeader, Run, render_markdown, report_to_dict
+from evals.report import (
+    ChecksSection,
+    PredictionsFile,
+    ReportHeader,
+    Run,
+    render_markdown,
+    report_to_dict,
+)
+from invoiceflow.checks import CHECKS_VERSION, CheckContext, CheckSettings
 
 __all__ = [
     "PredictionsError",
@@ -122,11 +139,15 @@ def write_report(
     datasets: Path = DATASETS,
     git_commit: str | None = None,
     today: str | None = None,
+    checks: bool = False,
 ) -> tuple[Path, Path]:
     """Score and write `<name>.md` and `<name>.json`. Never overwrites a report."""
     dataset_dir = datasets / dataset
     truths = load_truths(dataset_dir)
     predictions = load_prediction_files(predictions_paths, {truth.doc_id for truth in truths})
+    checks_section: ChecksSection | None = None
+    if checks:
+        predictions, checks_section = _run_checks(dataset, dataset_dir, truths, predictions)
     runs = score_runs(truths, predictions)
 
     files = [describe_file(path) for path in predictions_paths]
@@ -149,10 +170,40 @@ def write_report(
     out_dir.mkdir(parents=True, exist_ok=True)
     analyses = analyze(truths, predictions)
     markdown_path.write_text(
-        render_markdown(header, runs, analyses=analyses, notes=notes, worst=worst)
+        render_markdown(
+            header, runs, analyses=analyses, notes=notes, worst=worst, checks=checks_section
+        )
     )
-    json_path.write_text(json.dumps(report_to_dict(header, runs), indent=2) + "\n")
+    json_path.write_text(json.dumps(report_to_dict(header, runs, checks_section), indent=2) + "\n")
     return markdown_path, json_path
+
+
+def _run_checks(
+    dataset: str,
+    dataset_dir: Path,
+    truths: list[DocumentTruth],
+    predictions: list[Prediction],
+) -> tuple[list[Prediction], ChecksSection]:
+    """Fill each prediction's `problems` from the business checks, and check the truth."""
+    if dataset not in REFERENCE_DATES:
+        raise PredictionsError(f"no reference date for the checks on dataset {dataset}")
+    setup = ChecksSetup(CHECKS_VERSION, REFERENCE_DATES[dataset], CheckSettings())
+    context = CheckContext(
+        today=setup.reference_date, settings=setup.settings, vendor=dataset_vendor(dataset_dir)
+    )
+    checked = [ground_truth_run(truths, context), *apply_checks(truths, predictions, context)]
+    truth_run, model_runs = checked[0], checked[1:]
+    section = ChecksSection(
+        setup=setup,
+        ground_truth=Run(
+            model=GROUND_TRUTH,
+            prompt_version=CHECKS_VERSION,
+            metrics=score_model(truths, {p.doc_id: p for p in truth_run.predictions}),
+        ),
+        date_alarms={run.label: run.date_alarms for run in checked},
+        flags={run.label: run.flags for run in checked},
+    )
+    return [p for run in model_runs for p in run.predictions], section
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -170,6 +221,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--worst", type=int, default=DEFAULT_WORST, help="documents listed per model"
     )
+    parser.add_argument(
+        "--checks",
+        action="store_true",
+        help="run the business checks on the extracted invoices and score them",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -182,6 +238,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             name=args.name,
             notes=notes,
             worst=args.worst,
+            checks=args.checks,
         )
     except (PredictionsError, FileExistsError, FileNotFoundError) as error:
         parser.exit(2, f"error: {error}\n")

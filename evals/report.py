@@ -7,11 +7,13 @@ from typing import Any
 
 from evals.analyze import DEFAULT_WORST, ModelAnalysis
 from evals.analyze import render_markdown as render_analysis
+from evals.check_scoring import ChecksSetup, Flag
 from evals.dataset.models import ProblemKind
 from evals.metrics import SCORING_RULES, LineItemScore, ModelMetrics, Ratio
 
 # 2: several predictions files, each with its run details.
-REPORT_FORMAT_VERSION = 2
+# 3: business checks: setup, a ground-truth run, and every miss and false alarm.
+REPORT_FORMAT_VERSION = 3
 
 
 @dataclass(frozen=True)
@@ -43,6 +45,16 @@ class ReportHeader:
     documents: int
     predictions: list[PredictionsFile] = field(default_factory=list)
     hardware: str | None = None
+
+
+@dataclass(frozen=True)
+class ChecksSection:
+    """The business checks, when the report ran them (`evals.run --checks`)."""
+
+    setup: ChecksSetup
+    ground_truth: Run  # the same checks on the printed values
+    date_alarms: dict[str, int]  # by run label, ground truth included
+    flags: dict[str, list[Flag]]  # misses and false alarms, by run label
 
 
 # JSON -----------------------------------------------------------------------------------
@@ -112,9 +124,27 @@ def metrics_to_dict(metrics: ModelMetrics) -> dict[str, Any]:
     }
 
 
-def report_to_dict(header: ReportHeader, runs: list[Run]) -> dict[str, Any]:
+def checks_to_dict(checks: ChecksSection) -> dict[str, Any]:
+    return {
+        "setup": checks.setup.to_dict(),
+        "ground_truth": metrics_to_dict(checks.ground_truth.metrics)["checks"],
+        "date_sanity_false_alarms": checks.date_alarms,
+        "flags": {
+            label: [
+                {"doc_id": f.doc_id, "kind": f.kind, "problem": f.problem, "detail": f.detail}
+                for f in flags
+            ]
+            for label, flags in checks.flags.items()
+        },
+    }
+
+
+def report_to_dict(
+    header: ReportHeader, runs: list[Run], checks: ChecksSection | None = None
+) -> dict[str, Any]:
     return {
         "report_format_version": REPORT_FORMAT_VERSION,
+        "business_checks": checks_to_dict(checks) if checks else None,
         "date": header.date,
         "git_commit": header.git_commit,
         "dataset": {
@@ -236,6 +266,7 @@ def render_markdown(
     analyses: Sequence[ModelAnalysis] = (),
     notes: str | None = None,
     worst: int = DEFAULT_WORST,
+    checks: ChecksSection | None = None,
 ) -> str:
     columns = ["Metric", *(run.label for run in runs)]
 
@@ -334,7 +365,9 @@ def render_markdown(
         "## Checks",
         "",
     ]
-    if all(run.metrics.checks is None for run in runs):
+    if checks is not None:
+        out += _checks_section(checks, runs)
+    elif all(run.metrics.checks is None for run in runs):
         out.append("Not available: these predictions have no check results.")
     else:
         check_rows = [
@@ -368,6 +401,58 @@ def render_markdown(
         "",
     ]
     return "\n".join(out)
+
+
+def _checks_section(checks: ChecksSection, runs: list[Run]) -> list[str]:
+    setup = checks.setup
+    settings = setup.settings
+    all_runs = [checks.ground_truth, *runs]
+    out = [
+        f"Checks `{setup.version}` run on each run's extracted invoices, in document order "
+        "(each document sees the earlier ones, as after uploads in that order), with the "
+        "dataset's vendor master and purchase orders. A failed check counts as flagging "
+        "the problem it is meant to catch: `required_fields` -> `missing_field`, "
+        "`arithmetic` -> `wrong_total`, `po_match` -> `po_mismatch`, `duplicate` -> "
+        "`duplicate`.",
+        "",
+        f"- Reference date for the date checks: {setup.reference_date}",
+        f"- Tolerances: amounts {settings.amount_tolerance}; PO quantity "
+        f"{settings.po_quantity_tolerance_percent}%, PO unit price "
+        f"{settings.po_price_tolerance_percent}%; near duplicates within "
+        f"{settings.duplicate_window_days} days; invoices at most "
+        f"{settings.max_invoice_age_days} days old, payment terms at most "
+        f"{settings.max_payment_term_days} days",
+        "- The *ground truth* column runs the same checks on the printed values: it "
+        "measures the check logic alone. The model columns add the effect of extraction "
+        "errors.",
+        "",
+    ]
+    rows = [
+        [f"{kind.value} {measure}", *(_check(run.metrics, kind, measure) for run in all_runs)]
+        for kind in ProblemKind
+        for measure in ("precision", "recall")
+    ]
+    rows.append(
+        [
+            "date_sanity flags (all false alarms: none injected)",
+            *(str(checks.date_alarms.get(_checks_label(checks, run), 0)) for run in all_runs),
+        ]
+    )
+    out += _table(["Metric", "ground truth", *(run.label for run in runs)], rows)
+    out += ["", "### Misses and false alarms", ""]
+    for run in all_runs:
+        label = _checks_label(checks, run)
+        flags = checks.flags.get(label, [])
+        out += [f"**{label}**: {len(flags) or 'none'}", ""]
+        out += [f"- `{flag.doc_id}` {flag.kind}, {flag.problem}: {flag.detail}" for flag in flags]
+        if flags:
+            out.append("")
+    return out
+
+
+def _checks_label(checks: ChecksSection, run: Run) -> str:
+    """The key of a run in `checks.flags` and `checks.date_alarms`."""
+    return checks.ground_truth.model if run is checks.ground_truth else run.label
 
 
 def _check(metrics: ModelMetrics, kind: ProblemKind, measure: str) -> str:
