@@ -14,7 +14,7 @@ M4 adds business checks after extraction: arithmetic, required fields, date sani
    - `required_fields`: supplier name, supplier tax ID, invoice number, invoice date, due date, currency, PO number and total must be present. In this demo every invoice needs a PO, as many accounts payable teams require.
    - `arithmetic`: each line's quantity x unit price equals its amount, the lines sum to the subtotal, and subtotal + tax equals the total, each within a rounding tolerance (`CHECK_AMOUNT_TOLERANCE`, default 0.01). No amount has more decimals than its currency (2, or the ISO 4217 minor unit): an amount like 222.075 is a misread even when the sums agree. Unit prices may have more.
    - `date_sanity`: the invoice date is not after the reference date, is not older than a limit, and the due date is not before the invoice date and not more than a limit after it. Limits come from config.
-   - `po_match`: the PO exists for this tenant; its supplier is the invoice's supplier (matched in the vendor master by tax ID, then by normalized name); the invoice's supplier tax ID, if present, is the vendor master's (a model may read the buyer's tax ID as the supplier's); the currency is the same; every invoice line matches a PO line by normalized description; billed quantity and unit price are not above the PO by more than their tolerances (`PO_QUANTITY_TOLERANCE_PERCENT`, `PO_PRICE_TOLERANCE_PERCENT`). Lower quantities (partial delivery) and lower prices pass. Billing one PO across several invoices is not tracked.
+   - `po_match`: the PO exists for this tenant; its supplier is the invoice's supplier (matched in the vendor master by tax ID, then by normalized name); the invoice's supplier tax ID, if present, is the vendor master's (a model may read the buyer's tax ID as the supplier's); the currency is the same; every invoice line matches a PO line by normalized description; billed quantity and unit price are not above the PO by more than their tolerances (`PO_QUANTITY_TOLERANCE_PERCENT`, `PO_PRICE_TOLERANCE_PERCENT`). Lower quantities (partial delivery) and lower prices pass. Billing one PO across several invoices is not tracked. There is no separate total rule: every line must be on the PO within the tolerances, and `arithmetic` makes the subtotal the sum of the lines, so the invoice cannot exceed the PO by more than the line tolerances allow.
    - `duplicate`: another document of the tenant has the same supplier and the same normalized invoice number (exact duplicate), or the same supplier, the same total and an invoice date within `DUPLICATE_DATE_WINDOW_DAYS` (near duplicate). The reason names the other document. Only the later of a pair is flagged.
 4. **Master data in the database.** New tenant-owned tables `suppliers`, `purchase_orders` and `purchase_order_lines`, with the same composite foreign keys as M3. They are loaded with `invoiceflow import-master-data --tenant ... --suppliers FILE --purchase-orders FILE`, in the dataset's JSON format. A supplier has a `code`, the tenant's own vendor number, which purchase orders refer to. The import is idempotent: it updates by supplier code and PO number. There are no master data endpoints in M4.
 5. **Storage of results.** The results go into a JSONB `checks` column on `extractions`, next to the invoice they were computed from, validated with Pydantic on the way in and out. A re-run makes a new extraction with its own checks. For the duplicate lookup, `extractions` also gets indexed columns `supplier_key`, `invoice_number_key`, `total` and `invoice_date` (normalized), so the check does not scan JSON. Purchase orders get a normalized `po_key`, so the worker loads only the PO an invoice names, however it is written.
@@ -63,10 +63,10 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 ## Verification before calling M4 done
 
 - [ ] ruff, mypy, pytest green; CI green on the branch, including Newman; no test calls a real LLM.
-- [ ] Every check unit tested on passing and failing cases.
-- [ ] Integration tests prove: results stored with the extraction, duplicates flagged under concurrency, no cross-tenant master data.
-- [ ] Report with check precision and recall per problem kind, on truth and per local model, committed in `evals/reports/`.
-- [ ] Checks visible in the API and Postman.
+- [x] Every check unit tested on passing and failing cases.
+- [x] Integration tests prove: results stored with the extraction, duplicates flagged under concurrency, no cross-tenant master data.
+- [x] Report with check precision and recall per problem kind, on truth and per local model, committed in `evals/reports/`.
+- [x] Checks visible in the API and Postman.
 
 ## Open questions
 

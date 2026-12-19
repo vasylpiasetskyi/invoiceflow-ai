@@ -36,10 +36,6 @@ class PurchaseOrderInfo:
     currency: str
     lines: tuple[PurchaseOrderLineInfo, ...]
 
-    @property
-    def total(self) -> Decimal:
-        return sum((line.quantity * line.unit_price for line in self.lines), Decimal(0))
-
 
 class VendorMaster:
     """A tenant's suppliers and purchase orders, indexed for the checks."""
