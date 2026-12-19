@@ -1,5 +1,6 @@
-"""Business checks that need only the invoice: required fields, arithmetic, dates."""
+"""Business checks: required fields, arithmetic, dates, PO match and duplicates."""
 
+import json
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -15,15 +16,37 @@ from invoiceflow.checks import (
     CheckReport,
     CheckResult,
     CheckSettings,
+    KnownInvoice,
     Outcome,
+    PurchaseOrderInfo,
+    PurchaseOrderLineInfo,
+    SupplierInfo,
+    VendorMaster,
+    invoice_keys,
     run_checks,
 )
 from invoiceflow.checks.base import money
+from invoiceflow.checks.matching import check_duplicate, check_po_match
 from invoiceflow.checks.simple import check_arithmetic, check_date_sanity, check_required_fields
 from invoiceflow.extraction.schema import Invoice, LineItem
 
 TODAY = date(2026, 12, 19)
-CONTEXT = CheckContext(today=TODAY)
+QUELLMARK = SupplierInfo("sup-03", "Quellmark Logistics Ltd", "GB068124158", "GBP")
+MARROWGATE = SupplierInfo("sup-01", "Marrowgate Office Supplies Ltd", "GB706690743", "GBP")
+PO = PurchaseOrderInfo(
+    po_number="PO-2026-07041",
+    supplier_code="sup-03",
+    currency="GBP",
+    lines=(
+        PurchaseOrderLineInfo("Pallet transport", Decimal(2), Decimal("99.93")),
+        PurchaseOrderLineInfo("Handling fee", Decimal("1.5"), Decimal("16.00")),
+    ),
+)
+OTHER_PO = PurchaseOrderInfo(
+    "PO-2026-07099", "sup-01", "GBP", (PurchaseOrderLineInfo("Paper", Decimal(1), Decimal(5)),)
+)
+VENDOR = VendorMaster([QUELLMARK, MARROWGATE], [PO, OTHER_PO])
+CONTEXT = CheckContext(today=TODAY, vendor=VENDOR)
 DATASET = Path(__file__).resolve().parents[2] / "evals" / "dataset" / "v1" / "documents"
 
 
@@ -49,7 +72,10 @@ def invoice(**changes: Any) -> Invoice:
         "subtotal": Decimal("223.86"),
         "tax": Decimal("44.77"),
         "total": Decimal("268.63"),
-        "line_items": [line("2", "99.93", "199.86"), line("1.5", "16.00", "24.00")],
+        "line_items": [
+            line("2", "99.93", "199.86", "Pallet transport"),
+            line("1.5", "16.00", "24.00", "Handling fee"),
+        ],
     }
     values.update(changes)
     return Invoice(**values)
@@ -70,6 +96,8 @@ def test_a_clean_invoice_passes_every_check() -> None:
         CheckName.REQUIRED_FIELDS,
         CheckName.ARITHMETIC,
         CheckName.DATE_SANITY,
+        CheckName.PO_MATCH,
+        CheckName.DUPLICATE,
     ]
     assert all(result.outcome is Outcome.PASSED for result in report.results)
     assert report.failed() == []
@@ -147,7 +175,9 @@ def test_more_than_the_tolerance_fails(off_by: str) -> None:
 
 
 def test_the_tolerance_comes_from_the_settings() -> None:
-    loose = CheckContext(today=TODAY, settings=CheckSettings(amount_tolerance=Decimal("0.50")))
+    loose = CheckContext(
+        today=TODAY, vendor=VENDOR, settings=CheckSettings(amount_tolerance=Decimal("0.50"))
+    )
     off = invoice(total=Decimal("269.00"))
 
     assert check_arithmetic(off, CONTEXT).outcome is Outcome.FAILED
@@ -260,16 +290,217 @@ def dataset() -> list[DocumentTruth]:
     ]
 
 
+def dataset_vendor() -> VendorMaster:
+    root = DATASET.parent
+    suppliers = json.loads((root / "suppliers.json").read_text())
+    orders = json.loads((root / "purchase_orders.json").read_text())
+    return VendorMaster(
+        [SupplierInfo(s["supplier_id"], s["name"], s["tax_id"], s["currency"]) for s in suppliers],
+        [
+            PurchaseOrderInfo(
+                po["po_number"],
+                po["supplier_id"],
+                po["currency"],
+                tuple(
+                    PurchaseOrderLineInfo(
+                        line["description"], Decimal(line["quantity"]), Decimal(line["unit_price"])
+                    )
+                    for line in po["lines"]
+                ),
+            )
+            for po in orders
+        ],
+    )
+
+
 def test_on_the_dataset_truth_each_check_flags_exactly_its_injected_problem() -> None:
-    """On the printed values, these checks have no false alarms and miss nothing."""
+    """On the printed values, the checks have no false alarms and miss nothing.
+
+    Documents run in order, each seeing the ones before it, as uploads would."""
     expected = {
         CheckName.REQUIRED_FIELDS: ProblemKind.MISSING_FIELD,
         CheckName.ARITHMETIC: ProblemKind.WRONG_TOTAL,
+        CheckName.PO_MATCH: ProblemKind.PO_MISMATCH,
+        CheckName.DUPLICATE: ProblemKind.DUPLICATE,
     }
-    context = CheckContext(today=date(2026, 12, 31))
+    vendor = dataset_vendor()
+    seen: list[KnownInvoice] = []
     for document in dataset():
+        context = CheckContext(today=date(2026, 12, 31), vendor=vendor, earlier=tuple(seen))
         failed = set(run_checks(document.invoice, context).failed())
         injected = {problem.kind for problem in document.problems}
         for name, kind in expected.items():
             assert (name in failed) == (kind in injected), (document.doc_id, name)
         assert CheckName.DATE_SANITY not in failed, document.doc_id
+        keys = invoice_keys(document.invoice, vendor)
+        seen.append(KnownInvoice(document.doc_id, document.doc_id, keys))
+
+
+# PO match ----------------------------------------------------------------------------
+
+
+def po_findings(**changes: Any) -> list[str]:
+    result = check_po_match(invoice(**changes), CONTEXT)
+    assert result.outcome is Outcome.FAILED
+    return reasons(result)
+
+
+def test_a_po_number_written_differently_still_matches() -> None:
+    result = check_po_match(invoice(po_number="po 2026 07041"), CONTEXT)
+    assert result.outcome is Outcome.PASSED
+
+
+def test_no_po_number_is_skipped() -> None:
+    result = check_po_match(invoice(po_number=None), CONTEXT)
+    assert (result.outcome, reasons(result)) == (Outcome.SKIPPED, ["no PO number"])
+
+
+def test_an_unknown_po_fails() -> None:
+    assert po_findings(po_number="PO-1") == ["PO PO-1 is not in the purchase orders"]
+
+
+def test_a_po_of_another_supplier_fails() -> None:
+    assert po_findings(po_number="PO-2026-07099", line_items=[]) == [
+        "PO PO-2026-07099 belongs to Marrowgate Office Supplies Ltd, not to Quellmark Logistics Ltd"
+    ]
+
+
+def test_an_unknown_supplier_fails() -> None:
+    assert po_findings(supplier_name="Nobody Ltd", supplier_tax_id="XX1") == [
+        "supplier 'Nobody Ltd' is not in the vendor master"
+    ]
+
+
+def test_the_supplier_is_found_by_name_when_the_tax_id_is_wrong() -> None:
+    # A model may read the buyer's tax ID as the supplier's.
+    misread = invoice(supplier_tax_id="GB418229057", supplier_name="QUELLMARK LOGISTICS LTD.")
+    assert check_po_match(misread, CONTEXT).outcome is Outcome.PASSED
+
+
+def test_another_currency_fails() -> None:
+    assert po_findings(currency="EUR") == ["currency EUR differs from the PO's GBP"]
+
+
+def test_a_line_not_on_the_po_fails() -> None:
+    extra = [*invoice().line_items, line("1", "5.00", "5.00", "Fuel surcharge")]
+    assert po_findings(line_items=extra) == ["line 3 'Fuel surcharge' is not on PO PO-2026-07041"]
+
+
+@pytest.mark.parametrize(
+    ("billed", "expected"),
+    [
+        (line("3", "99.93", "299.79", "Pallet transport"), "line 1 quantity 3 is 50.0% above"),
+        (
+            line("2", "109.92", "219.84", "Pallet transport"),
+            "line 1 unit price 109.92 is 10.0% above",
+        ),
+    ],
+)
+def test_billing_above_the_po_fails(billed: LineItem, expected: str) -> None:
+    [finding] = po_findings(line_items=[billed, invoice().line_items[1]])
+    assert finding.startswith(expected)
+
+
+@pytest.mark.parametrize(
+    "billed",
+    [
+        line("1", "99.93", "99.93", "Pallet transport"),  # partial delivery
+        line("2", "90.00", "180.00", "Pallet transport"),  # cheaper than ordered
+        line("2", "101.92", "203.84", "pallet  TRANSPORT"),  # +1.99%, within 2%
+        line("2.1", "99.93", "209.85", "Pallet transport"),  # +5%, within 5%
+    ],
+)
+def test_billing_within_the_po_passes(billed: LineItem) -> None:
+    result = check_po_match(invoice(line_items=[billed, invoice().line_items[1]]), CONTEXT)
+    assert result.outcome is Outcome.PASSED
+
+
+def test_the_tolerances_come_from_the_settings() -> None:
+    strict = CheckContext(
+        today=TODAY,
+        vendor=VENDOR,
+        settings=CheckSettings(po_price_tolerance_percent=Decimal(0)),
+    )
+    billed = [line("2", "100.00", "200.00", "Pallet transport"), invoice().line_items[1]]
+
+    assert check_po_match(invoice(line_items=billed), CONTEXT).outcome is Outcome.PASSED
+    assert check_po_match(invoice(line_items=billed), strict).outcome is Outcome.FAILED
+
+
+# Duplicates --------------------------------------------------------------------------
+
+
+def earlier(document_id: str, **changes: Any) -> KnownInvoice:
+    return KnownInvoice(
+        document_id=document_id,
+        reference=f"{document_id}.pdf",
+        keys=invoice_keys(invoice(**changes), VENDOR),
+    )
+
+
+def with_history(*known: KnownInvoice, document_id: str = "this") -> CheckContext:
+    return CheckContext(today=TODAY, vendor=VENDOR, earlier=known, document_id=document_id)
+
+
+def test_the_same_supplier_and_number_is_a_duplicate() -> None:
+    context = with_history(earlier("first", invoice_number="a-004913"))
+
+    result = check_duplicate(invoice(), context)
+
+    assert result.outcome is Outcome.FAILED
+    assert reasons(result) == ["same supplier and invoice number A004913 as first.pdf"]
+
+
+def test_the_same_number_from_another_supplier_is_not_a_duplicate() -> None:
+    context = with_history(
+        earlier("other", supplier_name="Marrowgate Office Supplies Ltd", supplier_tax_id=None)
+    )
+    assert check_duplicate(invoice(), context).outcome is Outcome.PASSED
+
+
+def test_the_same_total_within_the_window_is_a_possible_duplicate() -> None:
+    context = with_history(earlier("first", invoice_number="B1", invoice_date=date(2026, 11, 14)))
+
+    assert reasons(check_duplicate(invoice(), context)) == [
+        "possible duplicate: same supplier and total 268.63 as first.pdf, 6 days apart"
+    ]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"invoice_number": "B1", "invoice_date": date(2026, 11, 12)},  # 8 days apart
+        {"invoice_number": "B1", "total": Decimal("268.64")},  # another total
+    ],
+)
+def test_other_invoices_of_the_same_supplier_are_not_duplicates(changes: dict[str, Any]) -> None:
+    context = with_history(earlier("first", **changes))
+    assert check_duplicate(invoice(), context).outcome is Outcome.PASSED
+
+
+def test_a_document_never_matches_itself() -> None:
+    context = with_history(earlier("this"), document_id="this")
+    assert check_duplicate(invoice(), context).outcome is Outcome.PASSED
+
+
+def test_duplicates_of_a_supplier_outside_the_vendor_master_are_found() -> None:
+    unknown = {"supplier_name": "Nobody Ltd", "supplier_tax_id": "XX 1"}
+    context = with_history(earlier("first", **unknown))
+
+    result = check_duplicate(invoice(supplier_name="NOBODY LTD", supplier_tax_id="xx1"), context)
+
+    assert result.outcome is Outcome.FAILED
+
+
+def test_no_supplier_is_skipped() -> None:
+    result = check_duplicate(invoice(supplier_name=None, supplier_tax_id=None), CONTEXT)
+    assert (result.outcome, reasons(result)) == (Outcome.SKIPPED, ["no supplier to compare"])
+
+
+def test_the_supplier_key_prefers_the_vendor_code() -> None:
+    assert invoice_keys(invoice(), VENDOR).supplier_key == "code:sup-03"
+    unknown = invoice(supplier_name="Nobody Ltd", supplier_tax_id=" xx-1 ")
+    assert invoice_keys(unknown, VENDOR).supplier_key == "tax:XX1"
+    assert invoice_keys(invoice(supplier_tax_id=None, supplier_name="Nobody, Ltd"), VENDOR) == (
+        invoice_keys(invoice(supplier_tax_id=None, supplier_name="nobody ltd"), VENDOR)
+    )

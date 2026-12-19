@@ -7,6 +7,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict
 
+from invoiceflow.checks.vendor import KnownInvoice, VendorMaster
+
 # Stored with every set of results, like the prompt id with an extraction. A change in
 # what a check flags is a new version, so stored results and reports stay comparable.
 CHECKS_VERSION = "checks-v1"
@@ -18,6 +20,8 @@ class CheckName(StrEnum):
     REQUIRED_FIELDS = "required_fields"
     ARITHMETIC = "arithmetic"
     DATE_SANITY = "date_sanity"
+    PO_MATCH = "po_match"
+    DUPLICATE = "duplicate"
 
 
 class Outcome(StrEnum):
@@ -68,6 +72,11 @@ class CheckSettings:
     max_invoice_age_days: int = 365
     # Longest accepted time between the invoice date and the due date.
     max_payment_term_days: int = 120
+    # How far billed quantities and unit prices may exceed the PO, in percent.
+    po_quantity_tolerance_percent: Decimal = Decimal(5)
+    po_price_tolerance_percent: Decimal = Decimal(2)
+    # Same supplier and total within this many days: a possible duplicate.
+    duplicate_window_days: int = 7
 
 
 @dataclass(frozen=True)
@@ -76,6 +85,11 @@ class CheckContext:
 
     today: date  # the reference date for date checks; fixed in evals
     settings: CheckSettings = field(default_factory=CheckSettings)
+    vendor: VendorMaster = field(default_factory=VendorMaster)
+    # Earlier invoices of the tenant, for the duplicate check, and this document's id,
+    # so a re-processed document never matches itself.
+    earlier: tuple[KnownInvoice, ...] = ()
+    document_id: str | None = None
 
 
 def money(value: Decimal) -> str:
