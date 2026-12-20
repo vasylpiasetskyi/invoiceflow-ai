@@ -20,6 +20,7 @@ from sqlalchemy.orm import aliased
 from invoiceflow.db.models import (
     AuditAction,
     AuditEvent,
+    Correction,
     Document,
     DocumentStatus,
     Extraction,
@@ -71,6 +72,20 @@ class DocumentRepository:
                 tuple_(Document.created_at, Document.id) < tuple_(after.created_at, after.id)
             )
         query = query.order_by(Document.created_at.desc(), Document.id.desc()).limit(limit)
+        return list(await self._session.scalars(query))
+
+    async def review_page(self, *, after: Position | None, limit: int) -> list[Document]:
+        """Documents waiting for review, oldest first (first in, first out), starting
+        after `after`. Keyset pagination, like `list_page` in the other direction."""
+        query = select(Document).where(
+            Document.tenant_id == self.tenant_id,
+            Document.status == DocumentStatus.NEEDS_REVIEW,
+        )
+        if after is not None:
+            query = query.where(
+                tuple_(Document.created_at, Document.id) > tuple_(after.created_at, after.id)
+            )
+        query = query.order_by(Document.created_at, Document.id).limit(limit)
         return list(await self._session.scalars(query))
 
     def _filtered(self, filters: DocumentFilter) -> Select[Document]:
@@ -152,11 +167,7 @@ class DocumentRepository:
         one's result. Returns the status before, or None when the document does not
         exist in this tenant or its status is not in `only_from`; then nothing changes.
         """
-        before = await self._session.scalar(
-            select(Document.status)
-            .where(Document.tenant_id == self.tenant_id, Document.id == document_id)
-            .with_for_update()
-        )
+        before = await self.lock(document_id)
         if before is None or (only_from is not None and before not in only_from):
             return None
         await self._session.execute(
@@ -168,12 +179,22 @@ class DocumentRepository:
         self.add_event(
             document_id,
             action,
-            status_before=DocumentStatus(before),
+            status_before=before,
             status_after=status,
             actor_id=actor_id,
             details=details,
         )
-        return DocumentStatus(before)
+        return before
+
+    async def lock(self, document_id: uuid.UUID) -> DocumentStatus | None:
+        """Lock the document row until the transaction ends and return its status, or
+        None when this tenant has no such document."""
+        status = await self._session.scalar(
+            select(Document.status)
+            .where(Document.tenant_id == self.tenant_id, Document.id == document_id)
+            .with_for_update()
+        )
+        return DocumentStatus(status) if status is not None else None
 
     def add_event(
         self,
@@ -197,6 +218,21 @@ class DocumentRepository:
                 details=details or {},
             )
         )
+
+    def add_correction(self, correction: Correction) -> None:
+        """Add a corrected field. The caller commits, with the review extraction."""
+        if correction.tenant_id != self.tenant_id:
+            raise ValueError("correction belongs to another tenant")
+        self._session.add(correction)
+
+    async def corrections(self, document_id: uuid.UUID) -> list[Correction]:
+        """Every field reviewers changed on the document, oldest first."""
+        found = await self._session.scalars(
+            select(Correction)
+            .where(Correction.tenant_id == self.tenant_id, Correction.document_id == document_id)
+            .order_by(Correction.created_at, Correction.field)
+        )
+        return list(found)
 
     async def events(self, document_id: uuid.UUID) -> list[AuditEvent]:
         """The document's audit trail, oldest first."""

@@ -1,4 +1,5 @@
-"""Documents: upload, list, detail, download link and export.
+"""Documents: upload, list, detail (with routing and the audit trail), download link
+and export.
 
 Every read goes through the tenant-scoped repository. Another tenant's document is a
 404, never a 403, so ids do not reveal what exists.
@@ -11,7 +12,7 @@ from decimal import Decimal
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response, status
-from pydantic import AwareDatetime, BaseModel, ConfigDict, TypeAdapter
+from pydantic import AwareDatetime, BaseModel, ConfigDict, TypeAdapter, ValidationError
 
 # request.form() gives Starlette's UploadFile (FastAPI's is a subclass of it).
 from starlette.datastructures import UploadFile
@@ -20,7 +21,14 @@ from invoiceflow.api.auth import AdminUser, CurrentUser
 from invoiceflow.api.deps import AppSettings, SessionDep, StorageDep
 from invoiceflow.api.pagination import InvalidCursorError, decode_cursor, encode_cursor
 from invoiceflow.checks import CheckName, CheckReport
-from invoiceflow.db.models import Document, DocumentStatus, Extraction, Job
+from invoiceflow.db.models import (
+    AuditEvent,
+    Document,
+    DocumentStatus,
+    Extraction,
+    ExtractionSource,
+    Job,
+)
 from invoiceflow.db.repositories import DocumentFilter, DocumentRepository, Position
 from invoiceflow.documents.export import (
     TooManyToExportError,
@@ -39,6 +47,7 @@ from invoiceflow.guards.pdf import (
     UnreadablePdfError,
     UploadRejectedError,
 )
+from invoiceflow.review import Routing
 from invoiceflow.storage.base import StorageError
 
 logger = logging.getLogger(__name__)
@@ -96,6 +105,9 @@ class DocumentPage(BaseModel):
 
 
 class ExtractionOut(BaseModel):
+    # `model`: the LLM read the PDF. `review`: a reviewer corrected the invoice; the
+    # LLM fields below are then empty.
+    source: ExtractionSource
     invoice: Invoice | None  # null when extraction failed; see `error`
     error: str | None
     problems: list[str]
@@ -111,6 +123,7 @@ class ExtractionOut(BaseModel):
     @classmethod
     def of(cls, extraction: Extraction) -> "ExtractionOut":
         return cls(
+            source=ExtractionSource(extraction.source),
             invoice=stored_invoice(extraction),
             error=extraction.error,
             problems=extraction.problems,
@@ -136,12 +149,26 @@ class JobOut(BaseModel):
     updated_at: datetime
 
 
+class AuditEventOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    action: str
+    status_before: DocumentStatus | None  # null for the upload
+    status_after: DocumentStatus
+    actor_id: uuid.UUID | None  # the user; null for the worker
+    details: dict[str, Any]
+    created_at: datetime
+
+
 class DocumentDetail(DocumentOut):
-    extraction: ExtractionOut | None  # the latest processing run, if any
+    extraction: ExtractionOut | None  # the latest processing run or correction, if any
     job: JobOut | None
     # Business check results of the latest extraction; null while there is none, or
     # when extraction failed.
     checks: CheckReport | None
+    # Why the document was auto-approved or sent to review, from the latest extraction.
+    routing: Routing | None
+    audit: list[AuditEventOut]  # every change to the document, oldest first
 
 
 class DownloadOut(BaseModel):
@@ -355,24 +382,47 @@ async def export_documents(
 async def get_document(
     document_id: uuid.UUID, principal: CurrentUser, session: SessionDep
 ) -> DocumentDetail:
-    """One document with its latest extraction and its job."""
-    documents = DocumentRepository(session, principal.tenant_id)
+    """One document with its latest extraction, its job, routing and audit trail."""
+    detail = await load_detail(DocumentRepository(session, principal.tenant_id), document_id)
+    if detail is None:
+        raise _not_found()
+    return detail
+
+
+async def load_detail(
+    documents: DocumentRepository, document_id: uuid.UUID
+) -> DocumentDetail | None:
     document = await documents.get(document_id)
     if document is None:
-        raise _not_found()
+        return None
     extraction = (await documents.latest_extractions([document.id])).get(document.id)
     job = (await documents.latest_jobs([document.id])).get(document.id)
-    return _detail(document, extraction, job)
+    events = await documents.events(document.id)
+    return _detail(document, extraction, job, events)
 
 
-def _detail(document: Document, extraction: Extraction | None, job: Job | None) -> DocumentDetail:
+def _detail(
+    document: Document, extraction: Extraction | None, job: Job | None, events: list[AuditEvent]
+) -> DocumentDetail:
     base = DocumentOut.model_validate(document)
     return DocumentDetail(
         **base.model_dump(),
         extraction=ExtractionOut.of(extraction) if extraction else None,
         job=JobOut.model_validate(job) if job else None,
         checks=stored_checks(extraction),
+        routing=stored_routing(extraction),
+        audit=[AuditEventOut.model_validate(event) for event in events],
     )
+
+
+def stored_routing(extraction: Extraction | None) -> Routing | None:
+    """The routing stored with an extraction, or None (none yet, or it no longer parses)."""
+    if extraction is None or extraction.routing is None:
+        return None
+    try:
+        return Routing.model_validate(extraction.routing)
+    except ValidationError:
+        return None
 
 
 @router.get("/{document_id}/file", responses={404: {"description": "No such document"}})

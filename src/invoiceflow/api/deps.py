@@ -1,5 +1,6 @@
 """FastAPI dependencies for app-wide services set up in the lifespan."""
 
+from datetime import UTC, date, datetime
 from typing import Annotated
 
 from fastapi import Depends, Request
@@ -20,6 +21,12 @@ def get_storage(request: Request) -> Storage:
     return storage
 
 
+def get_today() -> date:
+    """The reference date for date checks: today in UTC. Tests override it."""
+    return datetime.now(UTC).date()
+
+
 AppSettings = Annotated[Settings, Depends(get_app_settings)]
 StorageDep = Annotated[Storage, Depends(get_storage)]
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
+Today = Annotated[date, Depends(get_today)]

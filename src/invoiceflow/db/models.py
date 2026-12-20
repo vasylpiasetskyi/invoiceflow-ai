@@ -1,5 +1,5 @@
 """ORM models: tenants, users, API keys, documents, extractions, the job queue, the
-vendor master (suppliers and purchase orders) and the audit log.
+vendor master (suppliers and purchase orders), the audit log and review corrections.
 
 Every tenant-owned table has `tenant_id`. Rows that point at another tenant-owned row
 use a composite foreign key `(tenant_id, <id>)`, so the database itself refuses, for
@@ -342,4 +342,32 @@ class AuditEvent(Base):
     status_before: Mapped[str | None] = mapped_column(String(20))  # None: a new document
     status_after: Mapped[str] = mapped_column(String(20))
     details: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
+
+
+class Correction(Base):
+    """One field a reviewer changed. The corrected invoice itself is the review
+    extraction this row points to; these rows keep what changed, by whom, from what."""
+
+    __tablename__ = "corrections"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["tenant_id", "document_id"],
+            ["documents.tenant_id", "documents.id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(["tenant_id", "actor_id"], ["users.tenant_id", "users.id"]),
+        Index("ix_corrections_document_id_created_at", "document_id", "created_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    document_id: Mapped[uuid.UUID] = mapped_column()
+    extraction_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("extractions.id", ondelete="CASCADE"), index=True
+    )
+    actor_id: Mapped[uuid.UUID] = mapped_column()
+    field: Mapped[str] = mapped_column(String(50))  # an `Invoice` field name
+    old_value: Mapped[Any] = mapped_column(JSONB, nullable=True)  # as JSON; null if empty
+    new_value: Mapped[Any] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
