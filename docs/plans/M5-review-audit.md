@@ -56,10 +56,10 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 ## Verification before calling M5 done
 
 - [ ] ruff, mypy, pytest green; CI green on the branch, including Newman; no test calls a real LLM.
-- [ ] Every routing rule unit tested alone and in combination.
-- [ ] Integration tests prove: routing stored with its reasons, review actions only by admins and only from `needs_review`, concurrent approvals safe, corrections stored and re-checked, one audit event per change, no cross-tenant access to any review endpoint.
-- [ ] Report with the share auto-approved and the share of wrong extractions caught, per local model and on the ground truth, committed in `evals/reports/`.
-- [ ] Review end to end from Postman.
+- [x] Every routing rule unit tested alone and in combination.
+- [x] Integration tests prove: routing stored with its reasons, review actions only by admins and only from `needs_review`, concurrent approvals safe, corrections stored and re-checked, one audit event per change, no cross-tenant access to any review endpoint.
+- [x] Report with the share auto-approved and the share of wrong extractions caught, per local model and on the ground truth, committed in `evals/reports/`.
+- [x] Review end to end from Postman.
 
 ## Open questions
 
