@@ -1,0 +1,134 @@
+/* Source for static/app.css. Build with scripts/build-css.sh; commit the result. */
+@import "tailwindcss";
+@source "../templates";
+
+/* The theme is a class on <html>, set by static/theme.js before the first paint. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("/static/fonts/public-sans-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Ledger paper: a cool grey-green page, white sheets, green ink for actions. Every text
+   colour meets WCAG AA (4.5:1) on paper, sheet and its own wash, in both themes. */
+:root {
+  color-scheme: light;
+  --paper: #f3f5f1;
+  --sheet: #ffffff;
+  --ink: #17211c;
+  --muted: #56635c;
+  --rule: #d2dad4;
+  --ledger: #1c5a45;
+  --on-ledger: #ffffff;
+  --ok: #1f6b45;
+  --ok-wash: #e2f0e7;
+  --warn: #8f5306;
+  --warn-wash: #faebd3;
+  --bad: #b02a1f;
+  --bad-wash: #fae3e0;
+  --idle: #5a6660;
+  --idle-wash: #e7ebe8;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #0f1714;
+  --sheet: #16211d;
+  --ink: #e3eae6;
+  --muted: #9ba9a2;
+  --rule: #2a3832;
+  --ledger: #7dcba9;
+  --on-ledger: #0c1813;
+  --ok: #7fd3a2;
+  --ok-wash: #16301f;
+  --warn: #f0b45c;
+  --warn-wash: #36270f;
+  --bad: #f49a90;
+  --bad-wash: #3a1c19;
+  --idle: #a3afa9;
+  --idle-wash: #222d29;
+}
+
+@theme inline {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-ledger: var(--ledger);
+  --color-on-ledger: var(--on-ledger);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --color-warn: var(--warn);
+  --color-warn-wash: var(--warn-wash);
+  --color-bad: var(--bad);
+  --color-bad-wash: var(--bad-wash);
+  --color-idle: var(--idle);
+  --color-idle-wash: var(--idle-wash);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-feature-settings: "kern";
+  }
+  :focus-visible {
+    outline: 2px solid var(--ledger);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--ledger);
+    color: var(--on-ledger);
+  }
+}
+
+@layer components {
+  /* A reviewer's rubber stamp: the one loud element. Status on a document, never decoration. */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.3em 0.75em 0.35em;
+    border: 4px double currentColor;
+    border-radius: 0.4rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    transform: rotate(-5deg);
+    opacity: 0.92;
+  }
+  .stamp-press {
+    animation: stamp-press 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 500ms both;
+  }
+  @keyframes stamp-press {
+    from {
+      transform: rotate(-11deg) scale(1.6);
+      opacity: 0;
+    }
+    to {
+      transform: rotate(-5deg) scale(1);
+      opacity: 0.92;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stamp-press {
+      animation: none;
+    }
+  }
+
+  /* A dotted leader between a label and its figure, as on a ledger page. */
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    margin: 0 0.5rem 0.3em;
+    border-bottom: 2px dotted var(--rule);
+  }
+}

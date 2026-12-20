@@ -30,3 +30,7 @@ htmlcov/
 .DS_Store
 
 temp/
+
+# Downloaded tools (Tailwind CLI) and browser test output
+.cache/
+.playwright-mcp/
