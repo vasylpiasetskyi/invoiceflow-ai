@@ -77,7 +77,7 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 
 ## Verification before calling M6 done
 
-- [ ] ruff, mypy, pytest green; CI green on the branch, including Newman and the CSS check; no test calls a real LLM.
+- [x] ruff, mypy, pytest green; CI green on the branch, including Newman and the CSS check; no test calls a real LLM.
 - [x] Integration tests prove: sessions, CSRF and the login rate limit work as described; a viewer cannot upload or review; no page shows or acts on another tenant's documents.
 - [x] `seed-demo --reset` restores the demo, with the recorded extractions and the routes described in decision 7.
 - [x] Landing page to a sample invoice's fields and checks in under a minute, checked in a browser: two clicks ("View demo", then an invoice).
