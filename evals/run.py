@@ -9,7 +9,8 @@ may hold several models and prompt versions; each pair is scored separately and 
 report shows them side by side, with an error analysis per model. Run details that
 `evals.extract` wrote next to a file (`<name>.meta.json`) go into the report. Findings
 written by a person (`--notes`, markdown) go in their own section. With `--checks`, the
-business checks run on the extracted invoices (no LLM calls) and the report scores them.
+business checks run on the extracted invoices (no LLM calls) and the report scores them;
+`--routing` also routes each document by the review rules and scores the routing.
 """
 
 import argparse
@@ -47,11 +48,13 @@ from evals.report import (
     ChecksSection,
     PredictionsFile,
     ReportHeader,
+    RoutingSection,
     Run,
     render_markdown,
     report_to_dict,
 )
 from invoiceflow.checks import CHECKS_VERSION, CheckContext, CheckSettings
+from invoiceflow.review import ROUTING_VERSION
 
 __all__ = [
     "PredictionsError",
@@ -140,14 +143,17 @@ def write_report(
     git_commit: str | None = None,
     today: str | None = None,
     checks: bool = False,
+    routing: bool = False,
 ) -> tuple[Path, Path]:
     """Score and write `<name>.md` and `<name>.json`. Never overwrites a report."""
     dataset_dir = datasets / dataset
     truths = load_truths(dataset_dir)
     predictions = load_prediction_files(predictions_paths, {truth.doc_id for truth in truths})
     checks_section: ChecksSection | None = None
-    if checks:
-        predictions, checks_section = _run_checks(dataset, dataset_dir, truths, predictions)
+    if checks or routing:
+        predictions, checks_section = _run_checks(
+            dataset, dataset_dir, truths, predictions, routing=routing
+        )
     runs = score_runs(truths, predictions)
 
     files = [describe_file(path) for path in predictions_paths]
@@ -183,15 +189,21 @@ def _run_checks(
     dataset_dir: Path,
     truths: list[DocumentTruth],
     predictions: list[Prediction],
+    *,
+    routing: bool,
 ) -> tuple[list[Prediction], ChecksSection]:
-    """Fill each prediction's `problems` from the business checks, and check the truth."""
+    """Fill each prediction's `problems` from the business checks (and its `route`, with
+    routing), and do the same for the truth."""
     if dataset not in REFERENCE_DATES:
         raise PredictionsError(f"no reference date for the checks on dataset {dataset}")
     setup = ChecksSetup(CHECKS_VERSION, REFERENCE_DATES[dataset], CheckSettings())
     context = CheckContext(
         today=setup.reference_date, settings=setup.settings, vendor=dataset_vendor(dataset_dir)
     )
-    checked = [ground_truth_run(truths, context), *apply_checks(truths, predictions, context)]
+    checked = [
+        ground_truth_run(truths, context, routing=routing),
+        *apply_checks(truths, predictions, context, routing=routing),
+    ]
     truth_run, model_runs = checked[0], checked[1:]
     section = ChecksSection(
         setup=setup,
@@ -202,6 +214,16 @@ def _run_checks(
         ),
         date_alarms={run.label: run.date_alarms for run in checked},
         flags={run.label: run.flags for run in checked},
+        routing=(
+            RoutingSection(
+                version=ROUTING_VERSION,
+                reasons={run.label: dict(run.reasons) for run in checked},
+                problems_auto_approved={run.label: run.problems_auto_approved for run in checked},
+                injected=sum(1 for truth in truths if truth.problems),
+            )
+            if routing
+            else None
+        ),
     )
     return [p for run in model_runs for p in run.predictions], section
 
@@ -226,6 +248,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="run the business checks on the extracted invoices and score them",
     )
+    parser.add_argument(
+        "--routing",
+        action="store_true",
+        help="also route each document by the review rules and score the routing "
+        "(implies --checks)",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -239,6 +267,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             notes=notes,
             worst=args.worst,
             checks=args.checks,
+            routing=args.routing,
         )
     except (PredictionsError, FileExistsError, FileNotFoundError) as error:
         parser.exit(2, f"error: {error}\n")
