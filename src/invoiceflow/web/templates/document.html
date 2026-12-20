@@ -1,0 +1,167 @@
+{% extends "app_base.html" %}
+
+{% block title %}{{ invoice.invoice_number if invoice and invoice.invoice_number else document.original_filename }} | InvoiceFlow AI{% endblock %}
+
+{% macro section_title(text) -%}
+  <h2 class="text-lg font-bold tracking-tight">{{ text }}</h2>
+{%- endmacro %}
+
+{% block content %}
+  <a href="/app/documents" class="text-sm font-semibold text-muted underline-offset-4 hover:text-ink hover:underline">Back to documents</a>
+
+  <div class="mt-4 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+    <div class="min-w-0">
+      <h1 class="text-2xl font-bold tracking-tight break-words sm:text-3xl">
+        {{ invoice.invoice_number if invoice and invoice.invoice_number else document.original_filename }}
+      </h1>
+      <p class="mt-1 text-muted">
+        {% if invoice and invoice.supplier_name %}{{ invoice.supplier_name }}<br>{% endif %}
+        {{ document.original_filename }}, {{ document.pages }} {{ "page" if document.pages == 1 else "pages" }}, uploaded <time datetime="{{ document.created_at.isoformat() }}">{{ document.created_at | when }}</time> UTC
+      </p>
+    </div>
+    {% if stamp %}
+      <p class="stamp mr-2 mt-2 text-xl {{ 'text-' ~ STATUS_TONES[status] }}">{{ stamp }}</p>
+    {% endif %}
+  </div>
+
+  <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    {# The original, next to what was read from it. Phones open it instead: their browsers
+       show a framed PDF badly or not at all. #}
+    <section aria-label="The original PDF" class="lg:sticky lg:top-6 lg:self-start">
+      {% if pdf_url %}
+        {# The fragment asks the browser PDF viewer for no thumbnail pane and page width. #}
+        <iframe src="{{ pdf_url }}#navpanes=0&view=FitH" title="The original PDF of {{ document.original_filename }}"
+                class="hidden h-[78vh] w-full rounded-lg border border-rule bg-sheet lg:block"></iframe>
+      {% endif %}
+      <a href="/app/documents/{{ document.id }}/file" target="_blank" rel="noopener"
+         class="inline-block font-semibold text-ledger underline underline-offset-4 hover:no-underline lg:mt-3 lg:text-sm">Open the PDF</a>
+    </section>
+
+    <div id="detail" class="min-w-0 space-y-10"
+         {% if polling %}hx-get="/app/documents/{{ document.id }}" hx-trigger="every 3s" hx-select="#detail" hx-swap="outerHTML"{% endif %}>
+
+      {% if polling %}
+        <div class="rounded-lg border border-idle/30 bg-idle-wash px-5 py-4 text-idle">
+          <p class="flex items-center gap-2 font-semibold">
+            <span class="size-2 rounded-full bg-current motion-safe:animate-pulse" aria-hidden="true"></span>
+            {{ STATUS_LABELS[status] }}
+          </p>
+          <p class="mt-1 text-sm">The worker reads and checks this invoice. This page updates by itself.</p>
+        </div>
+      {% elif status.value == "failed" %}
+        <div class="rounded-lg border border-bad/30 bg-bad-wash px-5 py-4 text-bad">
+          <p class="font-semibold">This document could not be processed.</p>
+          {% if error %}<p class="mt-1 text-sm break-words">{{ error }}</p>{% endif %}
+        </div>
+      {% elif status.value == "needs_review" and routing and routing.reasons %}
+        <div class="rounded-lg border border-warn/30 bg-warn-wash px-5 py-4 text-warn">
+          <p class="font-semibold">Why a person should look at it</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+            {% for reason in routing.reasons %}<li>{{ reason.message[:1] | upper }}{{ reason.message[1:] }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if fields %}
+        <section>
+          {{ section_title("What was read") }}
+          <dl class="mt-3">
+            {% for field in fields %}
+              <div class="flex items-baseline border-b border-rule/60 py-2 last:border-b-0">
+                <dt class="text-muted">{{ field.label }}</dt>
+                <span class="leader" aria-hidden="true"></span>
+                <dd class="text-right {{ 'tabular-nums' if field.name in ('subtotal', 'tax', 'total') else '' }} {{ 'font-bold' if field.name == 'total' else 'font-semibold' }}">
+                  {% if field.value %}{{ field.value }}{% else %}<span class="font-normal text-muted">Not found</span>{% endif %}
+                  {% if field.was is not none %}
+                    <span class="block text-sm font-normal text-warn">Corrected; the model read {{ field.was or "nothing" }}</span>
+                  {% endif %}
+                </dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </section>
+
+        <section>
+          {{ section_title("Line items") }}
+          {% if invoice.line_items %}
+            <div class="mt-3 overflow-x-auto rounded-lg border border-rule bg-sheet">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b border-rule text-left text-muted">
+                    <th scope="col" class="px-3 py-2 font-semibold">Description</th>
+                    <th scope="col" class="px-3 py-2 text-right font-semibold">Qty</th>
+                    <th scope="col" class="px-3 py-2 text-right font-semibold">Unit price</th>
+                    <th scope="col" class="px-3 py-2 text-right font-semibold">Amount</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular-nums">
+                  {% for item in invoice.line_items %}
+                    <tr class="border-b border-rule/60 last:border-b-0">
+                      <td class="px-3 py-2">{{ item.description }}</td>
+                      <td class="px-3 py-2 text-right">{{ item.quantity if item.quantity is not none else "" }}</td>
+                      <td class="px-3 py-2 text-right">{{ item.unit_price | money }}</td>
+                      <td class="px-3 py-2 text-right font-semibold">{{ item.amount | money }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="mt-2 text-muted">No line items were read.</p>
+          {% endif %}
+        </section>
+      {% elif not polling and status.value != "failed" %}
+        <p class="text-muted">No invoice fields could be read from this document.</p>
+      {% endif %}
+
+      {% if checks %}
+        <section>
+          {{ section_title("Checks") }}
+          <ul class="mt-3 divide-y divide-rule/60 rounded-lg border border-rule bg-sheet">
+            {% for result in checks.results %}
+              <li class="px-4 py-3">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-semibold">{{ CHECK_TITLES[result.name] }}</span>
+                  <span class="rounded px-2 py-0.5 text-sm font-semibold {{ TONE_CLASSES[OUTCOME_TONES[result.outcome]] }}">{{ OUTCOME_LABELS[result.outcome] }}</span>
+                </div>
+                {% if result.reasons %}
+                  <ul class="mt-1 space-y-0.5 text-sm text-muted">
+                    {% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if read_by_model %}
+        <section>
+          {{ section_title("How it was read") }}
+          <dl class="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
+            <div><dt class="text-muted">Model</dt><dd class="font-semibold break-words">{{ extraction.model }}</dd></div>
+            <div><dt class="text-muted">Prompt</dt><dd class="font-semibold break-words">{{ extraction.prompt_id }}</dd></div>
+            <div><dt class="text-muted">Attempts</dt><dd class="font-semibold">{{ extraction.attempts }}</dd></div>
+            <div><dt class="text-muted">Tokens in, out</dt><dd class="font-semibold tabular-nums">{{ "{:,}".format(extraction.input_tokens) }}, {{ "{:,}".format(extraction.output_tokens) }}</dd></div>
+            <div><dt class="text-muted">Time</dt><dd class="font-semibold tabular-nums">{{ "%.1f" | format(extraction.latency_ms / 1000) }} s</dd></div>
+            <div><dt class="text-muted">Cost</dt><dd class="font-semibold tabular-nums">{{ "$%.4f" | format(extraction.cost_usd) if extraction.cost_usd is not none else "No price" }}</dd></div>
+          </dl>
+        </section>
+      {% endif %}
+
+      <section>
+        {{ section_title("History") }}
+        <ol class="mt-3 space-y-4 border-l-2 border-rule pl-5">
+          {% for step in steps %}
+            <li class="relative">
+              <span class="absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-paper bg-rule" aria-hidden="true"></span>
+              <p><span class="font-semibold">{{ step.title }}</span> <span class="text-sm text-muted">by {{ step.actor }}</span></p>
+              <p class="text-sm text-muted"><time datetime="{{ step.at.isoformat() }}">{{ step.at | when }}</time></p>
+              {% for note in step.notes %}<p class="mt-0.5 text-sm break-words">{{ note }}</p>{% endfor %}
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+  </div>
+{% endblock %}

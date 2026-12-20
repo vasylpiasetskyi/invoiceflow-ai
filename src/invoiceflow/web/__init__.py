@@ -3,7 +3,7 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from invoiceflow.web import app_pages, documents, pages, signin
+from invoiceflow.web import app_pages, document_detail, documents, pages, signin
 from invoiceflow.web.auth import install_sign_in_redirect
 from invoiceflow.web.errors import install_error_pages
 from invoiceflow.web.rendering import STATIC_DIR
@@ -15,6 +15,7 @@ def install_web(app: FastAPI) -> None:
     app.include_router(signin.router)
     app.include_router(app_pages.router)
     app.include_router(documents.router)
+    app.include_router(document_detail.router)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     install_error_pages(app)
     install_sign_in_redirect(app)

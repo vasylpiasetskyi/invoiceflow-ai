@@ -29,6 +29,7 @@ from invoiceflow.db.models import (
     PurchaseOrder,
     PurchaseOrderLine,
     Supplier,
+    User,
 )
 from invoiceflow.extraction.normalize import normalize_id
 
@@ -260,6 +261,17 @@ class DocumentRepository:
             .order_by(AuditEvent.id)
         )
         return list(found)
+
+    async def user_emails(self, user_ids: Collection[uuid.UUID]) -> dict[uuid.UUID, str]:
+        """The emails of this tenant's users, to name who did what."""
+        if not user_ids:
+            return {}
+        rows = await self._session.execute(
+            select(User.id, User.email).where(
+                User.tenant_id == self.tenant_id, User.id.in_(user_ids)
+            )
+        )
+        return {user_id: email for user_id, email in rows}
 
     def add_extraction(self, extraction: Extraction) -> None:
         """Add a processing run's result. The caller commits."""
