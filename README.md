@@ -2,7 +2,7 @@
 
 A service that extracts structured data from supplier invoice PDFs with an LLM, checks it against purchase orders and business rules, and sends only uncertain or failing invoices to a human reviewer, with field-level accuracy measured against ground truth.
 
-> **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, and a JSON API around it: API keys, PDF upload to S3-compatible storage, a Postgres job queue with a worker, document list, detail, download and export, with a Postman collection, and business checks on every extracted invoice. Review routing and the web app are not built yet. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
+> **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, and a JSON API around it: API keys, PDF upload to S3-compatible storage, a Postgres job queue with a worker, document list, detail, download and export, with a Postman collection, business checks on every extracted invoice, and review routing with a human review API and an audit log. The web app is not built yet. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
 
 ## What it does
 
@@ -13,15 +13,17 @@ Built:
 - JSON API with per-user API keys and tenant isolation: upload a PDF (size, page and type guards; the same file twice returns the same document), list and filter documents, see the extracted fields, get a short-lived download link, export as JSON or CSV.
 - Background processing: a Postgres queue (`SKIP LOCKED`) and a worker with retries, backoff, a dead-letter state and a fencing token ([ADR 0001](docs/adr/0001-postgres-queue.md)).
 - Business checks on every extracted invoice, each with reasons a person can read: required fields, arithmetic (and amounts with too many decimals), date sanity, a match against the purchase order and the supplier's tax ID in the vendor master, and duplicates (the same invoice number, or the same total within days). Suppliers and purchase orders are imported per tenant with `invoiceflow import-master-data`.
+- Review routing: each invoice is auto-approved, or sent to human review with the reasons listed (an invalid model answer, a failed check, or a supplier with no approved invoice yet). A reviewer corrects fields, which re-runs the checks, then approves or rejects. Every status change is written to an append-only audit log with who, when and why.
 
 Planned:
 
-- Route each invoice: auto-approve, or send to human review with the reasons listed.
+- Re-check uncertain invoices with a second LLM pass and route on disagreement.
+- A web app on the same API.
 - Compare a hosted model with the local ones on the same dataset.
 
 ## Measured accuracy
 
-From the [latest quality report](evals/reports/2026-12-19-v1-qwen3.5-4b-vs-qwen3.5-9b.md): synthetic dataset v1 (150 invoices, 4 layouts, 1,086 line items), prompt v1, local models through Ollama on one laptop (RTX 3060 Laptop GPU 6 GB, i5-12500H, 31 GB RAM). Brackets show the Wilson 95% interval.
+From the [latest quality report](evals/reports/2026-12-20-v1-qwen3.5-4b-vs-qwen3.5-9b.md): synthetic dataset v1 (150 invoices, 4 layouts, 1,086 line items), prompt v1, local models through Ollama on one laptop (RTX 3060 Laptop GPU 6 GB, i5-12500H, 31 GB RAM). Brackets show the Wilson 95% interval.
 
 | Metric | qwen3.5:4b | qwen3.5:9b |
 |---|---:|---:|
@@ -43,6 +45,17 @@ Almost all errors are the supplier tax ID on one layout, where the buyer's VAT n
 | Invoices read wrong that fail a check | n/a | 23 of 23 | 14 of 14 |
 
 Every other flag is on an invoice the model read wrong (mostly the supplier tax ID), so a person would see it in review. With 7-8 problems per kind the intervals are wide: 7 of 7 found has a Wilson 95% lower bound of 64.6%. Two of the rules (the tax ID in the vendor master, and too many decimals) were added after a first run showed these misreads passing; the report says so.
+
+**Review routing**, from the same report. Documents are routed in dataset order; a supplier counts as seen after its first invoice.
+
+| Metric | ground truth | qwen3.5:4b | qwen3.5:9b |
+|---|---:|---:|---:|
+| Auto-approved | 75.3% (113 of 150) | 62.7% (94 of 150) | 68.0% (102 of 150) |
+| Wrong extractions sent to review | n/a | 23 of 23 (85.7-100) | 14 of 14 (78.5-100) |
+| Auto-approved but wrong | 0 | 0 of 94 | 0 of 102 |
+| Injected problems auto-approved | 0 of 30 | 0 of 30 | 0 of 30 |
+
+On the printed values, 37 invoices go to review: the 30 with a problem and the first invoice of each of the 12 suppliers (5 are both). Each model's misreads add more: 19 for qwen3.5:4b, 11 for qwen3.5:9b. Every wrong extraction here happened to break a rule; a misread that still adds up and matches the PO (for example a due date off by a day) would be auto-approved.
 
 ## Quick start
 
@@ -98,7 +111,7 @@ docker compose exec api invoiceflow create-user --email viewer@example.com --rol
 docker compose exec api invoiceflow create-user --email other@example.com --role admin --tenant other
 ```
 
-`admin` can upload; `viewer` can only read. A document of another tenant is always `404`.
+`admin` can upload and review; `viewer` can only read. A document of another tenant is always `404`.
 
 The PO and supplier checks need the tenant's suppliers and purchase orders. Import the dataset's (run again after a change; it updates in place):
 
@@ -113,27 +126,34 @@ docker compose exec api invoiceflow import-master-data --tenant demo \
 |---|---|
 | `POST /documents` | Upload a PDF (multipart field `file`). `201` new, `200` for a file this tenant already uploaded. |
 | `GET /documents` | List, newest first. Filters `status`, `created_from`, `created_to`; `limit` and `cursor` for pages. |
-| `GET /documents/{id}` | The document, its job and the latest extraction (fields, model, prompt, tokens, cost, latency, check results with reasons). |
+| `GET /documents/{id}` | The document, its job, the latest extraction (fields, model, prompt, tokens, cost, latency, check results with reasons), the routing reasons and the audit trail. |
 | `GET /documents/{id}/file` | A short-lived download link. |
 | `GET /documents/export?format=json\|csv` | Export with the same filters as the list, with the names of the failed checks. |
+| `GET /review` | The review queue: documents in `needs_review`, oldest first, with their reasons. |
+| `POST /documents/{id}/corrections` | Correct fields (send only the ones to change). Stores a new extraction, keeps the model's, and re-runs the checks. |
+| `POST /documents/{id}/approve` | Approve, with an optional `comment`. Allowed while checks fail; the audit log records which. |
+| `POST /documents/{id}/reject` | Reject, with a required `reason`. |
 | `GET /me` | The user and tenant behind a key. |
 
 The full reference is at http://localhost:8000/docs.
 
+A document's status moves `queued` -> `processing` -> `auto_approved` or `needs_review` -> `approved` or `rejected`. After the last retry, a job that keeps failing leaves the document `failed`. Review actions are for admins and only on `needs_review` documents; anything else is `409` with the current status.
+
 **Postman.** Import `postman/InvoiceFlow.postman_collection.json` and `postman/local.postman_environment.json`. In the environment, set `adminKey`, `viewerKey` (same tenant) and `otherTenantKey` (another tenant) to the keys from above. The upload requests send synthetic invoices from `evals/dataset/v1/documents/`: set Postman's Settings > General > Working directory to this repository, or pick a file in the request's Body tab. Run the collection with the Collection Runner:
 
-- Folders 1-4 check auth, upload, read, export and tenant isolation. They need no worker.
-- Folder 5 waits until the worker has extracted the invoice (it checks every 5 seconds, for up to 10 minutes), then checks the fields and that the business checks ran.
-- Folder 6 uploads an invoice whose total is 10.00 more than subtotal + tax, and checks that `arithmetic` fails with the reason. It needs the master data imported as above.
+- Folders 1-4 check auth, upload, read, export and tenant isolation. Folder 5 checks the review rules: a viewer cannot approve, a rejection needs a reason, and a document that is not in review cannot be approved. They need no worker.
+- Folder 6 waits until the worker has extracted the invoice (it checks every 5 seconds, for up to 10 minutes), then checks the fields and that the business checks ran.
+- Folder 7 uploads an invoice whose total is 10.00 more than subtotal + tax, and checks that `arithmetic` fails with the reason. It needs the master data imported as above.
+- Folder 8 reviews that invoice: it is in the queue with the reason, the total is corrected, the check passes, it is approved, and the audit trail shows each step. Run again against the same stack, folder 8 is skipped: the invoice is already approved.
 
 **Newman.** The same collection runs from the command line. The script creates fresh users, imports the dataset's suppliers and purchase orders, and needs Node.js:
 
 ```bash
-postman/run-newman.sh                     # folders 1-4
-postman/run-newman.sh --with-processing   # also folders 5-6: need the worker and Ollama
+postman/run-newman.sh                     # folders 1-5
+postman/run-newman.sh --with-processing   # also folders 6-8: need the worker and Ollama
 ```
 
-CI runs folders 1-4 against Docker Compose on every push, without a worker or an LLM.
+CI runs folders 1-5 against Docker Compose on every push, without a worker or an LLM.
 
 ## Development
 
@@ -164,11 +184,11 @@ The dataset is synthetic and versioned; its files are checked against a manifest
 ```bash
 uv run python -m evals.dataset.build --version v1 --verify      # dataset files match the manifest
 uv run python -m evals.extract --dataset v1 --model qwen3.5:4b --out evals/runs/v1-qwen3.5-4b.jsonl
-uv run python -m evals.run --dataset v1 --predictions evals/runs/*.jsonl --checks   # writes evals/reports/
+uv run python -m evals.run --dataset v1 --predictions evals/runs/*.jsonl --routing   # writes evals/reports/
 uv run python -m evals.analyze --dataset v1 --predictions evals/runs/v1-qwen3.5-4b.jsonl
 ```
 
-`evals.extract` resumes a stopped run, records the model settings, code commit and hardware next to the predictions, and refuses to write into `evals/runs/` from uncommitted code. Use `--limit 10` for a smoke run and `--env-file` for another LLM endpoint. `--checks` runs the business checks on the extracted fields, in document order, with the dataset's suppliers and purchase orders and a fixed reference date. No eval calls an LLM to score; scoring is plain code.
+`evals.extract` resumes a stopped run, records the model settings, code commit and hardware next to the predictions, and refuses to write into `evals/runs/` from uncommitted code. Use `--limit 10` for a smoke run and `--env-file` for another LLM endpoint. `--checks` runs the business checks on the extracted fields, in document order, with the dataset's suppliers and purchase orders and a fixed reference date. `--routing` adds the routing rules on top of the checks (it implies `--checks`) and scores how many wrong extractions reach review. No eval calls an LLM to score; scoring is plain code.
 
 ## Stack
 

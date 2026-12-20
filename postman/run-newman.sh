@@ -2,8 +2,9 @@
 # Run the Postman collection with Newman against a running Compose stack.
 #
 #   docker compose up -d --wait api        # api, Postgres, MinIO; no worker needed
-#   postman/run-newman.sh                  # folders 1-4: auth, upload, read, isolation
-#   postman/run-newman.sh --with-processing   # also folders 5-6: need the worker and Ollama
+#   postman/run-newman.sh                  # folders 1-5: auth, upload, read, isolation,
+#                                          # review rules
+#   postman/run-newman.sh --with-processing   # also folders 6-8: need the worker and Ollama
 #
 # Creates fresh users for each run (an admin and a viewer in tenant "postman-a", an admin
 # in tenant "postman-b") with `invoiceflow create-user` inside the api container, and
@@ -21,6 +22,7 @@ folders=(
   --folder "2. Upload"
   --folder "3. Read and export"
   --folder "4. Tenant isolation"
+  --folder "5. Review rules"
 )
 if [[ "${1:-}" == "--with-processing" ]]; then
   folders=()  # the whole collection, in order

@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "7b9a556c-48c1-5d37-b164-ac8c1130066e",
     "name": "InvoiceFlow AI",
-    "description": "JSON API of InvoiceFlow AI (portfolio project, reference implementation).\n\nKeys come from `invoiceflow create-user` (see README). Set `adminKey`, `viewerKey` (same tenant) and `otherTenantKey` (another tenant) in the environment. Run folders 1-4 with or without a worker; folders 5 and 6 need the worker and an LLM, and folder 6 the dataset's suppliers and purchase orders (`invoiceflow import-master-data`, see `run-newman.sh`).",
+    "description": "JSON API of InvoiceFlow AI (portfolio project, reference implementation).\n\nKeys come from `invoiceflow create-user` (see README). Set `adminKey`, `viewerKey` (same tenant) and `otherTenantKey` (another tenant) in the environment. Run folders 1-5 with or without a worker; folders 6-8 need the worker and an LLM, and folders 7-8 the dataset's suppliers and purchase orders (`invoiceflow import-master-data`, see `run-newman.sh`).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -1016,7 +1016,282 @@
       ]
     },
     {
-      "name": "5. Processing (needs the worker and an LLM)",
+      "name": "5. Review rules",
+      "description": "Who may review, and when. Needs no worker, so CI runs it. Uses the invoice uploaded in folder 2.",
+      "item": [
+        {
+          "name": "Review queue as a viewer",
+          "id": "b232296e-a05d-5106-b588-969cd83ddd9d",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200: viewers can read the queue\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"items and next_cursor\", () => {",
+                  "    const page = pm.response.json();",
+                  "    pm.expect(page.items).to.be.an(\"array\");",
+                  "    pm.expect(page).to.have.property(\"next_cursor\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "review"
+              ],
+              "raw": "{{baseUrl}}/review"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerKey}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Documents in `needs_review`, oldest first, each with the reasons it needs a person."
+          },
+          "response": []
+        },
+        {
+          "name": "Review queue of another tenant does not show it",
+          "id": "34011f27-fcdc-540b-9a34-4a2b8b2f4710",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 without this tenant's document\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const ids = pm.response.json().items.map((d) => d.id);",
+                  "    pm.expect(ids).to.not.include(pm.collectionVariables.get(\"documentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "review"
+              ],
+              "raw": "{{baseUrl}}/review?limit=100",
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherTenantKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve as a viewer is 403",
+          "id": "b6c25b99-b0fa-5da3-b63a-33834398429c",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403: only admins review\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "approve"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}/approve"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve another tenant's document is 404",
+          "id": "d94adc6d-0f23-59ea-bbf0-dc16e1422aff",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404, as if it did not exist\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "approve"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}/approve"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherTenantKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject without a reason is 422",
+          "id": "bc3b030c-df21-5ef9-908b-3525c8967e61",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"422: a rejection needs a reason\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "reject"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}/reject"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve a document that is not in review is 409",
+          "id": "fb42bc5b-0e65-58c3-9c1e-0ed30e894d6f",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Only while the document waits for the worker. On a second run against a stack",
+                  "// with a worker it may be in review already: then this request would approve it.",
+                  "pm.sendRequest({",
+                  "    url: pm.variables.replaceIn(\"{{baseUrl}}/documents/{{documentId}}\"),",
+                  "    header: { Authorization: \"Bearer \" + pm.variables.get(\"adminKey\") },",
+                  "}, (err, res) => {",
+                  "    const status = err ? null : res.json().status;",
+                  "    if (![\"queued\", \"processing\"].includes(status)) {",
+                  "        pm.execution.skipRequest();",
+                  "    }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"409 with the current status\", () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json().detail).to.match(/^the document is (queued|processing), not needs_review$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "approve"
+              ],
+              "raw": "{{baseUrl}}/documents/{{documentId}}/approve"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Processing (needs the worker and an LLM)",
       "description": "Waits for the worker to extract the uploaded invoice, then checks the result. Run with `docker compose up` and Ollama on the host. CI skips this folder.",
       "item": [
         {
@@ -1037,7 +1312,8 @@
                   "    pm.execution.setNextRequest(pm.info.requestName);",
                   "} else {",
                   "    pm.collectionVariables.unset(\"pollTries\");",
-                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\", \"failed\"]));",
+                  "    // approved or rejected: reviewed in an earlier run against the same stack.",
+                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\", \"approved\", \"rejected\", \"failed\"]));",
                   "}"
                 ]
               }
@@ -1114,7 +1390,7 @@
       ]
     },
     {
-      "name": "6. Business checks (needs the worker and an LLM)",
+      "name": "7. Business checks (needs the worker and an LLM)",
       "description": "Uploads dataset invoice `inv-0007`, whose total is 10.00 more than subtotal + tax, and checks that the `arithmetic` check fails with a reason. Needs the worker, an LLM, and the dataset's suppliers and purchase orders imported for the tenant (`run-newman.sh` does it). CI skips this folder.",
       "item": [
         {
@@ -1178,7 +1454,8 @@
                   "    pm.execution.setNextRequest(pm.info.requestName);",
                   "} else {",
                   "    pm.collectionVariables.unset(\"pollTries\");",
-                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\", \"failed\"]));",
+                  "    // approved or rejected: reviewed in an earlier run against the same stack.",
+                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\", \"approved\", \"rejected\", \"failed\"]));",
                   "}"
                 ]
               }
@@ -1210,12 +1487,19 @@
                 "type": "text/javascript",
                 "exec": [
                   "const doc = pm.response.json();",
-                  "pm.test(\"extracted and routed\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\"]));",
-                  "pm.test(\"arithmetic failed, with the reason\", () => {",
-                  "    const arithmetic = doc.checks.results.find((r) => r.name === \"arithmetic\");",
-                  "    pm.expect(arithmetic.outcome).to.eql(\"failed\");",
-                  "    pm.expect(arithmetic.reasons.some((r) => r.startsWith(\"total 11801.46 is not subtotal\"))).to.be.true;",
-                  "});"
+                  "pm.collectionVariables.set(\"checkedStatus\", doc.status);",
+                  "if (doc.extraction && doc.extraction.source === \"review\") {",
+                  "    // Reviewed in an earlier run (uploads are idempotent): the latest extraction is the",
+                  "    // reviewer's corrected invoice. Folder 8 is skipped too.",
+                  "    pm.test(\"reviewed in an earlier run\", () => pm.expect(doc.status).to.be.oneOf([\"approved\", \"rejected\", \"needs_review\"]));",
+                  "} else {",
+                  "    pm.test(\"extracted and routed to review\", () => pm.expect(doc.status).to.eql(\"needs_review\"));",
+                  "    pm.test(\"arithmetic failed, with the reason\", () => {",
+                  "        const arithmetic = doc.checks.results.find((r) => r.name === \"arithmetic\");",
+                  "        pm.expect(arithmetic.outcome).to.eql(\"failed\");",
+                  "        pm.expect(arithmetic.reasons.some((r) => r.startsWith(\"total 11801.46 is not subtotal\"))).to.be.true;",
+                  "    });",
+                  "}"
                 ]
               }
             }
@@ -1238,6 +1522,287 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "8. Review (needs the worker and an LLM)",
+      "description": "The wrong-total invoice from folder 7 goes through review: it is in the queue with its reason, an admin corrects the total, the check passes, the admin approves, and the audit trail shows each step. CI skips this folder.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Runs only when folder 7 found the invoice in review. On a second run it was",
+              "// reviewed already (uploads are idempotent): then the folder is skipped.",
+              "if (pm.collectionVariables.get(\"checkedStatus\") !== \"needs_review\") {",
+              "    pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Review queue lists it with the reason",
+          "id": "f757b44e-dd82-5bbe-a081-c952f3e129b0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const item = pm.response.json().items.find((d) => d.id === pm.collectionVariables.get(\"checkedDocumentId\"));",
+                  "pm.test(\"in the queue\", () => pm.expect(item).to.be.an(\"object\"));",
+                  "pm.test(\"the failed arithmetic check is a reason\", () => {",
+                  "    const reason = item.reasons.find((r) => r.check === \"arithmetic\");",
+                  "    pm.expect(reason.code).to.eql(\"check_failed\");",
+                  "    pm.expect(reason.message).to.match(/^arithmetic failed: total 11801.46 is not subtotal/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "review"
+              ],
+              "raw": "{{baseUrl}}/review?limit=100",
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Correct the total",
+          "id": "4d03971f-90e3-5835-976a-aa1548ee1d4f",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const doc = pm.response.json();",
+                  "pm.test(\"200, still in review\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(doc.status).to.eql(\"needs_review\");",
+                  "});",
+                  "pm.test(\"the corrected invoice is a review extraction\", () => {",
+                  "    pm.expect(doc.extraction.source).to.eql(\"review\");",
+                  "    pm.expect(doc.extraction.invoice.total).to.eql(\"11791.46\");",
+                  "});",
+                  "pm.test(\"the arithmetic check passes now\", () => {",
+                  "    const arithmetic = doc.checks.results.find((r) => r.name === \"arithmetic\");",
+                  "    pm.expect(arithmetic.outcome).to.eql(\"passed\");",
+                  "});",
+                  "pm.test(\"the audit trail records the change\", () => {",
+                  "    const last = doc.audit[doc.audit.length - 1];",
+                  "    pm.expect(last.action).to.eql(\"corrected\");",
+                  "    pm.expect(last.details.changes).to.eql([{ field: \"total\", old: \"11801.46\", new: \"11791.46\" }]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{checkedDocumentId}}",
+                "corrections"
+              ],
+              "raw": "{{baseUrl}}/documents/{{checkedDocumentId}}/corrections"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total\": \"11791.46\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Send only the fields to change. The checks and routing run again on the corrected invoice; the model's extraction is kept."
+          },
+          "response": []
+        },
+        {
+          "name": "Approve as a viewer is 403 (in review)",
+          "id": "3ee33bb2-1eb7-55d3-9fdf-246ee2fd0414",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403: only admins review\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{checkedDocumentId}}",
+                "approve"
+              ],
+              "raw": "{{baseUrl}}/documents/{{checkedDocumentId}}/approve"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerKey}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve",
+          "id": "103a24f8-3319-53c4-a1db-d0319a2f54cd",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const doc = pm.response.json();",
+                  "pm.test(\"200, approved\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(doc.status).to.eql(\"approved\");",
+                  "});",
+                  "pm.test(\"the audit event names the reviewer and the comment\", () => {",
+                  "    const last = doc.audit[doc.audit.length - 1];",
+                  "    pm.expect(last.action).to.eql(\"approved\");",
+                  "    pm.expect(last.actor_id).to.be.a(\"string\");",
+                  "    pm.expect(last.details.comment).to.eql(\"total corrected from the PDF\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{checkedDocumentId}}",
+                "approve"
+              ],
+              "raw": "{{baseUrl}}/documents/{{checkedDocumentId}}/approve"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"total corrected from the PDF\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve again is 409",
+          "id": "9fc36f55-e5d2-51d9-a22a-2d6131879852",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"409: already decided\", () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json().detail).to.eql(\"the document is approved, not needs_review\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{checkedDocumentId}}",
+                "approve"
+              ],
+              "raw": "{{baseUrl}}/documents/{{checkedDocumentId}}/approve"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Audit trail",
+          "id": "64640792-b8dc-54c2-ae9f-6b6b5142be34",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const actions = pm.response.json().audit.map((e) => e.action);",
+                  "pm.test(\"every step, oldest first\", () => {",
+                  "    pm.expect(actions[0]).to.eql(\"uploaded\");",
+                  "    pm.expect(actions).to.include(\"processing_started\");",
+                  "    pm.expect(actions.slice(-3)).to.eql([\"routed\", \"corrected\", \"approved\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{checkedDocumentId}}"
+              ],
+              "raw": "{{baseUrl}}/documents/{{checkedDocumentId}}"
+            },
+            "description": "`audit` lists every change to the document: who, when, the status before and after, and details."
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
@@ -1255,6 +1820,10 @@
     },
     {
       "key": "checkedDocumentId",
+      "value": ""
+    },
+    {
+      "key": "checkedStatus",
       "value": ""
     }
   ]
