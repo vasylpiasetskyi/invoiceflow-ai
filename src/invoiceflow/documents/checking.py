@@ -2,7 +2,8 @@
 
 Call it inside the transaction that stores the extraction: it takes an advisory lock
 per tenant and supplier, so an invoice and its duplicate saved at the same moment are
-checked one after the other, and the second one sees the first.
+checked one after the other, and the second one sees the first. The same lock makes
+"first invoice of this supplier" safe: of two at once, only one is the first.
 """
 
 import uuid
@@ -24,14 +25,19 @@ from invoiceflow.checks import (
     invoice_keys,
     run_checks,
 )
+from invoiceflow.db.models import DocumentStatus
 from invoiceflow.db.repositories import DocumentRepository, MasterDataRepository
 from invoiceflow.extraction.schema import Invoice
+
+_APPROVED = {DocumentStatus.APPROVED, DocumentStatus.AUTO_APPROVED}
 
 
 @dataclass(frozen=True)
 class CheckedInvoice:
     report: CheckReport
     keys: InvoiceKeys  # stored with the extraction, for later duplicate checks
+    # An earlier document of the same supplier was approved (by a person or by routing).
+    supplier_seen: bool
 
 
 async def check_invoice(
@@ -46,6 +52,7 @@ async def check_invoice(
     vendor = await _vendor_master(session, tenant_id, invoice)
     keys = invoice_keys(invoice, vendor)
     earlier: tuple[KnownInvoice, ...] = ()
+    supplier_seen = False
     if keys.supplier_key is not None:
         documents = DocumentRepository(session, tenant_id)
         await documents.lock_supplier(keys.supplier_key)
@@ -63,6 +70,7 @@ async def check_invoice(
             )
             for document, extraction in rows
         )
+        supplier_seen = any(document.status in _APPROVED for document, _ in rows)
     context = CheckContext(
         today=today,
         settings=settings,
@@ -70,7 +78,7 @@ async def check_invoice(
         earlier=earlier,
         document_id=str(document_id),
     )
-    return CheckedInvoice(run_checks(invoice, context), keys)
+    return CheckedInvoice(run_checks(invoice, context), keys, supplier_seen)
 
 
 async def _vendor_master(

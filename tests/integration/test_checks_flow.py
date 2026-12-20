@@ -1,4 +1,5 @@
-"""Business checks in the worker and the API, on a real Postgres with a fake LLM."""
+"""Business checks, routing and the audit log in the worker and the API, on a real
+Postgres with a fake LLM."""
 
 import asyncio
 import csv
@@ -14,8 +15,17 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select, update
 
 from invoiceflow.api.app import create_app
-from invoiceflow.db.models import Document, DocumentStatus, Extraction, Job, JobStatus
+from invoiceflow.db.models import (
+    AuditAction,
+    AuditEvent,
+    Document,
+    DocumentStatus,
+    Extraction,
+    Job,
+    JobStatus,
+)
 from invoiceflow.db.repositories import DocumentRepository
+from invoiceflow.llm.base import LLMUnavailableError
 from invoiceflow.llm.fake import FakeProvider
 from invoiceflow.masterdata.importer import import_master_data, parse_master_data
 from invoiceflow.prompts import load_prompt
@@ -140,7 +150,7 @@ async def test_a_clean_invoice_passes_every_check_and_stores_its_keys(
     ) == (SUPPLIER_KEY, "1612", Decimal("213.85"), date(2026, 5, 24))
 
 
-async def test_a_wrong_total_fails_arithmetic_and_the_document_is_still_extracted(
+async def test_a_wrong_total_fails_arithmetic_and_goes_to_review(
     sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
 ) -> None:
     document_id = await process(sessionmaker, storage, user, "wrong", total_amount=223.85)
@@ -152,7 +162,7 @@ async def test_a_wrong_total_fails_arithmetic_and_the_document_is_still_extracte
     ]
     async with sessionmaker() as session:
         document = await session.get_one(Document, document_id)
-    assert document.status == DocumentStatus.EXTRACTED  # routing on checks is M5
+    assert document.status == DocumentStatus.NEEDS_REVIEW
 
 
 async def test_a_price_above_the_po_fails_po_match(
@@ -269,6 +279,205 @@ async def test_two_copies_saved_at_the_same_time_give_exactly_one_flag(
 
     flags = [outcomes(await latest(sessionmaker, d))["duplicate"] for d in copies]
     assert sorted(flags) == ["failed", "passed"]
+
+
+# Routing and the audit log -----------------------------------------------------------
+
+# The sample invoice with another number and total: not a duplicate of the sample.
+ANOTHER_INVOICE: dict[str, Any] = {
+    "invoice_number": "1613",
+    "line_items": [{**answer()["line_items"][0], "quantity": 1, "amount": 99.93}],
+    "subtotal_amount": 99.93,
+    "tax_amount": 7.00,
+    "total_amount": 106.93,
+}
+
+
+async def status_of(sessions: Sessions, document_id: uuid.UUID) -> DocumentStatus:
+    async with sessions() as session:
+        return DocumentStatus((await session.get_one(Document, document_id)).status)
+
+
+async def events(sessions: Sessions, user: TestUser, document_id: uuid.UUID) -> list[AuditEvent]:
+    async with sessions() as session:
+        return await DocumentRepository(session, user.tenant_id).events(document_id)
+
+
+def trail(found: list[AuditEvent]) -> list[tuple[str, str | None, str]]:
+    return [(event.action, event.status_before, event.status_after) for event in found]
+
+
+def route_codes(extraction: Extraction) -> list[str]:
+    assert extraction.routing is not None
+    return [reason["code"] for reason in extraction.routing["reasons"]]
+
+
+async def review(
+    sessions: Sessions, user: TestUser, document_id: uuid.UUID, decision: DocumentStatus
+) -> None:
+    """What a reviewer's decision does to the status (the endpoints come later)."""
+    action = AuditAction.APPROVED if decision is DocumentStatus.APPROVED else AuditAction.REJECTED
+    async with sessions() as session:
+        before = await DocumentRepository(session, user.tenant_id).change_status(
+            document_id,
+            decision,
+            action=action,
+            actor_id=user.user_id,
+            only_from={DocumentStatus.NEEDS_REVIEW},
+        )
+        await session.commit()
+    assert before is DocumentStatus.NEEDS_REVIEW
+
+
+async def test_the_first_invoice_of_a_supplier_goes_to_review_with_the_reason(
+    sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
+) -> None:
+    document_id = await process(sessionmaker, storage, user, "first")
+
+    assert await status_of(sessionmaker, document_id) == DocumentStatus.NEEDS_REVIEW
+    extraction = await latest(sessionmaker, document_id)
+    assert extraction.routing is not None
+    assert extraction.routing["version"] == "routing-v1"
+    assert extraction.routing["reasons"] == [
+        {
+            "code": "new_supplier",
+            "message": "first invoice from this supplier: no earlier approved invoice",
+            "check": None,
+        }
+    ]
+
+
+async def test_a_clean_invoice_of_an_approved_supplier_is_auto_approved(
+    sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
+) -> None:
+    first = await process(sessionmaker, storage, user, "first")
+    await review(sessionmaker, user, first, DocumentStatus.APPROVED)
+
+    second = await process(sessionmaker, storage, user, "second", **ANOTHER_INVOICE)
+
+    assert await status_of(sessionmaker, second) == DocumentStatus.AUTO_APPROVED
+    assert route_codes(await latest(sessionmaker, second)) == []
+
+
+async def test_a_rejected_invoice_does_not_make_a_supplier_known(
+    sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
+) -> None:
+    first = await process(sessionmaker, storage, user, "first")
+    await review(sessionmaker, user, first, DocumentStatus.REJECTED)
+
+    second = await process(sessionmaker, storage, user, "second", **ANOTHER_INVOICE)
+
+    assert route_codes(await latest(sessionmaker, second)) == ["new_supplier"]
+
+
+async def test_a_failed_check_of_a_known_supplier_goes_to_review(
+    sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
+) -> None:
+    first = await process(sessionmaker, storage, user, "first")
+    await review(sessionmaker, user, first, DocumentStatus.APPROVED)
+
+    second = await process(sessionmaker, storage, user, "second")  # the same invoice again
+
+    extraction = await latest(sessionmaker, second)
+    assert await status_of(sessionmaker, second) == DocumentStatus.NEEDS_REVIEW
+    assert extraction.routing is not None
+    [reason] = extraction.routing["reasons"]
+    assert (reason["code"], reason["check"]) == ("check_failed", "duplicate")
+    assert reason["message"] == (
+        f"duplicate failed: same supplier and invoice number 1612 as invoice.pdf ({first})"
+    )
+
+
+async def test_each_status_change_leaves_one_audit_event(
+    sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
+) -> None:
+    document_id = await process(sessionmaker, storage, user, "first")
+    await review(sessionmaker, user, document_id, DocumentStatus.APPROVED)
+
+    found = await events(sessionmaker, user, document_id)
+
+    assert trail(found) == [
+        ("uploaded", None, "queued"),
+        ("processing_started", "queued", "processing"),
+        ("routed", "processing", "needs_review"),
+        ("approved", "needs_review", "approved"),
+    ]
+    # People are named; the worker is not a user.
+    assert [event.actor_id for event in found] == [user.user_id, None, None, user.user_id]
+    assert found[0].details["filename"] == "invoice.pdf"
+    assert found[1].details["attempt"] == 1
+    assert found[2].details["routing"]["reasons"][0]["code"] == "new_supplier"
+
+
+async def test_retries_and_failure_are_in_the_audit_log(
+    sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
+) -> None:
+    document_id = await queue_document(sessionmaker, storage, user, max_attempts=2)
+    worker = make_worker(
+        sessionmaker, storage, FakeProvider([LLMUnavailableError("server down")] * 2)
+    )
+
+    assert await worker.run_once() is True
+    assert await worker.run_once() is True
+
+    found = await events(sessionmaker, user, document_id)
+    assert trail(found) == [
+        ("uploaded", None, "queued"),
+        ("processing_started", "queued", "processing"),
+        ("retry_scheduled", "processing", "queued"),
+        ("processing_started", "queued", "processing"),
+        ("failed", "processing", "failed"),
+    ]
+    assert found[2].details["error"] == "LLMUnavailableError: server down"
+    assert found[4].details["error"] == (
+        "gave up after 2 attempts; last: LLMUnavailableError: server down"
+    )
+
+
+async def test_a_change_from_a_status_not_allowed_changes_nothing(
+    sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
+) -> None:
+    document_id = await queue_document(sessionmaker, storage, user)
+
+    async with sessionmaker() as session:
+        repo = DocumentRepository(session, user.tenant_id)
+        before = await repo.change_status(
+            document_id,
+            DocumentStatus.APPROVED,
+            action=AuditAction.APPROVED,
+            actor_id=user.user_id,
+            only_from={DocumentStatus.NEEDS_REVIEW},
+        )
+        other_tenant = DocumentRepository(session, uuid.uuid4())
+        missing = await other_tenant.change_status(
+            document_id, DocumentStatus.APPROVED, action=AuditAction.APPROVED
+        )
+        await session.commit()
+
+    assert (before, missing) == (None, None)
+    assert await status_of(sessionmaker, document_id) == DocumentStatus.QUEUED
+    assert trail(await events(sessionmaker, user, document_id)) == [("uploaded", None, "queued")]
+
+
+async def test_two_first_invoices_at_once_both_go_to_review(
+    sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
+) -> None:
+    """Under the supplier's lock the second one waits, then sees the first is not
+    approved: neither is auto-approved as a known supplier."""
+    copies = [await queue_document(sessionmaker, storage, user, title=t) for t in "ab"]
+    providers = [GatedProvider() for _ in copies]
+    runs = [
+        asyncio.create_task(make_worker(sessionmaker, storage, provider).run_once())
+        for provider in providers
+    ]
+    for provider in providers:
+        await asyncio.wait_for(provider.started.wait(), 5)
+    for provider in providers:
+        provider.release.set()
+    await asyncio.wait_for(asyncio.gather(*runs), 5)
+
+    for document_id in copies:
+        assert "new_supplier" in route_codes(await latest(sessionmaker, document_id))
 
 
 # Tenants -----------------------------------------------------------------------------

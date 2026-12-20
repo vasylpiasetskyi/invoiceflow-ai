@@ -99,7 +99,7 @@ async def test_a_queued_document_is_extracted(
     assert await worker.run_once() is False  # nothing left
 
     document, job = await load(sessionmaker, document_id)
-    assert document.status == DocumentStatus.EXTRACTED
+    assert document.status == DocumentStatus.NEEDS_REVIEW  # a supplier not seen before
     assert (job.status, job.attempts, job.lock_token, job.locked_until, job.last_error) == (
         JobStatus.DONE,
         1,
@@ -157,7 +157,7 @@ async def test_two_workers_never_process_a_job_twice(
     assert provider.calls == len(documents)
     for document_id in documents:
         document, job = await load(sessionmaker, document_id)
-        assert document.status == DocumentStatus.EXTRACTED
+        assert document.status == DocumentStatus.NEEDS_REVIEW  # a supplier not seen before
         assert (job.status, job.attempts) == (JobStatus.DONE, 1)
         assert len(await extractions(sessionmaker, document_id)) == 1
 
@@ -238,7 +238,7 @@ async def test_an_expired_lock_is_taken_over_and_the_old_result_is_dropped(
     assert await asyncio.wait_for(fast_run, 5) is True
 
     document, job = await load(sessionmaker, document_id)
-    assert document.status == DocumentStatus.EXTRACTED
+    assert document.status == DocumentStatus.NEEDS_REVIEW  # a supplier not seen before
     assert (job.status, job.attempts) == (JobStatus.DONE, 2)
     [extraction] = await extractions(sessionmaker, document_id)
     assert extraction.invoice is not None
@@ -272,7 +272,7 @@ async def test_a_lock_that_expires_on_the_last_attempt_fails_the_document(
 # Permanent errors --------------------------------------------------------------------
 
 
-async def test_an_answer_invalid_after_the_retry_fails_at_once(
+async def test_an_answer_invalid_after_the_retry_goes_to_review_at_once(
     sessionmaker: Sessions, storage: MemoryStorage, user: TestUser
 ) -> None:
     document_id = await queue_document(sessionmaker, storage, user)
@@ -280,17 +280,17 @@ async def test_an_answer_invalid_after_the_retry_fails_at_once(
 
     await make_worker(sessionmaker, storage, provider).run_once()
 
+    # Not a failure of the file: the job is done and a person types the fields in.
     document, job = await load(sessionmaker, document_id)
-    assert document.status == DocumentStatus.FAILED
-    assert (job.status, job.attempts, job.last_error) == (
-        JobStatus.DEAD,
-        1,
-        "invalid answer: invalid",
-    )
-    # The failed run is kept, with its cost and why it failed.
+    assert document.status == DocumentStatus.NEEDS_REVIEW
+    assert (job.status, job.attempts) == (JobStatus.DONE, 1)
+    # The run is kept, with its cost and why it failed.
     [extraction] = await extractions(sessionmaker, document_id)
     assert (extraction.invoice, extraction.error, extraction.attempts) == (None, "invalid", 2)
     assert extraction.problems
+    assert extraction.checks is None
+    assert extraction.routing is not None
+    assert [reason["code"] for reason in extraction.routing["reasons"]] == ["extraction_invalid"]
 
 
 async def test_a_pdf_without_text_fails_at_once_without_an_llm_call(
@@ -352,4 +352,4 @@ async def test_sigterm_finishes_the_current_job_then_stops(
 
     assert provider.calls == 1
     statuses = {(await load(sessionmaker, d))[0].status for d in (current, waiting)}
-    assert statuses == {DocumentStatus.EXTRACTED, DocumentStatus.QUEUED}
+    assert statuses == {DocumentStatus.NEEDS_REVIEW, DocumentStatus.QUEUED}

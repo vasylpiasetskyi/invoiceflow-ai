@@ -10,6 +10,7 @@ import uuid
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import Select, delete, func, select, tuple_, update
 from sqlalchemy.dialects.postgresql import distinct_on
@@ -17,6 +18,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
 from invoiceflow.db.models import (
+    AuditAction,
+    AuditEvent,
     Document,
     DocumentStatus,
     Extraction,
@@ -132,13 +135,77 @@ class DocumentRepository:
         await self._session.flush()
         return job
 
-    async def set_status(self, document_id: uuid.UUID, status: DocumentStatus) -> None:
+    async def change_status(
+        self,
+        document_id: uuid.UUID,
+        status: DocumentStatus,
+        *,
+        action: AuditAction,
+        actor_id: uuid.UUID | None = None,
+        details: dict[str, Any] | None = None,
+        only_from: Collection[DocumentStatus] | None = None,
+    ) -> DocumentStatus | None:
+        """Change the status and write its audit event, in the caller's transaction.
+
+        The only way a status changes, so every change has its event. The row is locked
+        first: of two concurrent changes from the same status, the second sees the first
+        one's result. Returns the status before, or None when the document does not
+        exist in this tenant or its status is not in `only_from`; then nothing changes.
+        """
+        before = await self._session.scalar(
+            select(Document.status)
+            .where(Document.tenant_id == self.tenant_id, Document.id == document_id)
+            .with_for_update()
+        )
+        if before is None or (only_from is not None and before not in only_from):
+            return None
         await self._session.execute(
             update(Document)
             .where(Document.tenant_id == self.tenant_id, Document.id == document_id)
             .values(status=status)
             .execution_options(synchronize_session=False)
         )
+        self.add_event(
+            document_id,
+            action,
+            status_before=DocumentStatus(before),
+            status_after=status,
+            actor_id=actor_id,
+            details=details,
+        )
+        return DocumentStatus(before)
+
+    def add_event(
+        self,
+        document_id: uuid.UUID,
+        action: AuditAction,
+        *,
+        status_before: DocumentStatus | None,
+        status_after: DocumentStatus,
+        actor_id: uuid.UUID | None = None,
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        """Append an audit event. The caller commits, with the change it records."""
+        self._session.add(
+            AuditEvent(
+                tenant_id=self.tenant_id,
+                document_id=document_id,
+                actor_id=actor_id,
+                action=action,
+                status_before=status_before,
+                status_after=status_after,
+                details=details or {},
+            )
+        )
+
+    async def events(self, document_id: uuid.UUID) -> list[AuditEvent]:
+        """The document's audit trail, oldest first."""
+        found = await self._session.scalars(
+            select(AuditEvent)
+            .where(AuditEvent.tenant_id == self.tenant_id, AuditEvent.document_id == document_id)
+            .order_by(AuditEvent.id)
+        )
+        return list(found)
 
     def add_extraction(self, extraction: Extraction) -> None:
         """Add a processing run's result. The caller commits."""

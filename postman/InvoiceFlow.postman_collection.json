@@ -1037,7 +1037,7 @@
                   "    pm.execution.setNextRequest(pm.info.requestName);",
                   "} else {",
                   "    pm.collectionVariables.unset(\"pollTries\");",
-                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"extracted\", \"failed\"]));",
+                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\", \"failed\"]));",
                   "}"
                 ]
               }
@@ -1069,7 +1069,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const doc = pm.response.json();",
-                  "pm.test(\"extracted\", () => pm.expect(doc.status).to.eql(\"extracted\"));",
+                  "pm.test(\"extracted and routed\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\"]));",
                   "pm.test(\"the invoice and how it was made\", () => {",
                   "    const ex = doc.extraction;",
                   "    pm.expect(ex.invoice.invoice_number).to.be.a(\"string\").and.not.empty;",
@@ -1178,7 +1178,7 @@
                   "    pm.execution.setNextRequest(pm.info.requestName);",
                   "} else {",
                   "    pm.collectionVariables.unset(\"pollTries\");",
-                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"extracted\", \"failed\"]));",
+                  "    pm.test(\"processing finished\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\", \"failed\"]));",
                   "}"
                 ]
               }
@@ -1210,7 +1210,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const doc = pm.response.json();",
-                  "pm.test(\"extracted\", () => pm.expect(doc.status).to.eql(\"extracted\"));",
+                  "pm.test(\"extracted and routed\", () => pm.expect(doc.status).to.be.oneOf([\"auto_approved\", \"needs_review\"]));",
                   "pm.test(\"arithmetic failed, with the reason\", () => {",
                   "    const arithmetic = doc.checks.results.find((r) => r.name === \"arithmetic\");",
                   "    pm.expect(arithmetic.outcome).to.eql(\"failed\");",

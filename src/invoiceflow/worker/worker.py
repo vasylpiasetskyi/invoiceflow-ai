@@ -1,4 +1,4 @@
-"""The worker: claim a job, extract the invoice, check it, store the result, repeat.
+"""The worker: claim a job, extract the invoice, check it, route it, store it, repeat.
 
 One job at a time per process; run more processes to go faster. No database session
 is held open while the LLM works: the claim, the document read and the result are
@@ -6,8 +6,11 @@ short transactions of their own.
 
 Errors that can pass (LLM server down, timeout, rate limit, storage down) are retried
 with exponential backoff and jitter until the job's attempts run out; then the job is
-dead and the document failed. Errors that cannot pass (missing file, no text layer, an
-answer still invalid after the extractor's own retry) fail the document at once.
+dead and the document failed. Errors that cannot pass (missing file, no text layer)
+fail the document at once. An answer still invalid after the extractor's own retry is
+not a failure of the file: the document goes to review, where a person types the fields.
+
+Every status change writes an audit event in the same transaction.
 """
 
 import asyncio
@@ -21,7 +24,7 @@ from datetime import UTC, date, datetime, timedelta
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from invoiceflow.checks import CheckSettings
-from invoiceflow.db.models import DocumentStatus, Extraction, JobKind
+from invoiceflow.db.models import AuditAction, DocumentStatus, Extraction, JobKind
 from invoiceflow.db.repositories import DocumentRepository
 from invoiceflow.documents.checking import check_invoice
 from invoiceflow.extraction.extractor import ExtractionResult, extract_invoice
@@ -29,6 +32,7 @@ from invoiceflow.extraction.pdf_text import PdfTextError, extract_pdf_text
 from invoiceflow.llm.base import LLMError, Provider
 from invoiceflow.llm.prices import Price
 from invoiceflow.prompts import Prompt
+from invoiceflow.review import route_document
 from invoiceflow.storage.base import ObjectNotFoundError, Storage, StorageError
 from invoiceflow.worker.queue import (
     ClaimedJob,
@@ -113,8 +117,11 @@ class Worker:
             job = await claim_job(session, visibility=self._config.visibility)
             if job is None:
                 return False
-            await DocumentRepository(session, job.tenant_id).set_status(
-                job.document_id, DocumentStatus.PROCESSING
+            await DocumentRepository(session, job.tenant_id).change_status(
+                job.document_id,
+                DocumentStatus.PROCESSING,
+                action=AuditAction.PROCESSING_STARTED,
+                details={"job_id": str(job.id), "attempt": job.attempts},
             )
             await session.commit()
         _log_job(job, "claimed")
@@ -162,10 +169,11 @@ class Worker:
         return await extract_invoice(pdf.text, self._provider, self._prompt, self._prices)
 
     async def _save(self, job: ClaimedJob, result: ExtractionResult) -> None:
-        """Check the invoice, store the run and finish the job, in one transaction.
+        """Check and route the invoice, store the run and finish the job, in one
+        transaction.
 
-        The job change goes first, so a lost lock writes nothing. The checks run inside
-        the transaction, under the duplicate check's advisory lock.
+        The job change goes first, so a lost lock writes nothing. The checks and the
+        new-supplier rule run inside the transaction, under the supplier's advisory lock.
         """
         async with self._sessions() as session:
             extraction = Extraction(
@@ -182,8 +190,8 @@ class Worker:
                 latency_ms=result.latency_ms,
             )
             failed_checks: list[str] = []
+            await complete_job(session, job)
             if result.invoice is not None:
-                await complete_job(session, job)
                 checked = await check_invoice(
                     session,
                     tenant_id=job.tenant_id,
@@ -199,14 +207,27 @@ class Worker:
                 extraction.total = checked.keys.total
                 extraction.invoice_date = checked.keys.invoice_date
                 failed_checks = [str(name) for name in checked.report.failed()]
+                routing = route_document(checked.report, supplier_seen=checked.supplier_seen)
             else:
-                await bury_job(session, job, error=f"invalid answer: {result.error}")
+                # Still invalid after the extractor's retry: a person takes over.
+                routing = route_document(None, supplier_seen=False, extraction_error=result.error)
+            extraction.routing = routing.model_dump(mode="json")
             repo = DocumentRepository(session, job.tenant_id)
             repo.add_extraction(extraction)
-            status = DocumentStatus.EXTRACTED if result.ok else DocumentStatus.FAILED
-            await repo.set_status(job.document_id, status)
+            status = DocumentStatus(routing.route)
+            await repo.change_status(
+                job.document_id,
+                status,
+                action=AuditAction.ROUTED,
+                details={"routing": extraction.routing},
+            )
             await session.commit()
-        _log_job(job, status.value, failed_checks=failed_checks)
+        _log_job(
+            job,
+            status.value,
+            failed_checks=failed_checks,
+            reasons=[str(reason.code) for reason in routing.reasons],
+        )
 
     async def _retry_or_fail(self, job: ClaimedJob, error: str) -> None:
         if job.last_attempt:
@@ -220,8 +241,15 @@ class Worker:
         )
         async with self._sessions() as session:
             await retry_job(session, job, error=error, delay=delay)
-            await DocumentRepository(session, job.tenant_id).set_status(
-                job.document_id, DocumentStatus.QUEUED
+            await DocumentRepository(session, job.tenant_id).change_status(
+                job.document_id,
+                DocumentStatus.QUEUED,
+                action=AuditAction.RETRY_SCHEDULED,
+                details={
+                    "attempt": job.attempts,
+                    "error": error,
+                    "delay_s": round(delay.total_seconds(), 1),
+                },
             )
             await session.commit()
         _log_job(job, "retry later", error=error, delay_s=round(delay.total_seconds(), 1))
@@ -229,8 +257,11 @@ class Worker:
     async def _fail(self, job: ClaimedJob, error: str) -> None:
         async with self._sessions() as session:
             await bury_job(session, job, error=error)
-            await DocumentRepository(session, job.tenant_id).set_status(
-                job.document_id, DocumentStatus.FAILED
+            await DocumentRepository(session, job.tenant_id).change_status(
+                job.document_id,
+                DocumentStatus.FAILED,
+                action=AuditAction.FAILED,
+                details={"error": error},
             )
             await session.commit()
         _log_job(job, "dead", error=error)

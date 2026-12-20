@@ -28,6 +28,8 @@ class ReasonCode(StrEnum):
     CHECK_FAILED = "check_failed"
     # No earlier approved invoice of this supplier in the tenant.
     NEW_SUPPLIER = "new_supplier"
+    # Processed before routing existed; set by the migration that added routing.
+    NOT_ROUTED = "not_routed"
 
 
 class RoutingReason(BaseModel):
