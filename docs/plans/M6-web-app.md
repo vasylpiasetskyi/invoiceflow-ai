@@ -19,9 +19,10 @@ M6 puts a browser UI on top of the same service layer the JSON API uses. Admins 
 6. **Login rate limit.** Failed sign-ins are recorded in `login_attempts` (email, client IP, time). After `LOGIN_MAX_FAILURES_PER_EMAIL` failures for one email, or `LOGIN_MAX_FAILURES_PER_IP` from one IP, within `LOGIN_WINDOW_MINUTES`, sign-in is refused with `429` and the same message whatever the reason. The wrong-email and wrong-password answers are identical, and a wrong email still runs one argon2 verify, so timing does not tell them apart. Old rows are deleted as new ones are written. Behind a proxy the client IP comes from the proxy headers; that setup is M7.
 7. **Demo tenant and "View demo".**
    - `invoiceflow seed-demo [--reset]` creates the tenant `demo` with a viewer user `visitor@demo.invalid` (no password, no API key), imports the dataset's suppliers and purchase orders, and loads all 150 invoices of dataset v1 in dataset order. `--reset` deletes the tenant's documents, extractions, audit events and stored files first; without it, a seeded tenant is left alone.
-   - Each invoice is uploaded through `upload_document` (S3, document row, audit event), and its extraction is the **recorded answer** of qwen3.5:9b from `evals/runs/v1-qwen3.5-9b.jsonl`, with that run's tokens and latency. The checks and routing run with the worker's functions and a fixed reference date. So the demo shows the same model output and the same routing as the committed report, costs nothing, needs no GPU, and gives the same result every time. See open question 1.
+   - Each invoice is uploaded through `upload_document` (S3, document row, audit event), and its extraction is the **recorded answer** of qwen3.5:9b from `evals/runs/v1-qwen3.5-9b.jsonl`, with that run's tokens and latency. The checks and routing run with the worker's functions and the report's reference date. So the demo shows the same model output and the same check results as the committed report, costs nothing, needs no GPU, and gives the same result every time. See open question 1.
+   - **New suppliers.** The app sends a supplier's invoices to review until a person approves one of them; nobody approves in a fresh demo. So the seed acts as a reviewer in one case only: the first invoice of a supplier whose only reason for review is "new supplier" (every check passed) is approved by a seed user, `seed@demo.invalid`, with a comment saying so in the audit log. Everything else follows the app's own rule. The report instead counts a supplier as known after its first invoice, approved or not, so the demo's counts differ from the report's: on dataset v1, 95 auto-approved, 12 approved by the seed and 43 in review, against the report's 102 auto-approved and 48 in review. The demo does not claim the report's routing numbers.
    - The image includes `evals/dataset/v1/` (documents, suppliers, purchase orders) and that one run file; `DEMO_DATA_DIR` says where (set in the image, never hardcoded in code).
-   - `POST /demo` creates a session for the visitor user and redirects to the document list. The visitor is a `viewer`: no upload link, no review buttons, and the server refuses those actions with `403` whatever the page shows. A banner says the data is synthetic and the extractions are recorded from the eval run.
+   - `POST /demo` creates a session for the visitor user and redirects to the document list. The visitor is a `viewer`: no upload link, no review buttons, and the server refuses those actions with `403` whatever the page shows. A banner says the data is synthetic, the extractions are recorded from the eval run, and the first invoice of each supplier was approved by the seed.
 8. **Pages.**
    - **Landing:** what it does in one sentence, the measured numbers from the committed report (with a link to it), "View demo" and "Sign in".
    - **Document list:** status, file name, supplier, invoice number, total, uploaded time; filters for status and dates (the API's filters); keyset pages. Rows still `queued` or `processing` poll their own fragment every few seconds with HTMX and stop when done.
@@ -51,7 +52,7 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 ### T3. Demo seed and "View demo"
 - `invoiceflow seed-demo [--reset]` as in decision 7; the image gets the demo data and `DEMO_DATA_DIR`.
 - `POST /demo` and the demo banner.
-- Integration tests: seeding gives 150 documents with the same routes as the report's qwen3.5:9b column; a second seed without `--reset` changes nothing; `--reset` restores the seeded state after a document was approved; another tenant's data is untouched; "View demo" gives a viewer session on the demo tenant.
+- Integration tests: seeding gives 150 documents with the recorded extractions and the routes described in decision 7; a second seed without `--reset` changes nothing; `--reset` restores the seeded state after a document was approved; another tenant's data is untouched; "View demo" gives a viewer session on the demo tenant.
 
 ### T4. Document list and export
 - The list page with filters, pages, live status polling, and the export links.
@@ -78,7 +79,7 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 
 - [ ] ruff, mypy, pytest green; CI green on the branch, including Newman and the CSS check; no test calls a real LLM.
 - [ ] Integration tests prove: sessions, CSRF and the login rate limit work as described; a viewer cannot upload or review; no page shows or acts on another tenant's documents.
-- [ ] `seed-demo --reset` restores the demo, and its routes match the committed report.
+- [ ] `seed-demo --reset` restores the demo, with the recorded extractions and the routes described in decision 7.
 - [ ] Landing page to a sample invoice's fields and checks in under a minute, checked by hand.
 - [ ] An admin uploads and reviews in the browser.
 

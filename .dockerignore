@@ -1,4 +1,4 @@
-# Only pyproject.toml, uv.lock, LICENSE, src/ and alembic.ini are needed in the image.
+# Only pyproject.toml, uv.lock, LICENSE, src/, alembic.ini and the demo data go in the image.
 .git
 .github
 .claude
@@ -12,6 +12,11 @@
 docs
 tests
 evals
+# ...except the demo data that `invoiceflow seed-demo` loads.
+!evals/dataset/v1/documents/*.pdf
+!evals/dataset/v1/suppliers.json
+!evals/dataset/v1/purchase_orders.json
+!evals/runs/v1-qwen3.5-9b.jsonl
 postman
 *.md
 Dockerfile

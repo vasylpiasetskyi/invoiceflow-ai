@@ -7,6 +7,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from invoiceflow.auth.sessions import SignedIn
 from invoiceflow.db.models import Role
+from invoiceflow.demo.seed import DEMO_TENANT
 from invoiceflow.web.auth import HOME, CurrentUser
 from invoiceflow.web.rendering import render
 
@@ -18,6 +19,7 @@ def page_context(signed_in: SignedIn, **values: Any) -> dict[str, Any]:
     return {
         "user": signed_in.principal,
         "is_admin": signed_in.principal.role is Role.ADMIN,
+        "is_demo": signed_in.principal.tenant_name == DEMO_TENANT,
         "csrf_token": signed_in.csrf_token,
         **values,
     }

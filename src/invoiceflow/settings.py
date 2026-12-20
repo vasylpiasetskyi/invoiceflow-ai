@@ -6,6 +6,7 @@ such as migrations, bucket setup and eval runs work with only the variables they
 
 from decimal import Decimal
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Literal, Self
 
 from pydantic import BeforeValidator, Field, SecretStr, field_validator, model_validator
@@ -131,6 +132,12 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     login_max_failures_per_email: int = Field(default=5, gt=0)
     login_max_failures_per_ip: int = Field(default=20, gt=0)
     login_window_minutes: int = Field(default=15, gt=0)
+
+    # The demo seed: the synthetic dataset (PDFs, suppliers, purchase orders) and the
+    # recorded answers of one eval run. The defaults work from a checkout of the repo;
+    # the image sets both to its own copy.
+    demo_dataset_dir: Path = Path("evals/dataset/v1")
+    demo_run_file: Path = Path("evals/runs/v1-qwen3.5-9b.jsonl")
 
     def check_settings(self) -> CheckSettings:
         return CheckSettings(

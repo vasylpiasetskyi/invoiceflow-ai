@@ -131,6 +131,14 @@ class DocumentRepository:
             )
         )
 
+    async def add(self, document: Document) -> None:
+        """Add a new document without a job (its extraction comes from elsewhere, as in
+        the demo seed). The caller commits."""
+        if document.tenant_id != self.tenant_id:
+            raise ValueError("document belongs to another tenant")
+        self._session.add(document)
+        await self._session.flush()
+
     async def add_with_extract_job(self, document: Document, *, max_attempts: int) -> Job:
         """Add a new document and the job that will process it. The caller commits.
 

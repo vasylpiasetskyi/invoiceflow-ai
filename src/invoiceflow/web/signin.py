@@ -1,15 +1,20 @@
-"""Sign in and sign out."""
+"""Sign in, "View demo" and sign out."""
 
 from datetime import timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Form, Request, status
+from fastapi import APIRouter, Form, HTTPException, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from invoiceflow.api.deps import AppSettings, SessionDep
-from invoiceflow.auth.sessions import end_session, start_session
+from invoiceflow.auth.sessions import NewSession, end_session, start_session
 from invoiceflow.auth.signin import SignInError, SignInLimits, TooManyAttemptsError, sign_in
-from invoiceflow.web.auth import COOKIE, CurrentUser, MaybeUser, SameOrigin, safe_next
+from invoiceflow.db.models import User
+from invoiceflow.demo.seed import DEMO_TENANT, VISITOR_EMAIL
+from invoiceflow.settings import Settings
+from invoiceflow.web.auth import COOKIE, HOME, CurrentUser, MaybeUser, SameOrigin, safe_next
 from invoiceflow.web.rendering import render
 
 router = APIRouter(include_in_schema=False)
@@ -66,18 +71,41 @@ async def sign_in_form(
             request, next_page=safe_next(next), email=email, error=str(error), status=code
         )
 
-    # A new session every time, and the one this browser had (if any) ends.
+    new = await _new_session(request, session, settings, user, tenant_name)
+    return _signed_in(new, settings, safe_next(next))
+
+
+@router.post("/demo", dependencies=[SameOrigin])
+async def view_demo(request: Request, session: SessionDep, settings: AppSettings) -> Response:
+    """A read-only session on the demo tenant, for anyone: no account needed."""
+    visitor = await session.scalar(select(User).where(User.email == VISITOR_EMAIL))
+    if visitor is None:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="The demo is not loaded yet. An admin loads it with: invoiceflow seed-demo",
+        )
+    new = await _new_session(request, session, settings, visitor, DEMO_TENANT)
+    return _signed_in(new, settings, HOME)
+
+
+async def _new_session(
+    request: Request, session: AsyncSession, settings: Settings, user: User, tenant_name: str
+) -> NewSession:
+    """A new session every time; the one this browser had (if any) ends. Commits."""
     if old := request.cookies.get(COOKIE):
         await end_session(session, old)
     max_age = timedelta(hours=settings.session_max_age_hours)
     new = await start_session(session, user, tenant_name, max_age=max_age)
     await session.commit()
+    return new
 
-    response = RedirectResponse(safe_next(next), status_code=status.HTTP_303_SEE_OTHER)
+
+def _signed_in(new: NewSession, settings: Settings, location: str) -> Response:
+    response = RedirectResponse(location, status_code=status.HTTP_303_SEE_OTHER)
     response.set_cookie(
         COOKIE,
         new.token,
-        max_age=int(max_age.total_seconds()),
+        max_age=settings.session_max_age_hours * 3600,
         path="/",
         secure=settings.session_cookie_secure,
         httponly=True,
