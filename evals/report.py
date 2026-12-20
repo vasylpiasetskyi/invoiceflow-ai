@@ -13,7 +13,8 @@ from evals.metrics import SCORING_RULES, LineItemScore, ModelMetrics, Ratio
 
 # 2: several predictions files, each with its run details.
 # 3: business checks: setup, a ground-truth run, and every miss and false alarm.
-REPORT_FORMAT_VERSION = 3
+# 4: routing: the routing version, reasons per run, injected problems auto-approved.
+REPORT_FORMAT_VERSION = 4
 
 
 @dataclass(frozen=True)
@@ -48,6 +49,16 @@ class ReportHeader:
 
 
 @dataclass(frozen=True)
+class RoutingSection:
+    """The review routing, when the report ran it (`evals.run --routing`)."""
+
+    version: str
+    reasons: dict[str, dict[str, int]]  # documents per reason, by run label
+    problems_auto_approved: dict[str, list[str]]  # doc ids, by run label
+    injected: int  # documents with an injected problem
+
+
+@dataclass(frozen=True)
 class ChecksSection:
     """The business checks, when the report ran them (`evals.run --checks`)."""
 
@@ -55,6 +66,7 @@ class ChecksSection:
     ground_truth: Run  # the same checks on the printed values
     date_alarms: dict[str, int]  # by run label, ground truth included
     flags: dict[str, list[Flag]]  # misses and false alarms, by run label
+    routing: RoutingSection | None = None
 
 
 # JSON -----------------------------------------------------------------------------------
@@ -136,6 +148,20 @@ def checks_to_dict(checks: ChecksSection) -> dict[str, Any]:
             ]
             for label, flags in checks.flags.items()
         },
+        "routing": _routing_to_dict(checks),
+    }
+
+
+def _routing_to_dict(checks: ChecksSection) -> dict[str, Any] | None:
+    routing = checks.routing
+    if routing is None:
+        return None
+    return {
+        "version": routing.version,
+        "ground_truth": metrics_to_dict(checks.ground_truth.metrics)["routing"],
+        "reasons": routing.reasons,
+        "injected_problems": routing.injected,
+        "injected_problems_auto_approved": routing.problems_auto_approved,
     }
 
 
@@ -367,6 +393,9 @@ def render_markdown(
     ]
     if checks is not None:
         out += _checks_section(checks, runs)
+        if checks.routing is not None:
+            out += ["", "## Routing", ""]
+            out += _routing_section(checks, checks.routing, runs)
     elif all(run.metrics.checks is None for run in runs):
         out.append("Not available: these predictions have no check results.")
     else:
@@ -447,6 +476,62 @@ def _checks_section(checks: ChecksSection, runs: list[Run]) -> list[str]:
         out += [f"- `{flag.doc_id}` {flag.kind}, {flag.problem}: {flag.detail}" for flag in flags]
         if flags:
             out.append("")
+    return out
+
+
+def _routing_section(checks: ChecksSection, routing: RoutingSection, runs: list[Run]) -> list[str]:
+    all_runs = [checks.ground_truth, *runs]
+    labels = [_checks_label(checks, run) for run in all_runs]
+    out = [
+        f"Routing `{routing.version}` sends a document to review when the model's answer "
+        "was invalid, when a check failed, or when its supplier is seen for the first "
+        "time; otherwise it is auto-approved. Documents are routed in dataset order with "
+        "the checks above. A supplier counts as seen after its first document in the run, "
+        "as if a reviewer approved that one. A wrong extraction is one with any field or "
+        "line item different from the truth.",
+        "",
+    ]
+
+    def ratio_row(name: str, pick: str) -> list[str]:
+        return [
+            name,
+            *(
+                percent(getattr(run.metrics.routing, pick))
+                if run.metrics.routing
+                else NOT_AVAILABLE
+                for run in all_runs
+            ),
+        ]
+
+    rows = [
+        ratio_row("Auto-approved", "auto_approved"),
+        ratio_row("Wrong extractions sent to review", "wrong_caught"),
+        ratio_row("Auto-approved but wrong", "auto_approved_wrong"),
+        [
+            "Injected problems auto-approved",
+            *(
+                f"{len(routing.problems_auto_approved.get(label, []))} of {routing.injected}"
+                for label in labels
+            ),
+        ],
+    ]
+    keys = sorted({key for label in labels for key in routing.reasons.get(label, {})})
+    rows += [
+        [f"Reason: {key}", *(str(routing.reasons.get(label, {}).get(key, 0)) for label in labels)]
+        for key in keys
+    ]
+    out += _table(["Metric", "ground truth", *(run.label for run in runs)], rows)
+    out += [
+        "",
+        "A document can have several reasons, so the reason rows count documents per "
+        "reason and do not add up to the documents in review.",
+    ]
+    missed = {label: ids for label, ids in routing.problems_auto_approved.items() if ids}
+    if missed:
+        out += ["", "Injected problems that were auto-approved:", ""]
+        out += [
+            f"- **{label}**: {', '.join(f'`{i}`' for i in ids)}" for label, ids in missed.items()
+        ]
     return out
 
 

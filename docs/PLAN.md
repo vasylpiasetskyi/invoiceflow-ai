@@ -70,12 +70,14 @@ Done when: checks are unit tested and their recall on injected problems is in a 
 
 ## M5. Review and audit, API first
 
-- [ ] Routing rules from `CLAUDE.md`; every review item lists its reasons
-- [ ] API: review queue, correct fields, approve, reject (admin only); Postman requests added
-- [ ] Corrections stored; audit log of every state change with actor and timestamp, exposed in the detail endpoint
-- [ ] Routing metrics in the report: auto-approved share, share of wrong extractions caught
+- [x] Routing rules from `CLAUDE.md`; every review item lists its reasons
+- [x] API: review queue, correct fields, approve, reject (admin only); Postman requests added
+- [x] Corrections stored; audit log of every state change with actor and timestamp, exposed in the detail endpoint
+- [x] Routing metrics in the report: auto-approved share, share of wrong extractions caught
 
 Done when: review works end to end from Postman and routing metrics are reported.
+
+Scope note: the routing rule "low agreement across a cheap re-check" from `CLAUDE.md` is not built in M5. It needs a second LLM call per document and its own measurement; it is one of the options for the measured improvement attempt in M8.
 
 ## M6. Web app
 

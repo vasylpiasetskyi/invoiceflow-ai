@@ -22,7 +22,7 @@ from pathlib import PurePosixPath, PureWindowsPath
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from invoiceflow.db.models import Document, DocumentStatus
+from invoiceflow.db.models import AuditAction, Document, DocumentStatus
 from invoiceflow.db.repositories import DocumentRepository
 from invoiceflow.guards.pdf import check_pdf
 from invoiceflow.storage.base import Storage, StorageError, new_document_key
@@ -97,6 +97,14 @@ async def upload_document(
     )
     try:
         await documents.add_with_extract_job(document, max_attempts=limits.job_max_attempts)
+        documents.add_event(
+            document.id,
+            AuditAction.UPLOADED,
+            status_before=None,
+            status_after=DocumentStatus.QUEUED,
+            actor_id=user_id,
+            details={"filename": document.original_filename, "file_sha256": file_sha256},
+        )
         await session.commit()
     except IntegrityError:
         await session.rollback()

@@ -8,9 +8,12 @@ the date checks from changing with the calendar.
 Failed checks become the prediction's `problems`, which `evals.metrics` scores against
 the injected problems. `date_sanity` has no injected problem; its flags are counted
 and listed as false alarms.
+
+With routing, each document is also routed by the worker's rules (`route_document`),
+which fills the prediction's `route` for the routing metrics.
 """
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from datetime import date
@@ -35,6 +38,7 @@ from invoiceflow.checks import (
 )
 from invoiceflow.extraction.schema import Invoice
 from invoiceflow.masterdata.importer import read_master_data
+from invoiceflow.review import ReasonCode, Routing, route_document
 
 # Which check is meant to catch which injected problem.
 CHECK_PROBLEM: dict[CheckName, ProblemKind] = {
@@ -78,9 +82,14 @@ class Flag:
 @dataclass(frozen=True)
 class CheckedRun:
     label: str
-    predictions: list[Prediction]  # with `problems` filled from the failed checks
+    # With `problems` filled from the failed checks, and `route` when routing ran.
+    predictions: list[Prediction]
     flags: list[Flag]
     date_alarms: int
+    # Routing only: documents per reason ("check_failed: arithmetic", "new_supplier"),
+    # and invoices with an injected problem that were auto-approved anyway.
+    reasons: Counter[str]
+    problems_auto_approved: list[str]
 
 
 def dataset_vendor(dataset_dir: Path) -> VendorMaster:
@@ -134,18 +143,22 @@ def apply_checks(
     truths: Sequence[DocumentTruth],
     predictions: Sequence[Prediction],
     context: CheckContext,
+    *,
+    routing: bool = False,
 ) -> list[CheckedRun]:
     """One checked run per model and prompt version, in the order they first appear."""
     groups: dict[tuple[str, str], list[Prediction]] = defaultdict(list)
     for prediction in predictions:
         groups[(prediction.model, prediction.prompt_version)].append(prediction)
     return [
-        _checked(f"{model} (prompt {prompt})", truths, group, context)
+        _checked(f"{model} (prompt {prompt})", truths, group, context, routing=routing)
         for (model, prompt), group in groups.items()
     ]
 
 
-def ground_truth_run(truths: Sequence[DocumentTruth], context: CheckContext) -> CheckedRun:
+def ground_truth_run(
+    truths: Sequence[DocumentTruth], context: CheckContext, *, routing: bool = False
+) -> CheckedRun:
     """The checks on the printed values: what the check logic alone gets right."""
     predictions = [
         Prediction(
@@ -156,7 +169,7 @@ def ground_truth_run(truths: Sequence[DocumentTruth], context: CheckContext) -> 
         )
         for truth in truths
     ]
-    return _checked(GROUND_TRUTH, truths, predictions, context)
+    return _checked(GROUND_TRUTH, truths, predictions, context, routing=routing)
 
 
 def _checked(
@@ -164,12 +177,17 @@ def _checked(
     truths: Sequence[DocumentTruth],
     predictions: Sequence[Prediction],
     context: CheckContext,
+    *,
+    routing: bool,
 ) -> CheckedRun:
     by_doc = {prediction.doc_id: prediction for prediction in predictions}
     reports = check_invoices(truths, {doc_id: p.invoice for doc_id, p in by_doc.items()}, context)
     checked: list[Prediction] = []
     flags: list[Flag] = []
     date_alarms = 0
+    reasons: Counter[str] = Counter()
+    problems_auto_approved: list[str] = []
+    seen_suppliers: set[str] = set()
     for truth in truths:
         prediction = by_doc.get(truth.doc_id)
         if prediction is None:
@@ -179,7 +197,15 @@ def _checked(
             {r.name: r for r in report.results if r.outcome is Outcome.FAILED} if report else {}
         )
         flagged = [CHECK_PROBLEM[name] for name in failed if name in CHECK_PROBLEM]
-        checked.append(prediction.model_copy(update={"problems": flagged}))
+        update: dict[str, object] = {"problems": flagged}
+        if routing:
+            route = _route(prediction, report, context, seen_suppliers)
+            update["route"] = route.route if isinstance(route, Routing) else route
+            if isinstance(route, Routing):
+                reasons.update(_reason_key(reason.code, reason.check) for reason in route.reasons)
+            if truth.problems and update["route"] == "auto_approved":
+                problems_auto_approved.append(truth.doc_id)
+        checked.append(prediction.model_copy(update=update))
 
         injected = {problem.kind: problem.detail for problem in truth.problems}
         for name, kind in CHECK_PROBLEM.items():
@@ -191,6 +217,33 @@ def _checked(
                 )
         if CheckName.DATE_SANITY in failed:
             date_alarms += 1
-            reasons = "; ".join(failed[CheckName.DATE_SANITY].reasons)
-            flags.append(Flag(truth.doc_id, "false alarm", CheckName.DATE_SANITY.value, reasons))
-    return CheckedRun(label, checked, flags, date_alarms)
+            found = "; ".join(failed[CheckName.DATE_SANITY].reasons)
+            flags.append(Flag(truth.doc_id, "false alarm", CheckName.DATE_SANITY.value, found))
+    return CheckedRun(label, checked, flags, date_alarms, reasons, problems_auto_approved)
+
+
+def _route(
+    prediction: Prediction,
+    report: CheckReport | None,
+    context: CheckContext,
+    seen_suppliers: set[str],
+) -> Routing | str:
+    """The worker's routing for one document; "failed" when the worker would fail it.
+
+    A supplier counts as seen after its first document in the run, as if a reviewer
+    approved that one. Without an invoice: an answer that failed validation goes to
+    review, like in the worker; any other failure (the LLM server, the file) fails.
+    """
+    if prediction.invoice is None or report is None:
+        if not prediction.validation_problems:
+            return "failed"
+        return route_document(None, supplier_seen=False, extraction_error=prediction.error)
+    key = invoice_keys(prediction.invoice, context.vendor).supplier_key
+    routed = route_document(report, supplier_seen=key is not None and key in seen_suppliers)
+    if key is not None:
+        seen_suppliers.add(key)
+    return routed
+
+
+def _reason_key(code: ReasonCode, check: CheckName | None) -> str:
+    return f"{code}: {check}" if check else str(code)

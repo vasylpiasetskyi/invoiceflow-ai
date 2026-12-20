@@ -139,7 +139,7 @@ async def test_detail_shows_the_latest_extraction(
     client: TestClient, sessionmaker: Sessions
 ) -> None:
     admin = await new_user(sessionmaker, "admin@acme.test")
-    document = await add_document(sessionmaker, admin, status=DocumentStatus.EXTRACTED)
+    document = await add_document(sessionmaker, admin, status=DocumentStatus.NEEDS_REVIEW)
     await add_extraction(sessionmaker, document, None, at=T0, error="LLM timed out")
     invoice = Invoice(
         supplier_name="Nordwind Supplies",
@@ -308,7 +308,7 @@ async def test_export_as_json_includes_the_invoice_and_line_items(
     client: TestClient, sessionmaker: Sessions
 ) -> None:
     admin = await new_user(sessionmaker, "admin@acme.test")
-    done = await add_document(sessionmaker, admin, at=T0, status=DocumentStatus.EXTRACTED)
+    done = await add_document(sessionmaker, admin, at=T0, status=DocumentStatus.APPROVED)
     invoice = Invoice(invoice_number="INV-1", line_items=[LineItem(description="A")])
     await add_extraction(sessionmaker, done, invoice, at=T0)
     waiting = await add_document(sessionmaker, admin, at=T0 + timedelta(minutes=1))

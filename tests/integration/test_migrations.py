@@ -39,7 +39,7 @@ def test_upgrade_to_head_then_downgrade_to_base(
     head = ScriptDirectory.from_config(alembic_config).get_current_head()
 
     command.upgrade(alembic_config, "head")
-    assert current_revision(sync_engine) == head == "0004"
+    assert current_revision(sync_engine) == head == "0006"
 
     command.downgrade(alembic_config, "base")
     assert current_revision(sync_engine) is None
@@ -79,4 +79,61 @@ def test_head_creates_every_table(alembic_config: Config, sync_engine: Engine) -
         "suppliers",
         "purchase_orders",
         "purchase_order_lines",
+        "audit_events",
+        "corrections",
     }
+
+
+def test_extracted_documents_move_to_review_with_a_reason_and_back(
+    alembic_config: Config, sync_engine: Engine
+) -> None:
+    """0005: nothing processed before routing existed is approved without a person."""
+    command.upgrade(alembic_config, "0004")
+    with sync_engine.begin() as conn:
+        tenant = conn.execute(
+            text("INSERT INTO tenants (id, name) VALUES (gen_random_uuid(), 't') RETURNING id")
+        ).scalar_one()
+        documents = {}
+        for status in ("extracted", "failed"):
+            documents[status] = conn.execute(
+                text(
+                    "INSERT INTO documents (id, tenant_id, status, file_sha256, storage_key, "
+                    "original_filename, size_bytes, pages) VALUES (gen_random_uuid(), :t, "
+                    ":s, :s, :s, 'a.pdf', 1, 1) RETURNING id"
+                ),
+                {"t": tenant, "s": status},
+            ).scalar_one()
+        for minute in (0, 1):  # two runs of the extracted document; the latest is routed
+            conn.execute(
+                text(
+                    "INSERT INTO extractions (id, tenant_id, document_id, invoice, problems, "
+                    "model, prompt_id, attempts, input_tokens, output_tokens, latency_ms, "
+                    "created_at) VALUES (gen_random_uuid(), :t, :d, '{}', '[]', 'm', 'p', 1, "
+                    "0, 0, 0, now() + make_interval(mins => :m))"
+                ),
+                {"t": tenant, "d": documents["extracted"], "m": minute},
+            )
+
+    command.upgrade(alembic_config, "0005")
+
+    with sync_engine.connect() as conn:
+        statuses = dict(conn.execute(text("SELECT id, status FROM documents")).all())
+        assert statuses == {
+            documents["extracted"]: "needs_review",
+            documents["failed"]: "failed",
+        }
+        routings = conn.execute(
+            text("SELECT routing FROM extractions ORDER BY created_at")
+        ).scalars()
+        older, newer = list(routings)
+        assert older is None
+        assert newer["reasons"][0]["code"] == "not_routed"
+        assert conn.execute(
+            text("SELECT document_id, action, status_before, status_after FROM audit_events")
+        ).all() == [(documents["extracted"], "routed", "extracted", "needs_review")]
+
+    command.downgrade(alembic_config, "0004")
+
+    with sync_engine.connect() as conn:
+        statuses = dict(conn.execute(text("SELECT id, status FROM documents")).all())
+        assert statuses[documents["extracted"]] == "extracted"

@@ -117,6 +117,8 @@ def alembic_config(database_url: str) -> Config:
 
 
 TABLES = (
+    "corrections",
+    "audit_events",
     "jobs",
     "extractions",
     "documents",

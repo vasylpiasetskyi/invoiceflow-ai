@@ -1,5 +1,5 @@
-"""ORM models: tenants, users, API keys, documents, extractions, the job queue and the
-vendor master (suppliers and purchase orders).
+"""ORM models: tenants, users, API keys, documents, extractions, the job queue, the
+vendor master (suppliers and purchase orders), the audit log and review corrections.
 
 Every tenant-owned table has `tenant_id`. Rows that point at another tenant-owned row
 use a composite foreign key `(tenant_id, <id>)`, so the database itself refuses, for
@@ -13,11 +13,13 @@ from enum import StrEnum
 from typing import Any
 
 from sqlalchemy import (
+    BigInteger,
     CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
+    Identity,
     Index,
     Integer,
     Numeric,
@@ -40,8 +42,27 @@ class Role(StrEnum):
 class DocumentStatus(StrEnum):
     QUEUED = "queued"
     PROCESSING = "processing"
-    EXTRACTED = "extracted"
+    AUTO_APPROVED = "auto_approved"  # routing found nothing for a person to look at
+    NEEDS_REVIEW = "needs_review"  # routing listed reasons; waits for a reviewer
+    APPROVED = "approved"  # by a reviewer
+    REJECTED = "rejected"  # by a reviewer
+    FAILED = "failed"  # could not be processed: the file, or retries used up
+
+
+class ExtractionSource(StrEnum):
+    MODEL = "model"  # the LLM read the PDF
+    REVIEW = "review"  # a reviewer corrected the previous extraction
+
+
+class AuditAction(StrEnum):
+    UPLOADED = "uploaded"
+    PROCESSING_STARTED = "processing_started"
+    ROUTED = "routed"
+    RETRY_SCHEDULED = "retry_scheduled"
     FAILED = "failed"
+    CORRECTED = "corrected"
+    APPROVED = "approved"
+    REJECTED = "rejected"
 
 
 class JobStatus(StrEnum):
@@ -143,6 +164,7 @@ class Extraction(Base):
 
     __tablename__ = "extractions"
     __table_args__ = (
+        CheckConstraint(_one_of("source", ExtractionSource), name="source"),
         ForeignKeyConstraint(
             ["tenant_id", "document_id"],
             ["documents.tenant_id", "documents.id"],
@@ -174,6 +196,12 @@ class Extraction(Base):
     invoice_number_key: Mapped[str | None] = mapped_column(String(100))
     total: Mapped[Decimal | None] = mapped_column(Numeric(18, 4))
     invoice_date: Mapped[date | None] = mapped_column(Date)
+    # Where the invoice came from; a review correction is a new extraction of its own.
+    source: Mapped[str] = mapped_column(
+        String(20), default=ExtractionSource.MODEL, server_default=ExtractionSource.MODEL
+    )
+    # The routing decision for this extraction (`Routing` as JSON); None before routing.
+    routing: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
 
 
@@ -285,3 +313,61 @@ class PurchaseOrderLine(Base):
     description: Mapped[str] = mapped_column(String(500))
     quantity: Mapped[Decimal] = mapped_column(Numeric(14, 4))
     unit_price: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+
+
+class AuditEvent(Base):
+    """One change to a document, written in the same transaction as the change.
+
+    Append-only: the repositories add events and never change or delete them. The id is
+    a sequence, so events of one transaction (which share `now()`) keep their order.
+    """
+
+    __tablename__ = "audit_events"
+    __table_args__ = (
+        CheckConstraint(_one_of("action", AuditAction), name="action"),
+        ForeignKeyConstraint(
+            ["tenant_id", "document_id"],
+            ["documents.tenant_id", "documents.id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(["tenant_id", "actor_id"], ["users.tenant_id", "users.id"]),
+        Index("ix_audit_events_document_id_id", "document_id", "id"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    document_id: Mapped[uuid.UUID] = mapped_column()
+    actor_id: Mapped[uuid.UUID | None] = mapped_column()  # None: the worker
+    action: Mapped[str] = mapped_column(String(30))
+    status_before: Mapped[str | None] = mapped_column(String(20))  # None: a new document
+    status_after: Mapped[str] = mapped_column(String(20))
+    details: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
+
+
+class Correction(Base):
+    """One field a reviewer changed. The corrected invoice itself is the review
+    extraction this row points to; these rows keep what changed, by whom, from what."""
+
+    __tablename__ = "corrections"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["tenant_id", "document_id"],
+            ["documents.tenant_id", "documents.id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(["tenant_id", "actor_id"], ["users.tenant_id", "users.id"]),
+        Index("ix_corrections_document_id_created_at", "document_id", "created_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    document_id: Mapped[uuid.UUID] = mapped_column()
+    extraction_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("extractions.id", ondelete="CASCADE"), index=True
+    )
+    actor_id: Mapped[uuid.UUID] = mapped_column()
+    field: Mapped[str] = mapped_column(String(50))  # an `Invoice` field name
+    old_value: Mapped[Any] = mapped_column(JSONB, nullable=True)  # as JSON; null if empty
+    new_value: Mapped[Any] = mapped_column(JSONB, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())

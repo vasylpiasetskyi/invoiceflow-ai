@@ -346,7 +346,7 @@ def test_several_files_with_run_details_and_findings(tmp_path: Path) -> None:
     )
 
     report = json.loads(json_path.read_text())
-    assert report["report_format_version"] == 3
+    assert report["report_format_version"] == 4
     assert report["business_checks"] is None  # not asked for
     assert [item["file"] for item in report["predictions"]] == ["a.jsonl", "b.jsonl"]
     assert report["predictions"][1]["run"]["settings"]["model"] == "model-b"
