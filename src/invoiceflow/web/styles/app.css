@@ -1,6 +1,7 @@
 /* Source for static/app.css. Build with scripts/build-css.sh; commit the result. */
 @import "tailwindcss";
 @source "../templates";
+@source "../rendering.py";
 
 /* The theme is a class on <html>, set by static/theme.js before the first paint. */
 @custom-variant dark (&:where(.dark, .dark *));

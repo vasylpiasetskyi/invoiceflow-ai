@@ -12,7 +12,7 @@ from decimal import Decimal
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response, status
-from pydantic import AwareDatetime, BaseModel, ConfigDict, TypeAdapter, ValidationError
+from pydantic import AwareDatetime, BaseModel, ConfigDict, ValidationError
 
 # request.form() gives Starlette's UploadFile (FastAPI's is a subclass of it).
 from starlette.datastructures import UploadFile
@@ -20,7 +20,7 @@ from starlette.datastructures import UploadFile
 from invoiceflow.api.auth import AdminUser, CurrentUser
 from invoiceflow.api.deps import AppSettings, SessionDep, StorageDep
 from invoiceflow.api.pagination import InvalidCursorError, decode_cursor, encode_cursor
-from invoiceflow.checks import CheckName, CheckReport
+from invoiceflow.checks import CheckReport
 from invoiceflow.db.models import (
     AuditEvent,
     Document,
@@ -31,11 +31,13 @@ from invoiceflow.db.models import (
 )
 from invoiceflow.db.repositories import DocumentFilter, DocumentRepository, Position
 from invoiceflow.documents.export import (
+    ExportItem,
     TooManyToExportError,
     collect_rows,
     stored_checks,
     stored_invoice,
     to_csv,
+    to_json,
 )
 from invoiceflow.documents.upload import UploadLimits, upload_document
 from invoiceflow.extraction.schema import Invoice
@@ -174,18 +176,6 @@ class DocumentDetail(DocumentOut):
 class DownloadOut(BaseModel):
     url: str
     expires_in: int  # seconds
-
-
-class ExportItem(BaseModel):
-    id: uuid.UUID
-    status: DocumentStatus
-    original_filename: str
-    created_at: datetime
-    invoice: Invoice | None
-    failed_checks: list[CheckName] | None  # null when there are no check results
-
-
-_EXPORT_JSON = TypeAdapter(list[ExportItem])
 
 
 def _reject(code: int, detail: str) -> HTTPException:
@@ -360,19 +350,8 @@ async def export_documents(
             media_type="text/csv; charset=utf-8",
             headers={"Content-Disposition": 'attachment; filename="documents.csv"'},
         )
-    items = [
-        ExportItem(
-            id=row.document.id,
-            status=DocumentStatus(row.document.status),
-            original_filename=row.document.original_filename,
-            created_at=row.document.created_at,
-            invoice=row.invoice,
-            failed_checks=row.checks.failed() if row.checks else None,
-        )
-        for row in rows
-    ]
     return Response(
-        content=_EXPORT_JSON.dump_json(items),
+        content=to_json(rows),
         media_type="application/json",
         headers={"Content-Disposition": 'attachment; filename="documents.json"'},
     )

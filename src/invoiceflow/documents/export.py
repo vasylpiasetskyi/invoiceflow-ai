@@ -9,14 +9,15 @@ such as `-12.50` are left as they are.
 import csv
 import io
 import re
+import uuid
 from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
 
-from pydantic import ValidationError
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from invoiceflow.checks import CheckReport
-from invoiceflow.db.models import Document, Extraction
+from invoiceflow.checks import CheckName, CheckReport
+from invoiceflow.db.models import Document, DocumentStatus, Extraction
 from invoiceflow.db.repositories import DocumentFilter, DocumentRepository, Position
 from invoiceflow.extraction.schema import Invoice
 
@@ -142,3 +143,32 @@ def to_csv(rows: list[ExportRow]) -> str:
     for row in rows:
         writer.writerow([safe_cell(_text(value)) for value in _csv_values(row)])
     return out.getvalue()
+
+
+class ExportItem(BaseModel):
+    """One document in a JSON export."""
+
+    id: uuid.UUID
+    status: DocumentStatus
+    original_filename: str
+    created_at: datetime
+    invoice: Invoice | None
+    failed_checks: list[CheckName] | None  # null when there are no check results
+
+
+_EXPORT_JSON = TypeAdapter(list[ExportItem])
+
+
+def to_json(rows: list[ExportRow]) -> bytes:
+    items = [
+        ExportItem(
+            id=row.document.id,
+            status=DocumentStatus(row.document.status),
+            original_filename=row.document.original_filename,
+            created_at=row.document.created_at,
+            invoice=row.invoice,
+            failed_checks=row.checks.failed() if row.checks else None,
+        )
+        for row in rows
+    ]
+    return _EXPORT_JSON.dump_json(items)

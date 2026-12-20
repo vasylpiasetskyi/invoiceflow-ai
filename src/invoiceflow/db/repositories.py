@@ -8,7 +8,7 @@ does not query tenant-owned tables directly.
 import hashlib
 import uuid
 from collections.abc import Collection, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Any
 
@@ -87,6 +87,16 @@ class DocumentRepository:
             )
         query = query.order_by(Document.created_at, Document.id).limit(limit)
         return list(await self._session.scalars(query))
+
+    async def status_counts(self, filters: DocumentFilter) -> dict[DocumentStatus, int]:
+        """How many documents of each status match the filters (their status ignored)."""
+        query = (
+            self._filtered(replace(filters, status=None))
+            .with_only_columns(Document.status, func.count())
+            .group_by(Document.status)
+        )
+        rows = await self._session.execute(query)
+        return {DocumentStatus(status): count for status, count in rows}
 
     def _filtered(self, filters: DocumentFilter) -> Select[Document]:
         query = select(Document).where(Document.tenant_id == self.tenant_id)
