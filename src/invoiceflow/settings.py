@@ -123,6 +123,15 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     po_price_tolerance_percent: Decimal = Field(default=_CHECKS.po_price_tolerance_percent, ge=0)
     duplicate_window_days: int = Field(default=_CHECKS.duplicate_window_days, ge=0)
 
+    # Web sign-in. The cookie is Secure (HTTPS only) unless this is turned off for
+    # plain-HTTP local dev; a sign-in lasts this many hours.
+    session_cookie_secure: bool = True
+    session_max_age_hours: int = Field(default=12, gt=0, le=24 * 30)
+    # Sign-in is refused after this many failures per email or per client IP in the window.
+    login_max_failures_per_email: int = Field(default=5, gt=0)
+    login_max_failures_per_ip: int = Field(default=20, gt=0)
+    login_window_minutes: int = Field(default=15, gt=0)
+
     def check_settings(self) -> CheckSettings:
         return CheckSettings(
             amount_tolerance=self.check_amount_tolerance,

@@ -117,6 +117,8 @@ def alembic_config(database_url: str) -> Config:
 
 
 TABLES = (
+    "web_sessions",
+    "login_attempts",
     "corrections",
     "audit_events",
     "jobs",

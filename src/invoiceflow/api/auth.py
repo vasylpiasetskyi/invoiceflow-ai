@@ -30,7 +30,8 @@ async def get_principal(
     principal = await authenticate(session, credentials.credentials)
     if principal is None:
         raise _unauthorized()
-    await touch_key(session, principal.api_key_id)
+    if principal.api_key_id is not None:
+        await touch_key(session, principal.api_key_id)
     await session.commit()
     return principal
 

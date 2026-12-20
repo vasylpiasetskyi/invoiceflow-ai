@@ -1,6 +1,7 @@
 """The `invoiceflow` command.
 
 invoiceflow create-user --email admin@example.com --role admin --tenant demo
+invoiceflow set-password --email admin@example.com [--stdin]
 invoiceflow cleanup-orphans [--dry-run] [--older-than-minutes 60]
 invoiceflow worker
 invoiceflow import-master-data --tenant demo --suppliers suppliers.json --purchase-orders pos.json
@@ -8,11 +9,14 @@ invoiceflow import-master-data --tenant demo --suppliers suppliers.json --purcha
 
 import argparse
 import asyncio
+import getpass
 import sys
 from collections.abc import Sequence
 from datetime import timedelta
 from pathlib import Path
 
+from invoiceflow.auth.passwords import check_strength
+from invoiceflow.auth.signin import UnknownUserError, set_password
 from invoiceflow.auth.users import UserExistsError, create_user
 from invoiceflow.db.models import Role
 from invoiceflow.db.session import create_engine, create_sessionmaker
@@ -45,6 +49,30 @@ async def _create_user(email: str, role: Role, tenant: str) -> int:
     print(f"created {user.role} {user.email} in tenant {tenant.strip()}")
     print("API key (shown once; store it now, it cannot be shown again):")
     print(key.key)
+    return 0
+
+
+def _read_password(*, from_stdin: bool) -> str:
+    """The new password: one line from stdin for scripts, else typed twice without echo."""
+    if from_stdin:
+        return sys.stdin.readline().rstrip("\r\n")
+    password = getpass.getpass("New password: ")
+    check_strength(password)  # say so before asking again
+    if getpass.getpass("Repeat it: ") != password:
+        raise ValueError("the passwords do not match")
+    return password
+
+
+async def _set_password(email: str, password: str) -> int:
+    settings = DatabaseSettings()  # pyright: ignore[reportCallIssue]  # reads DATABASE_URL
+    engine = create_engine(settings)
+    try:
+        async with create_sessionmaker(engine)() as session:
+            user = await set_password(session, email, password)
+            await session.commit()
+    finally:
+        await engine.dispose()
+    print(f"password set for {user.email}; they can sign in to the web app")
     return 0
 
 
@@ -96,6 +124,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     create.add_argument("--role", required=True, choices=[role.value for role in Role])
     create.add_argument("--tenant", required=True, help="tenant name; created if new")
 
+    password = commands.add_parser("set-password", help="set a user's password for the web sign-in")
+    password.add_argument("--email", required=True)
+    password.add_argument(
+        "--stdin", action="store_true", help="read the password from one line of stdin"
+    )
+
     cleanup = commands.add_parser(
         "cleanup-orphans", help="delete stored files that no document points to"
     )
@@ -122,6 +156,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "create-user":
             return asyncio.run(_create_user(args.email, Role(args.role), args.tenant))
+        if args.command == "set-password":
+            new_password = _read_password(from_stdin=args.stdin)
+            return asyncio.run(_set_password(args.email, new_password))
         if args.command == "cleanup-orphans":
             if args.older_than_minutes < 1:
                 parser.error("--older-than-minutes must be at least 1")
@@ -140,7 +177,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except OSError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    except (UserExistsError, MasterDataError, ValueError) as error:
+    except (UserExistsError, MasterDataError, UnknownUserError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     parser.error(f"unknown command {args.command}")

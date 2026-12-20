@@ -1,6 +1,6 @@
 """Designed error pages for browsers; the JSON API keeps its JSON errors."""
 
-import logging
+from http import HTTPStatus
 
 from fastapi import FastAPI, Request
 from fastapi.exception_handlers import http_exception_handler
@@ -8,8 +8,6 @@ from fastapi.responses import PlainTextResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from invoiceflow.web.rendering import render
-
-logger = logging.getLogger(__name__)
 
 # Paths of the JSON API and its docs. Errors there are always JSON, whatever the client accepts.
 API_PREFIXES = ("/documents", "/review", "/me", "/health", "/ready", "/docs", "/redoc")
@@ -29,12 +27,18 @@ def is_api_path(path: str) -> bool:
 
 
 def wants_page(request: Request) -> bool:
-    """A browser asking for a page, not an API client."""
-    return not is_api_path(request.url.path) and "text/html" in request.headers.get("accept", "")
+    """A browser asking for a page (or HTMX for a piece of one), not an API client."""
+    if is_api_path(request.url.path):
+        return False
+    return "text/html" in request.headers.get("accept", "") or "hx-request" in request.headers
 
 
-def error_page(request: Request, status: int) -> Response:
+def error_page(request: Request, status: int, detail: str | None = None) -> Response:
+    """The designed page for a status. A detail written for people replaces the default
+    message; Starlette's own phrases ("Not Found") do not."""
     title, message = _PAGES.get(status, ("Request failed", "The request could not be completed."))
+    if detail and detail != HTTPStatus(status).phrase:
+        message = detail
     return render(
         request, "error.html", {"status": status, "title": title, "message": message}, status=status
     )
@@ -44,7 +48,8 @@ def install_error_pages(app: FastAPI) -> None:
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, exc: StarletteHTTPException) -> Response:
         if wants_page(request):
-            response = error_page(request, exc.status_code)
+            detail = exc.detail if isinstance(exc.detail, str) else None
+            response = error_page(request, exc.status_code, detail)
             if exc.headers:
                 response.headers.update(exc.headers)
             return response

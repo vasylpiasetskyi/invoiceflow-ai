@@ -31,6 +31,9 @@ PAGE_HEADERS = {
 
 # The interactive API docs load their scripts from a CDN; they keep FastAPI's defaults.
 _DOCS = ("/docs", "/redoc")
+# Pages with a user's data or a sign-in form: never stored, so the back button on a shared
+# computer cannot show them after sign-out.
+_PRIVATE = ("/app", "/login")
 
 
 def install_security_headers(app: FastAPI) -> None:
@@ -43,4 +46,6 @@ def install_security_headers(app: FastAPI) -> None:
         is_page = response.headers.get("content-type", "").startswith("text/html")
         if is_page and not request.url.path.startswith(_DOCS):
             response.headers.update(PAGE_HEADERS)
+        if request.url.path.startswith(_PRIVATE):
+            response.headers["Cache-Control"] = "no-store"
         return response

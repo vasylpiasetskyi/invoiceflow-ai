@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{# The layout of every signed-in page. #}
+
+{% block home_link %}/app/documents{% endblock %}
+
+{% macro nav_link(href, name, label) -%}
+  <a href="{{ href }}"
+     class="rounded-md px-3 py-2 text-sm font-semibold hover:bg-rule/50 {{ 'text-ink' if section == name else 'text-muted' }}"
+     {% if section == name %}aria-current="page"{% endif %}>{{ label }}</a>
+{%- endmacro %}
+
+{% block sections %}
+  <nav class="hidden items-center gap-1 sm:flex" aria-label="Sections">
+    {{ nav_link("/app/documents", "documents", "Documents") }}
+    {{ nav_link("/app/review", "review", "Review") }}
+    {% if is_admin %}{{ nav_link("/app/upload", "upload", "Upload") }}{% endif %}
+  </nav>
+{% endblock %}
+
+{% block nav %}
+  <span class="hidden text-sm text-muted md:inline" title="Tenant {{ user.tenant_name }}">{{ user.email }}</span>
+  {% if not is_admin %}<span class="rounded bg-idle-wash px-1.5 py-0.5 text-xs font-semibold text-idle">read only</span>{% endif %}
+  <form method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="rounded-md px-3 py-2 text-sm font-semibold text-muted hover:bg-rule/50 hover:text-ink">Sign out</button>
+  </form>
+{% endblock %}
+
+{% block main %}
+  {# The section links again for phones, where the header has no room for them. #}
+  <nav class="flex gap-1 border-b border-rule px-3 py-1.5 sm:hidden" aria-label="Sections">
+    {{ nav_link("/app/documents", "documents", "Documents") }}
+    {{ nav_link("/app/review", "review", "Review") }}
+    {% if is_admin %}{{ nav_link("/app/upload", "upload", "Upload") }}{% endif %}
+  </nav>
+  <div class="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+    {% block content %}{% endblock %}
+  </div>
+{% endblock %}
