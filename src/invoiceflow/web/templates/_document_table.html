@@ -1,0 +1,17 @@
+{# Documents as list rows; expects `rows`. Rows still in progress update themselves. #}
+<div class="overflow-hidden rounded-lg border border-rule bg-sheet">
+  <table class="block w-full md:table">
+    <thead class="sr-only md:not-sr-only md:table-header-group">
+      <tr class="border-b border-rule text-left text-sm text-muted">
+        <th scope="col" class="px-4 py-3 font-semibold">Invoice</th>
+        <th scope="col" class="px-4 py-3 font-semibold">Supplier</th>
+        <th scope="col" class="px-4 py-3 text-right font-semibold">Total</th>
+        <th scope="col" class="px-4 py-3 font-semibold">Status</th>
+        <th scope="col" class="px-4 py-3 text-right font-semibold">Uploaded</th>
+      </tr>
+    </thead>
+    <tbody class="block md:table-row-group">
+      {% for row in rows %}{% include "_document_row.html" %}{% endfor %}
+    </tbody>
+  </table>
+</div>

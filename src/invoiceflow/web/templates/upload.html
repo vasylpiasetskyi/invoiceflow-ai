@@ -1,0 +1,41 @@
+{% extends "app_base.html" %}
+
+{% block title %}Upload | InvoiceFlow AI{% endblock %}
+
+{% block content %}
+  <h1 class="text-2xl font-bold tracking-tight">Upload invoices</h1>
+  <p class="mt-1 max-w-2xl text-muted">
+    PDFs of up to {{ max_size }} and {{ max_pages }} pages, at most {{ max_files }} at a time.
+    The worker reads, checks and routes each one; the results below update by themselves.
+  </p>
+
+  {# Works as a plain form; with JavaScript, HTMX sends it in the background and
+     upload.js adds drag and drop. #}
+  <form method="post" action="/app/upload" enctype="multipart/form-data" data-upload
+        hx-post="/app/upload" hx-encoding="multipart/form-data" hx-target="#outcome" hx-swap="innerHTML"
+        hx-disabled-elt="find button[type=submit]"
+        class="group mt-8 max-w-3xl">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input id="files" name="files" type="file" multiple accept="application/pdf,.pdf" required class="peer sr-only">
+    <label for="files" data-dropzone
+           class="flex cursor-pointer flex-col items-center rounded-lg border-2 border-dashed border-rule bg-sheet px-6 py-12 text-center hover:border-ledger peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ledger data-[over]:border-ledger data-[over]:bg-ledger/5">
+      <svg class="size-10 text-ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6m-3 3 3-3 3 3"/>
+      </svg>
+      <span class="mt-3 text-lg font-semibold">Drop PDFs here, or choose files</span>
+      <span class="mt-1 text-sm text-muted">Synthetic or test invoices only: this is a demo.</span>
+    </label>
+    <ul data-chosen class="mt-3 space-y-1 text-sm empty:hidden" aria-label="Chosen files"></ul>
+    <div class="mt-5 flex items-center gap-4">
+      <button type="submit" class="rounded-md bg-ledger px-5 py-2.5 font-semibold text-on-ledger hover:opacity-90 disabled:opacity-60">Upload</button>
+      <span class="hidden text-sm text-muted group-[.htmx-request]:inline" aria-hidden="true">Uploading…</span>
+    </div>
+  </form>
+
+  <p data-upload-error hidden class="mt-8 max-w-3xl rounded-lg border border-bad/30 bg-bad-wash px-5 py-4 font-semibold text-bad"></p>
+  <div id="outcome" class="mt-10 space-y-10" aria-live="polite">
+    {% if outcome %}{% include "_upload_outcome.html" %}{% endif %}
+  </div>
+
+  <script src="{{ static_url('upload.js') }}" defer></script>
+{% endblock %}

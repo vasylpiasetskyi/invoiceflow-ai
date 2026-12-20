@@ -133,7 +133,7 @@ def _reasons(document: Document, extraction: Extraction | None) -> list[str]:
     ]
 
 
-async def _rows(documents: DocumentRepository, page: list[Document]) -> list[Row]:
+async def load_rows(documents: DocumentRepository, page: list[Document]) -> list[Row]:
     extractions = await documents.latest_extractions([document.id for document in page])
     return [
         Row(
@@ -175,7 +175,7 @@ async def documents_page(
         page_context(
             signed_in,
             section="documents",
-            rows=await _rows(documents, page),
+            rows=await load_rows(documents, page),
             filters=filters,
             counts=counts,
             total=sum(counts.values()),
@@ -195,7 +195,7 @@ async def document_row(
     document = await documents.get(document_id)
     if document is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND)
-    [row] = await _rows(documents, [document])
+    [row] = await load_rows(documents, [document])
     return render(request, "_document_row.html", {"row": row})
 
 
