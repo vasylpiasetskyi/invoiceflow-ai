@@ -4,16 +4,18 @@ import uuid
 from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Any
+from typing import Annotated, Any
 from urllib.parse import urlsplit
 
-from fastapi import APIRouter, HTTPException, Request, status
+from fastapi import APIRouter, HTTPException, Query, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import TypeAdapter, ValidationError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from invoiceflow.api.deps import AppSettings, SessionDep, StorageDep
 from invoiceflow.api.routes.documents import stored_routing
-from invoiceflow.checks import CheckName, Outcome
+from invoiceflow.auth.sessions import SignedIn
+from invoiceflow.checks import CheckName, CheckReport, Outcome
 from invoiceflow.db.models import (
     AuditAction,
     AuditEvent,
@@ -21,11 +23,15 @@ from invoiceflow.db.models import (
     Document,
     DocumentStatus,
     ExtractionSource,
+    Role,
 )
 from invoiceflow.db.repositories import DocumentRepository
 from invoiceflow.demo.seed import SEED_EMAIL
 from invoiceflow.documents.export import stored_checks, stored_invoice
 from invoiceflow.extraction.schema import Invoice
+from invoiceflow.review import RoutingReason
+from invoiceflow.settings import Settings
+from invoiceflow.storage.base import Storage
 from invoiceflow.web.app_pages import page_context
 from invoiceflow.web.auth import CurrentUser
 from invoiceflow.web.documents import IN_PROGRESS
@@ -186,6 +192,14 @@ def _steps(events: list[AuditEvent], emails: dict[uuid.UUID, str]) -> list[Step]
     return steps
 
 
+def _reason_text(reason: RoutingReason) -> str:
+    """A routing reason as a sentence: the check's title, not its code name."""
+    text = reason.message
+    if reason.check is not None and ": " in text:
+        text = f"{CHECK_TITLES[reason.check]} failed: {text.split(': ', 1)[1]}"
+    return text[:1].upper() + text[1:]
+
+
 def _origin(url: str) -> str | None:
     """scheme://host[:port] of an http(s) URL, for the page's frame-src."""
     parts = urlsplit(url)
@@ -204,6 +218,46 @@ async def _document(
     return documents, document
 
 
+@dataclass(frozen=True)
+class Notice:
+    """A line at the top of the page about what just happened."""
+
+    tone: str  # ok, warn or bad (see TONE_CLASSES)
+    text: str
+
+
+@dataclass(frozen=True)
+class CorrectionForm:
+    """The correction form as sent, when it has to be shown again with its errors."""
+
+    values: dict[str, str]
+    errors: dict[str, str]
+
+
+def edit_value(value: object) -> str:
+    """A field value as a form input holds it: plain, so it parses back unchanged."""
+    if value is None:
+        return ""
+    if isinstance(value, date):
+        return value.isoformat()
+    return str(value)
+
+
+_DONE = {"approved": "Approved.", "rejected": "Rejected."}
+
+
+def _done_notice(done: str | None, checks: CheckReport | None) -> Notice | None:
+    """The notice after a review action redirected here (?done=...)."""
+    if done in _DONE:
+        return Notice("ok", _DONE[done])
+    if done != "corrected":
+        return None
+    failing = [CHECK_TITLES[name] for name in checks.failed()] if checks else []
+    if failing:
+        return Notice("warn", f"Saved. The checks ran again; still failing: {', '.join(failing)}.")
+    return Notice("ok", "Saved. The checks ran again and all pass.")
+
+
 @router.get("/documents/{document_id}", response_class=HTMLResponse)
 async def document_page(
     request: Request,
@@ -212,7 +266,27 @@ async def document_page(
     session: SessionDep,
     storage: StorageDep,
     settings: AppSettings,
+    done: Annotated[str | None, Query(max_length=20)] = None,
 ) -> HTMLResponse:
+    return await render_document(
+        request, signed_in, session, storage, settings, document_id, done=done
+    )
+
+
+async def render_document(
+    request: Request,
+    signed_in: SignedIn,
+    session: AsyncSession,
+    storage: Storage,
+    settings: Settings,
+    document_id: uuid.UUID,
+    *,
+    done: str | None = None,
+    notice: Notice | None = None,
+    form: CorrectionForm | None = None,
+    status_code: int = status.HTTP_200_OK,
+) -> HTMLResponse:
+    """The page, also for a review action that has to show it again (an error, a 409)."""
     documents, document = await _document(session, signed_in, document_id)
     extraction = (await documents.latest_extractions([document.id])).get(document.id)
     job = (await documents.latest_jobs([document.id])).get(document.id)
@@ -220,10 +294,17 @@ async def document_page(
     events = await documents.events(document.id)
     emails = await documents.user_emails({e.actor_id for e in events if e.actor_id})
     invoice = stored_invoice(extraction)
+    checks = stored_checks(extraction)
+    routing = stored_routing(extraction)
     pdf_url = await storage.presigned_url(
         document.storage_key, expires_in=settings.download_url_seconds
     )
     origin = _origin(pdf_url)
+    current = DocumentStatus(document.status)
+    correcting = form is not None  # the form came back from a correction: keep it open
+    if form is None:
+        values = {name: edit_value(getattr(invoice, name, None)) for name, _ in FIELDS}
+        form = CorrectionForm(values, {})
 
     response = render(
         request,
@@ -232,15 +313,21 @@ async def document_page(
             signed_in,
             section="documents",
             document=document,
-            status=DocumentStatus(document.status),
-            stamp=_STAMPS.get(DocumentStatus(document.status)),
+            status=current,
+            stamp=_STAMPS.get(current),
             polling=document.status in IN_PROGRESS,
+            can_review=signed_in.principal.role == Role.ADMIN
+            and current == DocumentStatus.NEEDS_REVIEW,
+            notice=notice or _done_notice(done, checks),
+            form=form,
+            correcting=correcting,
+            FIELDS=FIELDS,
             extraction=extraction,
             read_by_model=extraction is not None and extraction.source == ExtractionSource.MODEL,
             invoice=invoice,
             fields=_fields(invoice, corrections),
-            checks=stored_checks(extraction),
-            routing=stored_routing(extraction),
+            checks=checks,
+            reasons=[_reason_text(r) for r in routing.reasons] if routing else [],
             error=(extraction.error if extraction else None) or (job.last_error if job else None),
             steps=_steps(events, emails),
             pdf_url=pdf_url if origin else None,
@@ -248,6 +335,7 @@ async def document_page(
             OUTCOME_LABELS=OUTCOME_LABELS,
             OUTCOME_TONES=OUTCOME_TONES,
         ),
+        status=status_code,
     )
     if request.headers.get("HX-Request") and document.status not in IN_PROGRESS:
         # The page's own poll found the document done: reload it whole, so the header
