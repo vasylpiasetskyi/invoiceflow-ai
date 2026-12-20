@@ -1,6 +1,8 @@
 """The `invoiceflow` command.
 
 invoiceflow create-user --email admin@example.com --role admin --tenant demo
+invoiceflow set-password --email admin@example.com [--stdin]
+invoiceflow seed-demo [--reset]
 invoiceflow cleanup-orphans [--dry-run] [--older-than-minutes 60]
 invoiceflow worker
 invoiceflow import-master-data --tenant demo --suppliers suppliers.json --purchase-orders pos.json
@@ -8,15 +10,20 @@ invoiceflow import-master-data --tenant demo --suppliers suppliers.json --purcha
 
 import argparse
 import asyncio
+import getpass
 import sys
 from collections.abc import Sequence
 from datetime import timedelta
 from pathlib import Path
 
+from invoiceflow.auth.passwords import check_strength
+from invoiceflow.auth.signin import UnknownUserError, set_password
 from invoiceflow.auth.users import UserExistsError, create_user
 from invoiceflow.db.models import Role
 from invoiceflow.db.session import create_engine, create_sessionmaker
+from invoiceflow.demo.seed import DEMO_TENANT, SeedError, seed_demo
 from invoiceflow.documents.orphans import DEFAULT_GRACE, cleanup_orphans
+from invoiceflow.documents.upload import UploadLimits
 from invoiceflow.masterdata.importer import (
     MasterDataError,
     import_master_data,
@@ -45,6 +52,61 @@ async def _create_user(email: str, role: Role, tenant: str) -> int:
     print(f"created {user.role} {user.email} in tenant {tenant.strip()}")
     print("API key (shown once; store it now, it cannot be shown again):")
     print(key.key)
+    return 0
+
+
+def _read_password(*, from_stdin: bool) -> str:
+    """The new password: one line from stdin for scripts, else typed twice without echo."""
+    if from_stdin:
+        return sys.stdin.readline().rstrip("\r\n")
+    password = getpass.getpass("New password: ")
+    check_strength(password)  # say so before asking again
+    if getpass.getpass("Repeat it: ") != password:
+        raise ValueError("the passwords do not match")
+    return password
+
+
+async def _set_password(email: str, password: str) -> int:
+    settings = DatabaseSettings()  # pyright: ignore[reportCallIssue]  # reads DATABASE_URL
+    engine = create_engine(settings)
+    try:
+        async with create_sessionmaker(engine)() as session:
+            user = await set_password(session, email, password)
+            await session.commit()
+    finally:
+        await engine.dispose()
+    print(f"password set for {user.email}; they can sign in to the web app")
+    return 0
+
+
+async def _seed_demo(*, reset: bool) -> int:
+    settings = get_settings()
+    engine = create_engine(settings)
+    storage = S3Storage.from_settings(settings)
+    try:
+        report = await seed_demo(
+            create_sessionmaker(engine),
+            storage,
+            dataset_dir=settings.demo_dataset_dir,
+            run_file=settings.demo_run_file,
+            limits=UploadLimits(
+                max_bytes=settings.max_upload_bytes,
+                max_pages=settings.max_upload_pages,
+                job_max_attempts=settings.job_max_attempts,
+            ),
+            checks=settings.check_settings(),
+            reset=reset,
+        )
+    finally:
+        storage.close()
+        await engine.dispose()
+    if report.skipped:
+        print(f"tenant {DEMO_TENANT} already has documents; nothing changed (--reset reloads it)")
+    else:
+        if report.deleted:
+            print(f"deleted {report.deleted} documents from tenant {DEMO_TENANT}")
+        print(f"loaded {report.loaded} invoices into tenant {DEMO_TENANT}")
+    print(", ".join(f"{status} {count}" for status, count in report.statuses.items()))
     return 0
 
 
@@ -96,6 +158,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     create.add_argument("--role", required=True, choices=[role.value for role in Role])
     create.add_argument("--tenant", required=True, help="tenant name; created if new")
 
+    password = commands.add_parser("set-password", help="set a user's password for the web sign-in")
+    password.add_argument("--email", required=True)
+    password.add_argument(
+        "--stdin", action="store_true", help="read the password from one line of stdin"
+    )
+
+    demo = commands.add_parser(
+        "seed-demo", help="load the demo tenant from the synthetic dataset and a recorded run"
+    )
+    demo.add_argument(
+        "--reset",
+        action="store_true",
+        help=f"first delete every document of tenant {DEMO_TENANT!r}, then load it again",
+    )
+
     cleanup = commands.add_parser(
         "cleanup-orphans", help="delete stored files that no document points to"
     )
@@ -122,6 +199,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "create-user":
             return asyncio.run(_create_user(args.email, Role(args.role), args.tenant))
+        if args.command == "set-password":
+            new_password = _read_password(from_stdin=args.stdin)
+            return asyncio.run(_set_password(args.email, new_password))
+        if args.command == "seed-demo":
+            return asyncio.run(_seed_demo(reset=args.reset))
         if args.command == "cleanup-orphans":
             if args.older_than_minutes < 1:
                 parser.error("--older-than-minutes must be at least 1")
@@ -140,7 +222,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except OSError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    except (UserExistsError, MasterDataError, ValueError) as error:
+    except (UserExistsError, MasterDataError, UnknownUserError, SeedError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     parser.error(f"unknown command {args.command}")

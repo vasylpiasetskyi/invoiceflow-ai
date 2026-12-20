@@ -1,0 +1,38 @@
+{# What happened to each file of one upload. #}
+{% if outcome.problem %}
+  <p class="max-w-3xl rounded-lg border border-bad/30 bg-bad-wash px-5 py-4 font-semibold text-bad">{{ outcome.problem }}</p>
+{% endif %}
+
+{% if outcome.uploaded %}
+  <section>
+    <h2 class="text-lg font-bold tracking-tight">Uploaded <span class="font-normal text-muted">{{ outcome.uploaded | length }}</span></h2>
+    <p class="mt-1 text-sm text-muted">Queued for the worker. Each status changes here when it is done.</p>
+    <div class="mt-3">{% with rows = outcome.uploaded %}{% include "_document_table.html" %}{% endwith %}</div>
+  </section>
+{% endif %}
+
+{% if outcome.already_here %}
+  <section>
+    <h2 class="text-lg font-bold tracking-tight">Already uploaded <span class="font-normal text-muted">{{ outcome.already_here | length }}</span></h2>
+    <p class="mt-1 text-sm text-muted">These files are here already, so nothing new was queued.</p>
+    <div class="mt-3">{% with rows = outcome.already_here %}{% include "_document_table.html" %}{% endwith %}</div>
+  </section>
+{% endif %}
+
+{% if outcome.refused %}
+  <section>
+    <h2 class="text-lg font-bold tracking-tight">Refused <span class="font-normal text-muted">{{ outcome.refused | length }}</span></h2>
+    <ul class="mt-3 max-w-3xl divide-y divide-rule/60 rounded-lg border border-rule bg-sheet">
+      {% for file in outcome.refused %}
+        <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3">
+          <span class="font-semibold break-all">{{ file.filename }}</span>
+          <span class="text-sm text-bad">{{ file.reason }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if outcome.uploaded or outcome.already_here %}
+  <p><a href="/app/documents" class="font-semibold text-ledger underline underline-offset-4 hover:no-underline">See all documents</a></p>
+{% endif %}

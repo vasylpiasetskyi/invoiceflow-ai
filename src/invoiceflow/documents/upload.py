@@ -68,8 +68,12 @@ async def upload_document(
     data: bytes,
     filename: str | None,
     limits: UploadLimits,
+    enqueue: bool = True,
 ) -> UploadResult:
     """Store a new document and queue its extraction, or return the existing one.
+
+    `enqueue=False` stores the document without a job, for a caller that stores the
+    extraction itself (the demo seed); the document stays `queued` until it does.
 
     Raises `UploadRejectedError` for a file that breaks a guard and `StorageError`
     when storage fails.
@@ -96,7 +100,10 @@ async def upload_document(
         uploaded_by=user_id,
     )
     try:
-        await documents.add_with_extract_job(document, max_attempts=limits.job_max_attempts)
+        if enqueue:
+            await documents.add_with_extract_job(document, max_attempts=limits.job_max_attempts)
+        else:
+            await documents.add(document)
         documents.add_event(
             document.id,
             AuditAction.UPLOADED,

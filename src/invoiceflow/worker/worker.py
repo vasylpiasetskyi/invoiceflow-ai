@@ -24,15 +24,14 @@ from datetime import UTC, date, datetime, timedelta
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from invoiceflow.checks import CheckSettings
-from invoiceflow.db.models import AuditAction, DocumentStatus, Extraction, JobKind
+from invoiceflow.db.models import AuditAction, DocumentStatus, JobKind
 from invoiceflow.db.repositories import DocumentRepository
-from invoiceflow.documents.checking import check_invoice
+from invoiceflow.documents.processing import store_result
 from invoiceflow.extraction.extractor import ExtractionResult, extract_invoice
 from invoiceflow.extraction.pdf_text import PdfTextError, extract_pdf_text
 from invoiceflow.llm.base import LLMError, Provider
 from invoiceflow.llm.prices import Price
 from invoiceflow.prompts import Prompt
-from invoiceflow.review import route_document
 from invoiceflow.storage.base import ObjectNotFoundError, Storage, StorageError
 from invoiceflow.worker.queue import (
     ClaimedJob,
@@ -169,64 +168,26 @@ class Worker:
         return await extract_invoice(pdf.text, self._provider, self._prompt, self._prices)
 
     async def _save(self, job: ClaimedJob, result: ExtractionResult) -> None:
-        """Check and route the invoice, store the run and finish the job, in one
-        transaction.
+        """Finish the job and store the checked, routed result in one transaction.
 
-        The job change goes first, so a lost lock writes nothing. The checks and the
-        new-supplier rule run inside the transaction, under the supplier's advisory lock.
+        The job change goes first, so a lost lock writes nothing.
         """
         async with self._sessions() as session:
-            extraction = Extraction(
+            await complete_job(session, job)
+            stored = await store_result(
+                session,
                 tenant_id=job.tenant_id,
                 document_id=job.document_id,
-                error=result.error,
-                problems=result.problems,
-                model=result.model,
-                prompt_id=result.prompt_id,
-                attempts=result.attempts,
-                input_tokens=result.usage.input_tokens,
-                output_tokens=result.usage.output_tokens,
-                cost_usd=result.cost_usd,
-                latency_ms=result.latency_ms,
-            )
-            failed_checks: list[str] = []
-            await complete_job(session, job)
-            if result.invoice is not None:
-                checked = await check_invoice(
-                    session,
-                    tenant_id=job.tenant_id,
-                    document_id=job.document_id,
-                    invoice=result.invoice,
-                    settings=self._config.checks,
-                    today=self._today(),
-                )
-                extraction.invoice = result.invoice.model_dump(mode="json")
-                extraction.checks = checked.report.model_dump(mode="json")
-                extraction.supplier_key = checked.keys.supplier_key
-                extraction.invoice_number_key = checked.keys.invoice_number_key
-                extraction.total = checked.keys.total
-                extraction.invoice_date = checked.keys.invoice_date
-                failed_checks = [str(name) for name in checked.report.failed()]
-                routing = route_document(checked.report, supplier_seen=checked.supplier_seen)
-            else:
-                # Still invalid after the extractor's retry: a person takes over.
-                routing = route_document(None, supplier_seen=False, extraction_error=result.error)
-            extraction.routing = routing.model_dump(mode="json")
-            repo = DocumentRepository(session, job.tenant_id)
-            repo.add_extraction(extraction)
-            status = DocumentStatus(routing.route)
-            await repo.change_status(
-                job.document_id,
-                status,
-                action=AuditAction.ROUTED,
-                details={"routing": extraction.routing},
+                result=result,
+                checks=self._config.checks,
+                today=self._today(),
             )
             await session.commit()
         _log_job(
             job,
-            status.value,
-            failed_checks=failed_checks,
-            reasons=[str(reason.code) for reason in routing.reasons],
+            stored.status.value,
+            failed_checks=stored.failed_checks,
+            reasons=[str(reason.code) for reason in stored.routing.reasons],
         )
 
     async def _retry_or_fail(self, job: ClaimedJob, error: str) -> None:

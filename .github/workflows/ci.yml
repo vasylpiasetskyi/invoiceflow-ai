@@ -21,7 +21,7 @@ env:
 
 jobs:
   lint:
-    name: Lint (ruff)
+    name: Lint (ruff) and CSS check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -34,6 +34,8 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check --output-format=github .
       - run: uv run ruff format --check .
+      # The committed stylesheet matches its Tailwind source and templates.
+      - run: scripts/build-css.sh --check
 
   types:
     name: Types (mypy strict)

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block nav %}
+  <a href="/login" class="rounded-md px-3 py-2 text-sm font-semibold hover:bg-rule/50">Sign in</a>
+{% endblock %}
+
+{% block main %}
+<section class="mx-auto grid max-w-6xl gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)] lg:gap-14 lg:pt-20">
+  <div class="max-w-[34rem]">
+    <h1 class="text-[2.5rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+      Every invoice checked. Only the doubtful ones reach a person.
+    </h1>
+    <p class="mt-6 text-lg leading-relaxed text-muted">
+      InvoiceFlow reads supplier invoices with an LLM, checks the totals, the purchase order, the supplier and duplicates, and approves the clean ones.
+      The rest wait for a reviewer, with the reasons written out.
+    </p>
+    <div class="mt-9 flex flex-wrap items-center gap-3">
+      <form method="post" action="/demo">
+        <button type="submit" class="rounded-md bg-ledger px-5 py-3 font-semibold text-on-ledger hover:opacity-90">
+          View demo
+        </button>
+      </form>
+      <a href="/login" class="rounded-md px-5 py-3 font-semibold text-ledger hover:bg-rule/50">Sign in</a>
+    </div>
+    <p class="mt-4 text-sm text-muted">The demo opens read-only on 150 sample invoices. No account needed.</p>
+  </div>
+
+  {# The hero: one invoice from the synthetic dataset (inv-0007) as the checks saw it. #}
+  <figure class="relative">
+    <figcaption class="sr-only">
+      Example: invoice SI-01299 from Sorrelby Office Supplies after the checks. Arithmetic failed, so it needs review.
+    </figcaption>
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_13rem]">
+      <div class="relative">
+        {# A second sheet under the first: a pile of invoices, not a card. #}
+        <div class="absolute inset-0 translate-x-2 translate-y-2 rounded-sm border border-rule bg-sheet" aria-hidden="true"></div>
+        <div class="relative rounded-sm border border-rule bg-sheet px-6 pb-14 pt-5 text-sm sm:px-8">
+          <div class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-b border-rule pb-4">
+            <div>
+              <p class="text-base font-bold">Sorrelby Office Supplies B.V.</p>
+              <p class="text-muted tabular-nums">VAT NL046563414B83</p>
+            </div>
+            <dl class="grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-right tabular-nums">
+              <dt class="text-muted">Invoice</dt><dd class="font-semibold">SI-01299</dd>
+              <dt class="text-muted">Date</dt><dd>29 Apr 2026</dd>
+              <dt class="text-muted">Order</dt><dd>PO-2026-07047</dd>
+            </dl>
+          </div>
+
+          <table class="mt-3 w-full tabular-nums">
+            <caption class="sr-only">First line items</caption>
+            <thead class="text-left text-muted">
+              <tr><th class="py-1.5 font-medium">Item</th><th class="py-1.5 pl-4 text-right font-medium">Qty</th><th class="py-1.5 pl-4 text-right font-medium">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-rule/70"><td class="py-1.5 pr-3">Ballpoint pens, pack of 50, black</td><td class="py-1.5 pl-4 text-right">1</td><td class="py-1.5 pl-4 text-right">14.49</td></tr>
+              <tr class="border-t border-rule/70"><td class="py-1.5 pr-3">Whiteboard markers, set of 4, broad</td><td class="py-1.5 pl-4 text-right">22</td><td class="py-1.5 pl-4 text-right">169.84</td></tr>
+              <tr class="border-t border-rule/70"><td class="py-1.5 pr-3">Whiteboard markers, set of 4, fine</td><td class="py-1.5 pl-4 text-right">13</td><td class="py-1.5 pl-4 text-right">85.93</td></tr>
+              <tr class="border-t border-rule/70"><td colspan="3" class="py-1.5 text-muted">and 33 more lines</td></tr>
+            </tbody>
+          </table>
+
+          <dl class="ml-auto mt-4 grid max-w-64 grid-cols-[1fr_auto] gap-x-6 gap-y-1 border-t border-rule pt-3 tabular-nums">
+            <dt class="text-muted">Subtotal</dt><dd class="text-right">10,817.85</dd>
+            <dt class="text-muted">VAT 9%</dt><dd class="text-right">973.61</dd>
+            <dt class="font-bold">Total EUR</dt>
+            <dd class="text-right font-bold underline decoration-bad decoration-wavy decoration-2 underline-offset-4">11,801.46</dd>
+          </dl>
+
+          <p class="stamp stamp-press absolute -bottom-4 left-6 bg-sheet text-lg text-warn sm:left-8" aria-hidden="true">Needs review</p>
+        </div>
+      </div>
+
+      {# The reviewer's margin: what each check found on this invoice. #}
+      <ul class="mt-4 space-y-2.5 self-center text-sm xl:mt-0 xl:pt-2" aria-label="Check results">
+        <li class="flex gap-2"><span class="font-bold text-ok" aria-hidden="true">✓</span><span>Required fields present</span></li>
+        <li class="flex gap-2"><span class="font-bold text-ok" aria-hidden="true">✓</span><span>Supplier and its VAT number match the vendor list</span></li>
+        <li class="flex gap-2"><span class="font-bold text-ok" aria-hidden="true">✓</span><span>Quantities and prices match PO-2026-07047</span></li>
+        <li class="flex gap-2"><span class="font-bold text-ok" aria-hidden="true">✓</span><span>Not a duplicate</span></li>
+        <li class="flex gap-2 font-semibold text-bad"><span aria-hidden="true">✗</span><span class="tabular-nums">10,817.85 + 973.61 is 11,791.46, not 11,801.46</span></li>
+        <li class="flex gap-2 text-warn"><span class="font-bold" aria-hidden="true">!</span><span>First invoice from this supplier</span></li>
+      </ul>
+    </div>
+  </figure>
+</section>
+
+<section class="border-t border-rule bg-sheet" aria-labelledby="steps-title">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <h2 id="steps-title" class="text-2xl font-bold tracking-tight">What happens to an invoice</h2>
+    <ol class="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
+      {% for title, text in [
+        ("Upload", "The PDF is stored and queued. The same file twice is one invoice."),
+        ("Read", "An LLM extracts the fields and lines. The answer must fit a strict schema."),
+        ("Check", "Totals, the purchase order, the supplier's VAT number, duplicates and dates."),
+        ("Route", "Clean invoices from known suppliers are approved. The rest go to review."),
+        ("Review", "A person corrects, approves or rejects. Every step goes in the audit log."),
+      ] %}
+      <li class="border-t-2 border-ink pt-3">
+        <p class="text-sm font-semibold text-muted tabular-nums">{{ loop.index }}</p>
+        <h3 class="mt-1 font-bold">{{ title }}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-muted">{{ text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="border-t border-rule" aria-labelledby="figures-title">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16">
+    <div class="max-w-[34rem]">
+      <h2 id="figures-title" class="text-2xl font-bold tracking-tight">Measured on 150 synthetic invoices</h2>
+      <p class="mt-4 leading-relaxed text-muted">
+        {{ model }} running locally through Ollama, every field compared with the invoice's known values.
+        With only 14 misread invoices, the share caught could be as low as {{ caught_lower_bound }} (95% interval).
+        Synthetic invoices are easier than real ones.
+      </p>
+      <p class="mt-4"><a href="{{ report_url }}" class="font-semibold text-ledger underline underline-offset-4 hover:no-underline">Read the full report</a></p>
+    </div>
+    <dl class="self-center">
+      {% for figure in figures %}
+      <div class="flex items-baseline border-b border-rule py-3.5 first:border-t">
+        <dt>{{ figure.label }}</dt>
+        <span class="leader" aria-hidden="true"></span>
+        <dd class="whitespace-nowrap tabular-nums">
+          <span class="font-bold">{{ figure.successes }} of {{ figure.total }}</span>
+          <span class="ml-2 inline-block w-14 text-right text-sm text-muted">{{ figure.percent }}</span>
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+{% endblock %}
+
+{% block footer_links %}
+  <a href="{{ source_url }}" class="font-semibold text-ink underline underline-offset-4 hover:no-underline">Source code</a>
+{% endblock %}

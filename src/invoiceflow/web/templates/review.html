@@ -1,0 +1,29 @@
+{% extends "app_base.html" %}
+
+{% block title %}Review | InvoiceFlow AI{% endblock %}
+
+{% block content %}
+  <h1 class="text-2xl font-bold tracking-tight">Review</h1>
+  {% if waiting %}
+    <p class="mt-1 text-muted">
+      {{ waiting }} {{ "invoice waits" if waiting == 1 else "invoices wait" }} for a person, oldest first.
+      {% if is_admin %}Open one to correct, approve or reject it.{% endif %}
+    </p>
+    <div class="mt-8">{% include "_document_table.html" %}</div>
+    {% if next_cursor or not first_page %}
+      <nav class="mt-6 flex justify-between gap-4 text-sm font-semibold" aria-label="Pages">
+        {% if not first_page %}
+          <a href="/app/review" class="text-ledger underline underline-offset-4 hover:no-underline">Back to the oldest</a>
+        {% else %}<span></span>{% endif %}
+        {% if next_cursor %}
+          <a href="/app/review?cursor={{ next_cursor | urlencode }}" class="text-ledger underline underline-offset-4 hover:no-underline">Newer in the queue</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="mt-8 rounded-lg border border-dashed border-rule px-6 py-14 text-center">
+      <p class="text-lg font-semibold">Nothing to review.</p>
+      <p class="mt-1 text-muted">Invoices that need a person appear here, each with its reasons.</p>
+    </div>
+  {% endif %}
+{% endblock %}

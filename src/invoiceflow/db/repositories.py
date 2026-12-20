@@ -8,7 +8,7 @@ does not query tenant-owned tables directly.
 import hashlib
 import uuid
 from collections.abc import Collection, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Any
 
@@ -29,6 +29,7 @@ from invoiceflow.db.models import (
     PurchaseOrder,
     PurchaseOrderLine,
     Supplier,
+    User,
 )
 from invoiceflow.extraction.normalize import normalize_id
 
@@ -88,6 +89,16 @@ class DocumentRepository:
         query = query.order_by(Document.created_at, Document.id).limit(limit)
         return list(await self._session.scalars(query))
 
+    async def status_counts(self, filters: DocumentFilter) -> dict[DocumentStatus, int]:
+        """How many documents of each status match the filters (their status ignored)."""
+        query = (
+            self._filtered(replace(filters, status=None))
+            .with_only_columns(Document.status, func.count())
+            .group_by(Document.status)
+        )
+        rows = await self._session.execute(query)
+        return {DocumentStatus(status): count for status, count in rows}
+
     def _filtered(self, filters: DocumentFilter) -> Select[Document]:
         query = select(Document).where(Document.tenant_id == self.tenant_id)
         if filters.status is not None:
@@ -130,6 +141,14 @@ class DocumentRepository:
                 Document.tenant_id == self.tenant_id, Document.file_sha256 == file_sha256
             )
         )
+
+    async def add(self, document: Document) -> None:
+        """Add a new document without a job (its extraction comes from elsewhere, as in
+        the demo seed). The caller commits."""
+        if document.tenant_id != self.tenant_id:
+            raise ValueError("document belongs to another tenant")
+        self._session.add(document)
+        await self._session.flush()
 
     async def add_with_extract_job(self, document: Document, *, max_attempts: int) -> Job:
         """Add a new document and the job that will process it. The caller commits.
@@ -242,6 +261,17 @@ class DocumentRepository:
             .order_by(AuditEvent.id)
         )
         return list(found)
+
+    async def user_emails(self, user_ids: Collection[uuid.UUID]) -> dict[uuid.UUID, str]:
+        """The emails of this tenant's users, to name who did what."""
+        if not user_ids:
+            return {}
+        rows = await self._session.execute(
+            select(User.id, User.email).where(
+                User.tenant_id == self.tenant_id, User.id.in_(user_ids)
+            )
+        )
+        return {user_id: email for user_id, email in rows}
 
     def add_extraction(self, extraction: Extraction) -> None:
         """Add a processing run's result. The caller commits."""

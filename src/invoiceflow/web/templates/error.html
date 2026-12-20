@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | InvoiceFlow AI{% endblock %}
+
+{% block main %}
+<section class="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+  <p class="stamp text-2xl text-bad">{{ status }} {{ title }}</p>
+  <h1 class="sr-only">{{ title }}</h1>
+  <p class="mt-10 max-w-[34rem] text-lg leading-relaxed text-muted">{{ message }}</p>
+  <p class="mt-8"><a href="/" class="font-semibold text-ledger underline underline-offset-4 hover:no-underline">Go to the start page</a></p>
+</section>
+{% endblock %}

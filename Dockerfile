@@ -1,4 +1,4 @@
-# One image for every process: api (now), worker (M3), migrations and bucket setup.
+# One image for every process: api, worker, migrations, bucket setup and the demo seed.
 # Build: docker build -t invoiceflow .
 
 # --- build stage: install locked dependencies and the app into /app/.venv ---
@@ -32,9 +32,17 @@ RUN useradd --system --uid 10001 --user-group --no-create-home app
 COPY --from=build /app/.venv /app/.venv
 COPY alembic.ini /app/alembic.ini
 
+# Demo data for `invoiceflow seed-demo`: the synthetic invoices (about 1 MB) and the
+# recorded answers of one eval run. Only these files; the rest of evals/ stays out.
+COPY evals/dataset/v1/documents/*.pdf /app/demo/dataset/documents/
+COPY evals/dataset/v1/suppliers.json evals/dataset/v1/purchase_orders.json /app/demo/dataset/
+COPY evals/runs/v1-qwen3.5-9b.jsonl /app/demo/
+
 ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    DEMO_DATASET_DIR=/app/demo/dataset \
+    DEMO_RUN_FILE=/app/demo/v1-qwen3.5-9b.jsonl
 
 WORKDIR /app
 USER app

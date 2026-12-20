@@ -1,0 +1,87 @@
+{% extends "app_base.html" %}
+
+{% block title %}Documents | InvoiceFlow AI{% endblock %}
+
+{% macro tab(href, label, count, current) -%}
+  <a href="/app/documents{{ href }}"
+     class="inline-flex items-baseline gap-1.5 whitespace-nowrap border-b-2 px-1 pb-2.5 text-sm font-semibold {{ 'border-ledger text-ink' if current else 'border-transparent text-muted hover:text-ink' }}"
+     {% if current %}aria-current="page"{% endif %}>
+    {{ label }} <span class="tabular-nums font-normal text-muted">{{ count }}</span>
+  </a>
+{%- endmacro %}
+
+{% block content %}
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">Documents</h1>
+      <p class="mt-1 text-muted">Invoices in {{ user.tenant_name }}, newest first. Times are UTC.</p>
+    </div>
+    {% if total %}
+      <p class="flex items-center gap-4 text-sm">
+        <span class="text-muted">Download this list</span>
+        <a href="/app/export{{ filters.query(format='csv') }}" class="font-semibold text-ledger underline underline-offset-4 hover:no-underline" download>CSV</a>
+        <a href="/app/export{{ filters.query(format='json') }}" class="font-semibold text-ledger underline underline-offset-4 hover:no-underline" download>JSON</a>
+      </p>
+    {% endif %}
+  </div>
+
+  {% if total or filters.active %}
+    <nav class="mt-8 flex gap-5 overflow-x-auto border-b border-rule" aria-label="Status">
+      {{ tab(filters.query(status=None), "All", total, filters.status is none) }}
+      {% for status in tabs %}
+        {{ tab(filters.query(status=status.value), STATUS_LABELS[status], counts[status], filters.status == status) }}
+      {% endfor %}
+    </nav>
+
+    <form method="get" action="/app/documents" class="mt-5 flex flex-wrap items-end gap-3">
+      {% if filters.status %}<input type="hidden" name="status" value="{{ filters.status.value }}">{% endif %}
+      <div>
+        <label for="from" class="block text-sm font-semibold">Uploaded from</label>
+        <input id="from" name="from" type="date" value="{{ filters.date_from.isoformat() if filters.date_from else '' }}"
+               class="mt-1 block rounded-md border border-rule bg-sheet px-3 py-2 text-ink focus:border-ledger focus:outline-none">
+      </div>
+      <div>
+        <label for="to" class="block text-sm font-semibold">to</label>
+        <input id="to" name="to" type="date" value="{{ filters.date_to.isoformat() if filters.date_to else '' }}"
+               class="mt-1 block rounded-md border border-rule bg-sheet px-3 py-2 text-ink focus:border-ledger focus:outline-none">
+      </div>
+      <button type="submit" class="rounded-md border border-ledger px-4 py-2 font-semibold text-ledger hover:bg-ledger hover:text-on-ledger">Apply dates</button>
+      {% if filters.date_from or filters.date_to %}
+        <a href="/app/documents{{ filters.query(**{'from': None, 'to': None}) }}" class="py-2 text-sm font-semibold text-muted underline underline-offset-4 hover:text-ink">Clear dates</a>
+      {% endif %}
+    </form>
+  {% endif %}
+
+  {% if rows %}
+    <div class="mt-6">{% include "_document_table.html" %}</div>
+
+    {% if next_cursor or not first_page %}
+      <nav class="mt-6 flex justify-between gap-4 text-sm font-semibold" aria-label="Pages">
+        {% if not first_page %}
+          <a href="/app/documents{{ filters.query() }}" class="text-ledger underline underline-offset-4 hover:no-underline">Back to newest</a>
+        {% else %}<span></span>{% endif %}
+        {% if next_cursor %}
+          <a href="/app/documents{{ filters.query(cursor=next_cursor) }}" class="text-ledger underline underline-offset-4 hover:no-underline">Older documents</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+
+  {% elif filters.active %}
+    <div class="mt-6 rounded-lg border border-dashed border-rule px-6 py-12 text-center">
+      <p class="font-semibold">No documents match these filters.</p>
+      <p class="mt-1 text-muted">Pick another status or widen the dates.</p>
+      <a href="/app/documents" class="mt-4 inline-block font-semibold text-ledger underline underline-offset-4 hover:no-underline">Show all documents</a>
+    </div>
+
+  {% else %}
+    <div class="mt-8 rounded-lg border border-dashed border-rule px-6 py-14 text-center">
+      <p class="text-lg font-semibold">No invoices yet.</p>
+      {% if is_admin %}
+        <p class="mt-1 text-muted">Upload supplier invoices as PDFs. Each one is read, checked and routed in a few seconds.</p>
+        <a href="/app/upload" class="mt-5 inline-block rounded-md bg-ledger px-5 py-2.5 font-semibold text-on-ledger hover:opacity-90">Upload invoices</a>
+      {% else %}
+        <p class="mt-1 text-muted">When an admin uploads invoices, they appear here.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

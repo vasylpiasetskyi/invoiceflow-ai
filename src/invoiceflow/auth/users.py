@@ -20,14 +20,15 @@ class UserExistsError(ValueError):
 
 @dataclass(frozen=True)
 class Principal:
-    """Who is calling: resolved from the API key on every request."""
+    """Who is calling: resolved on every request from an API key or a web session."""
 
     user_id: uuid.UUID
     email: str
     role: Role
     tenant_id: uuid.UUID
     tenant_name: str
-    api_key_id: uuid.UUID
+    api_key_id: uuid.UUID | None = None  # set when the caller used an API key
+    session_id: uuid.UUID | None = None  # set when the caller is a signed-in browser
 
     @property
     def is_admin(self) -> bool:

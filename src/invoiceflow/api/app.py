@@ -16,6 +16,7 @@ from invoiceflow.logs import configure_logging
 from invoiceflow.settings import Settings, get_settings
 from invoiceflow.storage.base import Storage
 from invoiceflow.storage.s3 import S3Storage, create_s3_client
+from invoiceflow.web import install_web
 
 
 def create_app(
@@ -76,4 +77,5 @@ def create_app(
     app.include_router(me.router)
     app.include_router(documents.router)
     app.include_router(review.router)
+    install_web(app)
     return app

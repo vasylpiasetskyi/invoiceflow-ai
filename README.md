@@ -2,7 +2,9 @@
 
 A service that extracts structured data from supplier invoice PDFs with an LLM, checks it against purchase orders and business rules, and sends only uncertain or failing invoices to a human reviewer, with field-level accuracy measured against ground truth.
 
-> **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, and a JSON API around it: API keys, PDF upload to S3-compatible storage, a Postgres job queue with a worker, document list, detail, download and export, with a Postman collection, business checks on every extracted invoice, and review routing with a human review API and an audit log. The web app is not built yet. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
+> **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, and a JSON API around it: API keys, PDF upload to S3-compatible storage, a Postgres job queue with a worker, document list, detail, download and export, with a Postman collection, business checks on every extracted invoice, review routing with a human review API and an audit log, and a server-rendered web app on the same service layer: sign-in, a read-only demo, upload, the document list and detail with the PDF, and review in the browser. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
+
+![An invoice in review: the PDF next to the fields the model read, with the failed check that sent it to a person](docs/images/document-detail.png)
 
 ## What it does
 
@@ -14,11 +16,11 @@ Built:
 - Background processing: a Postgres queue (`SKIP LOCKED`) and a worker with retries, backoff, a dead-letter state and a fencing token ([ADR 0001](docs/adr/0001-postgres-queue.md)).
 - Business checks on every extracted invoice, each with reasons a person can read: required fields, arithmetic (and amounts with too many decimals), date sanity, a match against the purchase order and the supplier's tax ID in the vendor master, and duplicates (the same invoice number, or the same total within days). Suppliers and purchase orders are imported per tenant with `invoiceflow import-master-data`.
 - Review routing: each invoice is auto-approved, or sent to human review with the reasons listed (an invalid model answer, a failed check, or a supplier with no approved invoice yet). A reviewer corrects fields, which re-runs the checks, then approves or rejects. Every status change is written to an append-only audit log with who, when and why.
+- Web app ([ADR 0002](docs/adr/0002-server-rendered-ui.md)): server-rendered pages with Jinja2 and HTMX, no JavaScript framework. Visitors open a read-only demo with one click. Admins upload several PDFs at once, follow each status live, see the PDF next to the extracted fields, the checks and the audit trail, correct fields, approve and reject. Lists export to CSV or JSON. Light and dark theme, phone layouts, and a strict Content Security Policy.
 
 Planned:
 
 - Re-check uncertain invoices with a second LLM pass and route on disagreement.
-- A web app on the same API.
 - Compare a hosted model with the local ones on the same dataset.
 
 ## Measured accuracy
@@ -72,6 +74,7 @@ This starts the API, the worker, Postgres and MinIO. `/ready` returns `200` with
 
 | Service | URL |
 |---|---|
+| Web app | http://localhost:8000 |
 | API docs (Swagger) | http://localhost:8000/docs |
 | Storage console (MinIO) | http://localhost:9001 (login: `S3_ACCESS_KEY` / `S3_SECRET_KEY` from `.env`) |
 | Database UI (Adminer) | http://localhost:8080 (system PostgreSQL, server `db`, user/password/database from `.env`) |
@@ -101,13 +104,46 @@ sudo ufw allow from 172.16.0.0/12 to any port 11434 proto tcp
 sudo ufw enable
 ```
 
+## Web app
+
+Load the demo, then open http://localhost:8000 and click **View demo**:
+
+```bash
+docker compose exec api invoiceflow seed-demo
+```
+
+`seed-demo` loads the 150 synthetic invoices of dataset v1 into a tenant named `demo`, with the answers qwen3.5:9b gave in the recorded eval run (`evals/runs/v1-qwen3.5-9b.jsonl`), so it needs no LLM and takes seconds. The checks run as they would in the worker, on the report's reference date. The seed approves the first invoice of each supplier when nothing else is wrong with it, as a reviewer would; with the other invoices routed from there, the demo shows 95 auto-approved, 12 approved and 43 in review. "View demo" signs the visitor in as a read-only viewer of that tenant.
+
+`seed-demo` leaves a `demo` tenant that already has documents alone. `seed-demo --reset` **deletes every document in the `demo` tenant**, with its files, and loads the demo again. Keep your own uploads in another tenant.
+
+To upload and review in the browser, give a user a password (at least 12 characters) and sign in at http://localhost:8000/login:
+
+```bash
+docker compose exec -it api invoiceflow set-password --email admin@example.com
+```
+
+![The review panel: why the invoice needs a person, the fields to correct, approve or reject](docs/images/review-panel.png)
+
+![The review queue in the dark theme](docs/images/review-queue-dark.png)
+
+Sessions are server-side, in Postgres, with an `HttpOnly`, `SameSite=Lax` cookie; every form carries a CSRF token, and failed sign-ins are limited per email and per IP address. The settings, in `.env`:
+
+| Variable | Default | What it does |
+|---|---|---|
+| `SESSION_COOKIE_SECURE` | `true` (`false` in `.env.example`) | Send the session cookie over HTTPS only. Keep `true` anywhere but `localhost`. |
+| `SESSION_MAX_AGE_HOURS` | `12` | How long a sign-in lasts. |
+| `LOGIN_MAX_FAILURES_PER_EMAIL` | `5` | Failed sign-ins allowed per email in the window. |
+| `LOGIN_MAX_FAILURES_PER_IP` | `20` | Failed sign-ins allowed per IP address in the window. |
+| `LOGIN_WINDOW_MINUTES` | `15` | The window for both limits. |
+| `DEMO_DATASET_DIR`, `DEMO_RUN_FILE` | dataset v1, the qwen3.5:9b run | What `seed-demo` loads. The Docker image ships both. |
+
 ## API and Postman
 
 The API uses Bearer API keys. There is no sign-up: create users from the command line. Each command prints a key once.
 
 ```bash
-docker compose exec api invoiceflow create-user --email admin@example.com --role admin --tenant demo
-docker compose exec api invoiceflow create-user --email viewer@example.com --role viewer --tenant demo
+docker compose exec api invoiceflow create-user --email admin@example.com --role admin --tenant acme
+docker compose exec api invoiceflow create-user --email viewer@example.com --role viewer --tenant acme
 docker compose exec api invoiceflow create-user --email other@example.com --role admin --tenant other
 ```
 
@@ -118,7 +154,7 @@ The PO and supplier checks need the tenant's suppliers and purchase orders. Impo
 ```bash
 docker compose cp evals/dataset/v1/suppliers.json api:/tmp/suppliers.json
 docker compose cp evals/dataset/v1/purchase_orders.json api:/tmp/purchase_orders.json
-docker compose exec api invoiceflow import-master-data --tenant demo \
+docker compose exec api invoiceflow import-master-data --tenant acme \
   --suppliers /tmp/suppliers.json --purchase-orders /tmp/purchase_orders.json
 ```
 
@@ -164,7 +200,10 @@ uv sync
 uv run ruff check . && uv run ruff format --check .
 uv run mypy                  # checks src and evals
 uv run pytest            # integration tests start a throwaway Postgres in Docker
+scripts/build-css.sh --check   # the committed CSS matches the templates
 ```
+
+The web app's CSS is built with the Tailwind standalone CLI, pinned by version and checksum; there is no Node toolchain. After changing a template's classes, run `scripts/build-css.sh` and commit `src/invoiceflow/web/static/app.css`.
 
 To run the API on the host (for example under a debugger) while the other services run in Docker:
 
@@ -192,7 +231,7 @@ uv run python -m evals.analyze --dataset v1 --predictions evals/runs/v1-qwen3.5-
 
 ## Stack
 
-Python 3.12, FastAPI, SQLAlchemy 2 (async) + Alembic, Postgres 16, S3 API (MinIO locally), Pydantic v2, uv, pytest, Docker Compose, GitHub Actions.
+Python 3.12, FastAPI, SQLAlchemy 2 (async) + Alembic, Postgres 16, S3 API (MinIO locally), Pydantic v2, Jinja2 + HTMX + Tailwind CSS (standalone CLI), uv, pytest, Docker Compose, GitHub Actions.
 
 ## License
 

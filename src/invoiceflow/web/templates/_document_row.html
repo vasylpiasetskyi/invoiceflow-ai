@@ -1,0 +1,44 @@
+{# One document in the list. While it is queued or processing, it asks for itself again every
+   few seconds; the answer for a finished document has no trigger, so the polling stops. #}
+{%- set doc = row.document -%}
+{%- set invoice = row.invoice -%}
+<tr id="doc-{{ doc.id }}"
+    class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-b border-rule px-4 py-4 last:border-b-0 md:table-row md:p-0"
+    {% if row.polling %}hx-get="/app/documents/{{ doc.id }}/row" hx-trigger="every 3s" hx-swap="outerHTML"{% endif %}>
+  <td class="col-start-1 row-start-1 min-w-0 md:px-4 md:py-3.5">
+    <a href="/app/documents/{{ doc.id }}" class="font-semibold text-ink underline-offset-4 hover:underline">
+      {{- invoice.invoice_number if invoice and invoice.invoice_number else doc.original_filename -}}
+    </a>
+    {% if invoice and invoice.invoice_number %}
+      <span class="block truncate text-sm text-muted">{{ doc.original_filename }}</span>
+    {% endif %}
+  </td>
+  <td class="col-span-2 row-start-2 min-w-0 text-sm md:px-4 md:py-3.5 md:text-base">
+    {% if invoice and invoice.supplier_name %}
+      {{ invoice.supplier_name }}
+    {% elif row.polling %}
+      <span class="text-muted">Not read yet</span>
+    {% else %}
+      <span class="text-muted">No supplier read</span>
+    {% endif %}
+  </td>
+  <td class="col-start-2 row-start-1 text-right tabular-nums md:px-4 md:py-3.5">
+    {% if invoice and invoice.total is not none %}
+      <span class="font-semibold">{{ invoice.total | money }}</span>
+      <span class="text-sm text-muted">{{ invoice.currency or "" }}</span>
+    {% endif %}
+  </td>
+  <td class="col-span-2 row-start-3 pt-1 md:px-4 md:py-3.5">
+    {%- set tone = STATUS_TONES[doc.status] -%}
+    <span class="inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-sm font-semibold {{ TONE_CLASSES[tone] }}">
+      {% if row.polling %}<span class="size-1.5 rounded-full bg-current motion-safe:animate-pulse" aria-hidden="true"></span>{% endif %}
+      {{ STATUS_LABELS[doc.status] }}
+    </span>
+    {% if row.reasons %}
+      <span class="mt-1 block text-sm text-muted">{{ row.reasons | join(", ") }}</span>
+    {% endif %}
+  </td>
+  <td class="col-span-2 row-start-4 text-sm text-muted md:px-4 md:py-3.5 md:text-right md:whitespace-nowrap">
+    <span class="md:hidden">Uploaded </span><time datetime="{{ doc.created_at.isoformat() }}">{{ doc.created_at | when }}</time>
+  </td>
+</tr>

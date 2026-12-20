@@ -39,7 +39,7 @@ def test_upgrade_to_head_then_downgrade_to_base(
     head = ScriptDirectory.from_config(alembic_config).get_current_head()
 
     command.upgrade(alembic_config, "head")
-    assert current_revision(sync_engine) == head == "0006"
+    assert current_revision(sync_engine) == head == "0007"
 
     command.downgrade(alembic_config, "base")
     assert current_revision(sync_engine) is None
@@ -81,6 +81,8 @@ def test_head_creates_every_table(alembic_config: Config, sync_engine: Engine) -
         "purchase_order_lines",
         "audit_events",
         "corrections",
+        "web_sessions",
+        "login_attempts",
     }
 
 

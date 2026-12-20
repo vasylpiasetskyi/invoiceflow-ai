@@ -81,12 +81,12 @@ Scope note: the routing rule "low agreement across a cheap re-check" from `CLAUD
 
 ## M6. Web app
 
-- [ ] Session login for users from the CLI; CSRF; login rate limit
-- [ ] "View demo" button: read-only `viewer` session on the seeded demo tenant
-- [ ] `invoiceflow seed-demo --reset`: loads sample invoices from the synthetic generator and processes them
-- [ ] Pages: login, upload (admin, drag and drop, several files), document list (status, supplier, total, filters, live status via HTMX polling), document detail (PDF preview next to fields, checks, review reasons, audit trail), review actions (admin), export
-- [ ] Jinja2 + HTMX + Tailwind (standalone CLI); responsive; empty and error states designed
-- [ ] ADR 0002: server-rendered UI instead of an SPA
+- [x] Session login for users from the CLI; CSRF; login rate limit
+- [x] "View demo" button: read-only `viewer` session on the seeded demo tenant
+- [x] `invoiceflow seed-demo --reset`: loads sample invoices from the synthetic generator and processes them
+- [x] Pages: login, upload (admin, drag and drop, several files), document list (status, supplier, total, filters, live status via HTMX polling), document detail (PDF preview next to fields, checks, review reasons, audit trail), review actions (admin), export
+- [x] Jinja2 + HTMX + Tailwind (standalone CLI); responsive; light and dark theme with a switch; empty and error states designed
+- [x] ADR 0002: server-rendered UI instead of an SPA
 
 Done when: a visitor goes from landing page to a sample invoice's extracted data and checks in under a minute, and an admin can upload and review in the browser.
 
