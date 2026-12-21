@@ -31,6 +31,7 @@ def config_from(settings: Settings) -> WorkerConfig:
         retry_max_seconds=settings.job_retry_max_seconds,
         poll_seconds=settings.worker_poll_seconds,
         checks=settings.check_settings(),
+        daily_spend_cap_usd=settings.llm_daily_spend_cap_usd,
     )
 
 

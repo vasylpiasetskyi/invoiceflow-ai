@@ -1,6 +1,6 @@
 """ORM models: tenants, users, API keys, web sessions and failed sign-ins, documents,
-extractions, the job queue, the vendor master (suppliers and purchase orders), the audit
-log and review corrections.
+extractions, the LLM call ledger, the job queue, the vendor master (suppliers and
+purchase orders), the audit log and review corrections.
 
 Every tenant-owned table has `tenant_id`. Rows that point at another tenant-owned row
 use a composite foreign key `(tenant_id, <id>)`, so the database itself refuses, for
@@ -242,6 +242,33 @@ class Extraction(Base):
     # The routing decision for this extraction (`Routing` as JSON); None before routing.
     routing: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
+
+
+class LlmCall(Base):
+    """One LLM call the worker made: the ledger the daily spend cap sums.
+
+    Not tenant data, like `LoginAttempt`: it holds counts and cost, never invoice
+    content. `tenant_id` and `document_id` say what the call was for, without foreign
+    keys, so deleting a tenant or a document (a sandbox, at the end of its day) keeps
+    the spend that was already made.
+    """
+
+    __tablename__ = "llm_calls"
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=_now(), index=True
+    )
+    tenant_id: Mapped[uuid.UUID | None] = mapped_column()
+    document_id: Mapped[uuid.UUID | None] = mapped_column()
+    model: Mapped[str] = mapped_column(String(100))
+    prompt_id: Mapped[str] = mapped_column(String(100))
+    attempt: Mapped[int] = mapped_column(Integer)  # 1: the answer, 2: its retry
+    outcome: Mapped[str] = mapped_column(String(20))  # ok, invalid, truncated
+    input_tokens: Mapped[int] = mapped_column(Integer)
+    output_tokens: Mapped[int] = mapped_column(Integer)
+    cost_usd: Mapped[Decimal | None] = mapped_column(Numeric(12, 6))  # None: no price
+    latency_ms: Mapped[float]
 
 
 class Job(Base):

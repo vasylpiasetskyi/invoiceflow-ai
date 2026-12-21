@@ -112,6 +112,10 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     job_retry_max_seconds: float = Field(default=600.0, ge=0)
     # How long an idle worker waits before it looks at the queue again.
     worker_poll_seconds: float = Field(default=1.0, gt=0)
+    # Most the instance may spend on LLM calls per UTC day, in USD, over all tenants. At
+    # the cap the worker stops taking jobs until the next UTC day. Unset: no cap (local
+    # models). Needs a price for LLM_MODEL in llm/prices.toml, or the worker will not start.
+    llm_daily_spend_cap_usd: Decimal | None = Field(default=None, ge=0)
 
     # Business checks: rounding tolerance for amounts, date limits, how far an invoice
     # may exceed its PO, and the near-duplicate window.

@@ -3,21 +3,28 @@
 Validation failures are results, not exceptions: the caller gets `invoice=None` and
 the reason. Provider errors (server down, timeout, quota) are raised, because the
 caller decides whether to retry later.
+
+Each call that returns an answer is reported to `on_call` as soon as it returns, before
+the answer is checked, so a caller can count spend that a later failure would lose.
 """
 
 import logging
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 
 from invoiceflow.extraction.answer import ANSWER_SCHEMA, AnswerError, parse_answer
 from invoiceflow.extraction.schema import Invoice
 from invoiceflow.llm.base import LLMError, LLMResponse, Message, Provider, Usage
+from invoiceflow.llm.budget import CallRecord
 from invoiceflow.llm.prices import Price, cost_usd
 from invoiceflow.prompts import Prompt
 
 logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 2  # the first answer, and one retry with the validation errors
+
+OnCall = Callable[[CallRecord], Awaitable[None]]
 
 
 @dataclass(frozen=True)
@@ -52,7 +59,12 @@ def retry_message(problems: list[str]) -> Message:
 
 
 async def extract_invoice(
-    pdf_text: str, provider: Provider, prompt: Prompt, prices: dict[str, Price]
+    pdf_text: str,
+    provider: Provider,
+    prompt: Prompt,
+    prices: dict[str, Price],
+    *,
+    on_call: OnCall | None = None,
 ) -> ExtractionResult:
     messages = build_messages(prompt, pdf_text)
     usage = Usage(0, 0)
@@ -74,20 +86,37 @@ async def extract_invoice(
         latency_ms += response.latency_ms
         cost = None if cost is None or call_cost is None else cost + call_cost
 
+        invoice: Invoice | None = None
         if response.truncated:
             # A retry would hit the same output limit; stop with the cause.
-            _log_call(provider.model, prompt, attempt, response, call_cost, "truncated")
-            return _failed(provider, prompt, attempt, usage, latency_ms, cost, "truncated", [])
+            outcome = "truncated"
+        else:
+            try:
+                invoice = parse_answer(response.text)
+                outcome = "ok"
+            except AnswerError as error:
+                problems = error.problems
+                outcome = "invalid"
 
-        try:
-            invoice = parse_answer(response.text)
-        except AnswerError as error:
-            problems = error.problems
-            _log_call(provider.model, prompt, attempt, response, call_cost, "invalid")
+        _log_call(provider.model, prompt, attempt, response, call_cost, outcome)
+        if on_call is not None:
+            await on_call(
+                CallRecord(
+                    model=provider.model,
+                    prompt_id=prompt.id,
+                    attempt=attempt,
+                    outcome=outcome,
+                    usage=response.usage,
+                    cost_usd=call_cost,
+                    latency_ms=response.latency_ms,
+                )
+            )
+
+        if outcome == "truncated":
+            return _failed(provider, prompt, attempt, usage, latency_ms, cost, "truncated", [])
+        if invoice is None:
             messages = [*messages, Message("assistant", response.text), retry_message(problems)]
             continue
-
-        _log_call(provider.model, prompt, attempt, response, call_cost, "ok")
         return ExtractionResult(
             invoice=invoice,
             model=provider.model,
