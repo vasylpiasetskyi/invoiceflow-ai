@@ -79,6 +79,7 @@ uv run ruff check . && uv run ruff format --check .
 uv run mypy                  # src and evals (paths in pyproject.toml)
 uv run pytest
 docker compose up            # api + worker + Postgres + MinIO; LLM = Ollama on host
+uv run invoiceflow create-admin --email ...               # web sign-in + an API key for Postman
 uv run invoiceflow create-user --email ... --role admin   # prints an API key for Postman
 uv run invoiceflow seed-demo --reset
 uv run python -m evals.dataset.build --version v1 --verify   # dataset files match manifest

@@ -1,5 +1,6 @@
 """The `invoiceflow` command.
 
+invoiceflow create-admin --email you@example.com [--tenant workspace] [--stdin]
 invoiceflow create-user --email admin@example.com --role admin --tenant demo
 invoiceflow set-password --email admin@example.com [--stdin]
 invoiceflow seed-demo [--reset]
@@ -40,6 +41,10 @@ class _DatabaseAndStorageSettings(DatabaseSettings, StorageSettings):
     pass
 
 
+# Not the demo tenant: "View demo" visitors see every document in it.
+DEFAULT_ADMIN_TENANT = "workspace"
+
+
 async def _create_user(email: str, role: Role, tenant: str) -> int:
     settings = DatabaseSettings()  # pyright: ignore[reportCallIssue]  # reads DATABASE_URL
     engine = create_engine(settings)
@@ -51,6 +56,24 @@ async def _create_user(email: str, role: Role, tenant: str) -> int:
         await engine.dispose()
     print(f"created {user.role} {user.email} in tenant {tenant.strip()}")
     print("API key (shown once; store it now, it cannot be shown again):")
+    print(key.key)
+    return 0
+
+
+async def _create_admin(email: str, tenant: str, password: str) -> int:
+    settings = DatabaseSettings()  # pyright: ignore[reportCallIssue]  # reads DATABASE_URL
+    engine = create_engine(settings)
+    try:
+        async with create_sessionmaker(engine)() as session:
+            # One transaction: a refused password leaves no user without one behind.
+            user, key = await create_user(session, email=email, role=Role.ADMIN, tenant_name=tenant)
+            await set_password(session, user.email, password)
+            await session.commit()
+    finally:
+        await engine.dispose()
+    print(f"created admin {user.email} in tenant {tenant.strip()}")
+    print("Sign in to the web app at /login with this email and password.")
+    print("API key for Postman (shown once; store it now, it cannot be shown again):")
     print(key.key)
     return 0
 
@@ -153,6 +176,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
+    admin = commands.add_parser(
+        "create-admin", help="create an admin who can sign in to the web app; prints an API key"
+    )
+    admin.add_argument("--email", required=True)
+    admin.add_argument(
+        "--tenant",
+        default=DEFAULT_ADMIN_TENANT,
+        help=f"tenant name; created if new (default {DEFAULT_ADMIN_TENANT!r})",
+    )
+    admin.add_argument(
+        "--stdin", action="store_true", help="read the password from one line of stdin"
+    )
+
     create = commands.add_parser("create-user", help="create a user and print an API key")
     create.add_argument("--email", required=True)
     create.add_argument("--role", required=True, choices=[role.value for role in Role])
@@ -197,6 +233,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     try:
+        if args.command == "create-admin":
+            new_password = _read_password(from_stdin=args.stdin)
+            return asyncio.run(_create_admin(args.email, args.tenant, new_password))
         if args.command == "create-user":
             return asyncio.run(_create_user(args.email, Role(args.role), args.tenant))
         if args.command == "set-password":

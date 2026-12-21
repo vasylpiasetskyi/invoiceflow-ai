@@ -61,7 +61,7 @@ On the printed values, 37 invoices go to review: the 30 with a problem and the f
 
 ## Quick start
 
-Requirements: Docker with Compose, and [Ollama](https://ollama.com) on the host with a Qwen model.
+Requirements: Docker with Compose, and [Ollama](https://ollama.com) on the host with a Qwen model to process your own uploads. The seeded demo needs no LLM.
 
 ```bash
 ollama pull qwen3.5:9b          # or set LLM_MODEL in .env to a model you have
@@ -70,7 +70,7 @@ docker compose up -d
 curl http://localhost:8000/ready
 ```
 
-This starts the API, the worker, Postgres and MinIO. `/ready` returns `200` with `"status": "ok"` when the database, storage and LLM endpoint are all reachable, and `503` with the reason for each failing check otherwise.
+This starts the API, the worker, Postgres and MinIO, and on the first start loads the demo (see [Web app](#web-app)). `/ready` returns `200` with `"status": "ok"` when the database, storage and LLM endpoint are all reachable, and `503` with the reason for each failing check otherwise.
 
 | Service | URL |
 |---|---|
@@ -106,21 +106,17 @@ sudo ufw enable
 
 ## Web app
 
-Load the demo, then open http://localhost:8000 and click **View demo**:
+Open http://localhost:8000 and click **View demo**. `docker compose up` runs `invoiceflow seed-demo` once as a one-off service; it loads the 150 synthetic invoices of dataset v1 into a tenant named `demo`, with the answers qwen3.5:9b gave in the recorded eval run (`evals/runs/v1-qwen3.5-9b.jsonl`), so it needs no LLM and takes seconds. The checks run as they would in the worker, on the report's reference date. The seed approves the first invoice of each supplier when nothing else is wrong with it, as a reviewer would; with the other invoices routed from there, the demo shows 95 auto-approved, 12 approved and 43 in review. "View demo" signs the visitor in as a read-only viewer of that tenant.
+
+`seed-demo` leaves a `demo` tenant that already has documents alone, so restarts change nothing. `docker compose exec api invoiceflow seed-demo --reset` **deletes every document in the `demo` tenant**, with its files, and loads the demo again. Keep your own uploads in another tenant.
+
+To upload and review in the browser, create an admin (it asks for a password of at least 12 characters, twice) and sign in at http://localhost:8000/login:
 
 ```bash
-docker compose exec api invoiceflow seed-demo
+docker compose exec -it api invoiceflow create-admin --email you@example.com
 ```
 
-`seed-demo` loads the 150 synthetic invoices of dataset v1 into a tenant named `demo`, with the answers qwen3.5:9b gave in the recorded eval run (`evals/runs/v1-qwen3.5-9b.jsonl`), so it needs no LLM and takes seconds. The checks run as they would in the worker, on the report's reference date. The seed approves the first invoice of each supplier when nothing else is wrong with it, as a reviewer would; with the other invoices routed from there, the demo shows 95 auto-approved, 12 approved and 43 in review. "View demo" signs the visitor in as a read-only viewer of that tenant.
-
-`seed-demo` leaves a `demo` tenant that already has documents alone. `seed-demo --reset` **deletes every document in the `demo` tenant**, with its files, and loads the demo again. Keep your own uploads in another tenant.
-
-To upload and review in the browser, give a user a password (at least 12 characters) and sign in at http://localhost:8000/login:
-
-```bash
-docker compose exec -it api invoiceflow set-password --email admin@example.com
-```
+The admin goes into a tenant named `workspace` (`--tenant` picks another), not into `demo`: "View demo" visitors see every document in the demo tenant. It also prints an API key for Postman. For an existing user, `invoiceflow set-password --email ...` sets or changes the password.
 
 ![The review panel: why the invoice needs a person, the fields to correct, approve or reject](docs/images/review-panel.png)
 
