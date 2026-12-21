@@ -7,7 +7,15 @@
   <p class="mt-1 max-w-2xl text-muted">
     PDFs of up to {{ max_size }} and {{ max_pages }} pages, at most {{ max_files }} at a time.
     The worker reads, checks and routes each one; the results below update by themselves.
+    {% if sandbox_expires_at %}Your sandbox holds up to {{ sandbox_max_files }} files.{% endif %}
   </p>
+
+  {% if budget_paused %}
+    <p data-budget-note class="mt-6 max-w-3xl rounded-lg border border-bad/30 bg-bad-wash px-5 py-4 text-bad">
+      <strong class="font-semibold">Uploads wait until 00:00 UTC.</strong>
+      You can still upload: each file is stored and queued now, and read, checked and routed when processing resumes.
+    </p>
+  {% endif %}
 
   {# Works as a plain form; with JavaScript, HTMX sends it in the background and
      upload.js adds drag and drop. #}
@@ -23,7 +31,11 @@
         <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6m-3 3 3-3 3 3"/>
       </svg>
       <span class="mt-3 text-lg font-semibold">Drop PDFs here, or choose files</span>
-      <span class="mt-1 text-sm text-muted">Synthetic or test invoices only: this is a demo.</span>
+      {% if sandbox_expires_at %}
+        <span data-sandbox-note class="mt-1 text-sm text-muted">Synthetic or test invoices only: no real invoices, no personal data. Deleted on {{ sandbox_expires_at|when }} UTC.</span>
+      {% else %}
+        <span class="mt-1 text-sm text-muted">Synthetic or test invoices only: this is a demo.</span>
+      {% endif %}
     </label>
     <ul data-chosen class="mt-3 space-y-1 text-sm empty:hidden" aria-label="Chosen files"></ul>
     <div class="mt-5 flex items-center gap-4">

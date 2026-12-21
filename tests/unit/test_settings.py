@@ -27,6 +27,8 @@ OPTIONAL_ENV = [
     "CHECK_AMOUNT_TOLERANCE",
     "CHECK_MAX_INVOICE_AGE_DAYS",
     "CHECK_MAX_PAYMENT_TERM_DAYS",
+    "LLM_DAILY_SPEND_CAP_USD",
+    "SANDBOX_RETENTION_HOURS",
 ]
 
 
@@ -57,6 +59,27 @@ def test_loads_required_values_and_defaults() -> None:
     assert settings.llm_api_key is None
     assert settings.log_level == "INFO"
     assert settings.readiness_timeout_seconds == 2.0
+    assert settings.llm_daily_spend_cap_usd is None
+
+
+def test_the_daily_spend_cap_is_an_exact_amount(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_DAILY_SPEND_CAP_USD", "0.10")
+    assert load().llm_daily_spend_cap_usd == Decimal("0.10")
+
+    monkeypatch.setenv("LLM_DAILY_SPEND_CAP_USD", "-1")
+    with pytest.raises(ValidationError):
+        load()
+
+
+@pytest.mark.parametrize("value", ["0", "23", "169"])
+def test_sandbox_retention_is_one_to_seven_days(
+    monkeypatch: pytest.MonkeyPatch, value: str
+) -> None:
+    # Under a day, cleanup would delete today's sandboxes and reset the per-address count.
+    monkeypatch.setenv("SANDBOX_RETENTION_HOURS", value)
+
+    with pytest.raises(ValidationError, match="sandbox_retention_hours"):
+        load()
 
 
 @pytest.mark.parametrize("value", ["0", "-1", "31"])

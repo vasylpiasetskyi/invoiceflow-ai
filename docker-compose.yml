@@ -4,6 +4,7 @@
 #                 web console on http://localhost:9001 (login: S3_ACCESS_KEY / S3_SECRET_KEY)
 #   migrate       one-off: alembic upgrade head
 #   storage-init  one-off: creates the bucket if missing
+#   seed-demo     one-off: loads the demo tenant if it has no documents (no LLM needed)
 #   api           FastAPI on http://localhost:8000 (/health, /ready, /docs)
 #   worker        processes queued documents (same image as api); scale with --scale worker=N
 #   adminer       database UI on http://localhost:8080
@@ -80,6 +81,18 @@ services:
     command: ["python", "-m", "invoiceflow.storage.ensure_bucket"]
     depends_on:
       - minio
+    restart: "no"
+
+  seed-demo:
+    <<: *app
+    # Leaves a demo tenant that has documents alone, so restarts change nothing.
+    # The api does not wait for it: a failed seed must not keep the app down.
+    command: ["invoiceflow", "seed-demo"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
     restart: "no"
 
   adminer:

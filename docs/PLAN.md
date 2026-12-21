@@ -92,13 +92,18 @@ Done when: a visitor goes from landing page to a sample invoice's extracted data
 
 ## M7. Demo hardening and deploy readiness
 
-- [ ] Global daily LLM spend cap with a clear "demo paused" message; hard limit also set on the hosted provider account
-- [ ] Optional visitor upload behind `DEMO_UPLOADS_ENABLED` (sandbox tenant, small per-session and per-IP limits, 24 h retention, banner); each guard tested
-- [ ] `docker-compose.prod.yml` with Caddy (TLS), one image for api and worker, migrations as a one-off command
-- [ ] `docs/deploy.md`: run on any VPS with Docker; env var reference; S3 and LLM provider swap by env only
-- [ ] Deploy to whatever target is chosen at that point (if none yet, done criteria still hold locally with the prod compose file)
+- [x] Global daily LLM spend cap with a clear "demo paused" message; hard limit also set on the hosted provider account (a manual step for whoever deploys; `docs/deploy.md` says how)
+- [x] Optional visitor upload behind `DEMO_UPLOADS_ENABLED` (sandbox tenant, small per-session and per-IP limits, 24 h retention, banner); each guard tested
+- [x] `docker-compose.prod.yml` with Caddy (TLS), one image for api and worker, migrations as a one-off command
+- [x] `docs/deploy.md`: run on any VPS with Docker; env var reference; S3 and LLM provider swap by env only
+- [x] Deploy to whatever target is chosen at that point (if none yet, done criteria still hold locally with the prod compose file). No target is chosen yet: verified locally from a clean clone with only `.env.prod` filled in
+- [x] First run without extra commands: `docker compose up` seeds the demo tenant when it is empty
+- [x] `invoiceflow create-admin`: one command that creates an admin with a password for the web sign-in
+- [x] `docs/try-it.md`, linked from the README: look around with no LLM; upload your own PDFs with Ollama + Qwen; use a hosted model with the spend cap
 
-Done when: the prod compose file runs from a clean machine with only env vars changed, and the spend cap stops processing in a test.
+Done when: the prod compose file runs from a clean machine with only env vars changed, the spend cap stops processing in a test, and a fresh clone shows the seeded demo after `docker compose up` with no other command.
+
+Scope change: the last three items were added to M7. No deploy target is chosen, so the main way to see the project is to download it and run it locally; that path must work with one command and be written down. They are small and reuse existing code (`seed-demo` already skips a seeded tenant; `create-user` and `set-password` already exist).
 
 ## M8. Improve, finish, publish
 
@@ -113,3 +118,10 @@ Done when: a stranger can run it locally with Ollama or open the demo, and find 
 ## Scope priority
 
 If scope must shrink, cut in this order: OCR, visitor upload, Newman in CI, CSV export.
+
+## Possible later work
+
+Not planned in any milestone; written down so the idea is not lost, not as a promise.
+
+- **Invite links.** An admin "Users" page that creates a user and shows a one-time link (stored hashed, expires, works once) where the person sets a password. No email sending. It only matters on a hosted instance, to give a specific person a real account; until then `invoiceflow create-admin` and `create-user` cover it. Public sign-up stays out of scope.
+- **Contract extraction**, as a second document type.

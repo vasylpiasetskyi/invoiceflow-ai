@@ -2,7 +2,9 @@
 
 A service that extracts structured data from supplier invoice PDFs with an LLM, checks it against purchase orders and business rules, and sends only uncertain or failing invoices to a human reviewer, with field-level accuracy measured against ground truth.
 
-> **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, and a JSON API around it: API keys, PDF upload to S3-compatible storage, a Postgres job queue with a worker, document list, detail, download and export, with a Postman collection, business checks on every extracted invoice, review routing with a human review API and an audit log, and a server-rendered web app on the same service layer: sign-in, a read-only demo, upload, the document list and detail with the PDF, and review in the browser. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
+> **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, and a JSON API around it: API keys, PDF upload to S3-compatible storage, a Postgres job queue with a worker, document list, detail, download and export, with a Postman collection, business checks on every extracted invoice, review routing with a human review API and an audit log, and a server-rendered web app on the same service layer: sign-in, a read-only demo, upload, the document list and detail with the PDF, and review in the browser. For hosting: a daily LLM spend cap, optional visitor sandboxes that delete themselves, and a production compose file with HTTPS (Caddy), checked in CI. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
+
+**Try it on your machine:** [docs/try-it.md](docs/try-it.md) takes you from `docker compose up` to the demo, then to your own uploads with a local or hosted model. To host it: [docs/deploy.md](docs/deploy.md).
 
 ![An invoice in review: the PDF next to the fields the model read, with the failed check that sent it to a person](docs/images/document-detail.png)
 
@@ -61,7 +63,7 @@ On the printed values, 37 invoices go to review: the 30 with a problem and the f
 
 ## Quick start
 
-Requirements: Docker with Compose, and [Ollama](https://ollama.com) on the host with a Qwen model.
+Requirements: Docker with Compose, and [Ollama](https://ollama.com) on the host with a Qwen model to process your own uploads. The seeded demo needs no LLM.
 
 ```bash
 ollama pull qwen3.5:9b          # or set LLM_MODEL in .env to a model you have
@@ -70,7 +72,7 @@ docker compose up -d
 curl http://localhost:8000/ready
 ```
 
-This starts the API, the worker, Postgres and MinIO. `/ready` returns `200` with `"status": "ok"` when the database, storage and LLM endpoint are all reachable, and `503` with the reason for each failing check otherwise.
+This starts the API, the worker, Postgres and MinIO, and on the first start loads the demo (see [Web app](#web-app)). `/ready` returns `200` with `"status": "ok"` when the database, storage and LLM endpoint are all reachable, and `503` with the reason for each failing check otherwise.
 
 | Service | URL |
 |---|---|
@@ -80,6 +82,8 @@ This starts the API, the worker, Postgres and MinIO. `/ready` returns `200` with
 | Database UI (Adminer) | http://localhost:8080 (system PostgreSQL, server `db`, user/password/database from `.env`) |
 
 All ports bind to `127.0.0.1` only. Data lives in Docker volumes and survives restarts; `docker compose down -v` deletes it.
+
+A step-by-step guide, with sample invoices to upload and what to expect from each, is in [docs/try-it.md](docs/try-it.md). For a server with HTTPS (Caddy), the production compose file and every setting, see [docs/deploy.md](docs/deploy.md).
 
 ### Ollama on Linux
 
@@ -106,21 +110,17 @@ sudo ufw enable
 
 ## Web app
 
-Load the demo, then open http://localhost:8000 and click **View demo**:
+Open http://localhost:8000 and click **View demo**. `docker compose up` runs `invoiceflow seed-demo` once as a one-off service; it loads the 150 synthetic invoices of dataset v1 into a tenant named `demo`, with the answers qwen3.5:9b gave in the recorded eval run (`evals/runs/v1-qwen3.5-9b.jsonl`), so it needs no LLM and takes seconds. The checks run as they would in the worker, on the report's reference date. The seed approves the first invoice of each supplier when nothing else is wrong with it, as a reviewer would; with the other invoices routed from there, the demo shows 95 auto-approved, 12 approved and 43 in review. "View demo" signs the visitor in as a read-only viewer of that tenant.
+
+`seed-demo` leaves a `demo` tenant that already has documents alone, so restarts change nothing. `docker compose exec api invoiceflow seed-demo --reset` **deletes every document in the `demo` tenant**, with its files, and loads the demo again. Keep your own uploads in another tenant.
+
+To upload and review in the browser, create an admin (it asks for a password of at least 12 characters, twice) and sign in at http://localhost:8000/login:
 
 ```bash
-docker compose exec api invoiceflow seed-demo
+docker compose exec -it api invoiceflow create-admin --email you@example.com
 ```
 
-`seed-demo` loads the 150 synthetic invoices of dataset v1 into a tenant named `demo`, with the answers qwen3.5:9b gave in the recorded eval run (`evals/runs/v1-qwen3.5-9b.jsonl`), so it needs no LLM and takes seconds. The checks run as they would in the worker, on the report's reference date. The seed approves the first invoice of each supplier when nothing else is wrong with it, as a reviewer would; with the other invoices routed from there, the demo shows 95 auto-approved, 12 approved and 43 in review. "View demo" signs the visitor in as a read-only viewer of that tenant.
-
-`seed-demo` leaves a `demo` tenant that already has documents alone. `seed-demo --reset` **deletes every document in the `demo` tenant**, with its files, and loads the demo again. Keep your own uploads in another tenant.
-
-To upload and review in the browser, give a user a password (at least 12 characters) and sign in at http://localhost:8000/login:
-
-```bash
-docker compose exec -it api invoiceflow set-password --email admin@example.com
-```
+The admin goes into a tenant named `workspace` (`--tenant` picks another), not into `demo`: "View demo" visitors see every document in the demo tenant. It also prints an API key for Postman. For an existing user, `invoiceflow set-password --email ...` sets or changes the password.
 
 ![The review panel: why the invoice needs a person, the fields to correct, approve or reject](docs/images/review-panel.png)
 

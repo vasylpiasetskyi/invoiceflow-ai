@@ -11,6 +11,12 @@ fail the document at once. An answer still invalid after the extractor's own ret
 not a failure of the file: the document goes to review, where a person types the fields.
 
 Every status change writes an audit event in the same transaction.
+
+Spend: each LLM call is written to the ledger as soon as it returns, in its own
+transaction, so a job that fails later still counts. With a daily cap set, the worker
+claims nothing once today's spend reaches it: jobs wait in the queue, no attempt is
+used, and processing resumes by itself the next UTC day. A job already started
+finishes, so the last job of a day can go over the cap by its own cost.
 """
 
 import asyncio
@@ -20,6 +26,7 @@ from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -30,6 +37,7 @@ from invoiceflow.documents.processing import store_result
 from invoiceflow.extraction.extractor import ExtractionResult, extract_invoice
 from invoiceflow.extraction.pdf_text import PdfTextError, extract_pdf_text
 from invoiceflow.llm.base import LLMError, Provider
+from invoiceflow.llm.budget import CallRecord, check_priced, is_paused, record_call, spent_today
 from invoiceflow.llm.prices import Price
 from invoiceflow.prompts import Prompt
 from invoiceflow.storage.base import ObjectNotFoundError, Storage, StorageError
@@ -49,6 +57,10 @@ def _utc_today() -> date:
     return datetime.now(UTC).date()
 
 
+def _utc_now() -> datetime:
+    return datetime.now(UTC)
+
+
 @dataclass(frozen=True)
 class WorkerConfig:
     visibility: timedelta
@@ -56,6 +68,7 @@ class WorkerConfig:
     retry_max_seconds: float
     poll_seconds: float
     checks: CheckSettings = field(default_factory=CheckSettings)
+    daily_spend_cap_usd: Decimal | None = None  # None: no cap
 
 
 class PermanentError(Exception):
@@ -86,7 +99,9 @@ class Worker:
         *,
         rand: Callable[[], float] = random.random,
         today: Callable[[], date] = _utc_today,
+        now: Callable[[], datetime] = _utc_now,
     ) -> None:
+        check_priced(provider.model, prices, config.daily_spend_cap_usd)
         self._sessions = sessions
         self._storage = storage
         self._provider = provider
@@ -95,6 +110,8 @@ class Worker:
         self._config = config
         self._rand = rand
         self._today = today  # the reference date of the date checks
+        self._now = now  # the clock of the spend ledger and the daily cap
+        self._paused = False
 
     async def run(self, stop: asyncio.Event) -> None:
         """Work until `stop` is set. The job in progress is always finished first."""
@@ -111,7 +128,10 @@ class Worker:
         logger.info("worker stopped")
 
     async def run_once(self) -> bool:
-        """Process one due job. Returns False when the queue had none."""
+        """Process one due job. Returns False when the queue had none, or while the
+        daily spend cap is reached."""
+        if await self._budget_used_up():
+            return False
         async with self._sessions() as session:
             job = await claim_job(session, visibility=self._config.visibility)
             if job is None:
@@ -165,7 +185,40 @@ class Worker:
             pdf = await asyncio.to_thread(extract_pdf_text, data)
         except PdfTextError as error:
             raise PermanentError(str(error)) from error
-        return await extract_invoice(pdf.text, self._provider, self._prompt, self._prices)
+
+        async def record(call: CallRecord) -> None:
+            async with self._sessions() as session:
+                await record_call(
+                    session,
+                    call,
+                    tenant_id=job.tenant_id,
+                    document_id=job.document_id,
+                    at=self._now(),
+                )
+                await session.commit()
+
+        return await extract_invoice(
+            pdf.text, self._provider, self._prompt, self._prices, on_call=record
+        )
+
+    async def _budget_used_up(self) -> bool:
+        """Whether the daily cap is reached. Logs once when processing pauses and resumes."""
+        cap = self._config.daily_spend_cap_usd
+        if cap is None:
+            return False
+        now = self._now()
+        async with self._sessions() as session:
+            paused = await is_paused(session, cap, now)
+            if paused and not self._paused:
+                spent = await spent_today(session, now)
+                logger.warning(
+                    "processing paused: the daily LLM spend cap is reached",
+                    extra={"fields": {"spent_usd": str(spent), "cap_usd": str(cap)}},
+                )
+        if not paused and self._paused:
+            logger.info("processing resumed: a new UTC day started")
+        self._paused = paused
+        return paused
 
     async def _save(self, job: ClaimedJob, result: ExtractionResult) -> None:
         """Finish the job and store the checked, routed result in one transaction.

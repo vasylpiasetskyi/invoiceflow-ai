@@ -19,6 +19,7 @@ htmlcov/
 .env
 .env.*
 !.env.example
+!.env.prod.example
 
 # Local Claude Code settings (shared settings.json stays tracked)
 .claude/settings.local.json

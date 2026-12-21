@@ -90,4 +90,6 @@ templates.env.filters["day"] = day
 def render(
     request: Request, template: str, context: dict[str, Any] | None = None, *, status: int = 200
 ) -> HTMLResponse:
-    return templates.TemplateResponse(request, template, context or {}, status_code=status)
+    values = {"budget_paused": getattr(request.state, "llm_budget", "ok") == "paused"}
+    values.update(context or {})
+    return templates.TemplateResponse(request, template, values, status_code=status)

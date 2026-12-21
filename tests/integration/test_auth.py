@@ -1,6 +1,7 @@
 """Users, API keys and Bearer auth against a real Postgres."""
 
 import asyncio
+import io
 from collections.abc import Iterator
 from typing import Annotated
 
@@ -14,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from invoiceflow.api.app import create_app
 from invoiceflow.api.auth import require_admin
 from invoiceflow.auth.keys import NewKey
+from invoiceflow.auth.passwords import verify_password
 from invoiceflow.auth.users import Principal, UserExistsError, authenticate, create_user
 from invoiceflow.cli import main
 from invoiceflow.db.models import ApiKey, Role, Tenant, User
@@ -188,3 +190,107 @@ def test_cli_creates_a_user_and_prints_a_working_key(
 
     assert main(args) == 1
     assert "already exists" in capsys.readouterr().err
+
+
+ADMIN_PASSWORD = "a long enough password"  # noqa: S105  # test users only
+
+
+def _users_in(database_url: str) -> list[tuple[str, Role, str, str | None]]:
+    async def read() -> list[tuple[str, Role, str, str | None]]:
+        engine = create_engine(DatabaseSettings(database_url=SecretStr(database_url)))
+        try:
+            async with create_sessionmaker(engine)() as session:
+                rows = await session.execute(
+                    select(User.email, User.role, Tenant.name, User.password_hash).join(
+                        Tenant, Tenant.id == User.tenant_id
+                    )
+                )
+                return [tuple(row) for row in rows]  # type: ignore[misc]
+        finally:
+            await engine.dispose()
+
+    return asyncio.run(read())
+
+
+def test_create_admin_makes_an_admin_who_can_sign_in_and_use_the_api(
+    migrated: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", migrated)
+    monkeypatch.setattr("sys.stdin", io.StringIO(ADMIN_PASSWORD + "\n"))
+
+    assert main(["create-admin", "--email", "Me@Example.test", "--stdin"]) == 0
+
+    out = capsys.readouterr().out
+    assert "created admin me@example.test in tenant workspace" in out
+    assert "/login" in out
+    key = out.strip().splitlines()[-1]
+
+    [(email, role, tenant, password_hash)] = _users_in(migrated)
+    assert (email, role, tenant) == ("me@example.test", Role.ADMIN, "workspace")
+    assert verify_password(password_hash, ADMIN_PASSWORD)
+
+    async def resolve() -> Principal | None:
+        engine = create_engine(DatabaseSettings(database_url=SecretStr(migrated)))
+        try:
+            async with create_sessionmaker(engine)() as session:
+                return await authenticate(session, key)
+        finally:
+            await engine.dispose()
+
+    principal = asyncio.run(resolve())
+    assert principal is not None
+    assert principal.tenant_name == "workspace"
+
+
+def test_create_admin_takes_a_tenant(
+    migrated: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", migrated)
+    monkeypatch.setattr("sys.stdin", io.StringIO(ADMIN_PASSWORD + "\n"))
+
+    assert main(["create-admin", "--email", "me@acme.test", "--tenant", "acme", "--stdin"]) == 0
+
+    assert [(email, tenant) for email, _, tenant, _ in _users_in(migrated)] == [
+        ("me@acme.test", "acme")
+    ]
+
+
+def test_create_admin_asks_twice_and_refuses_a_mismatch(
+    migrated: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", migrated)
+    answers = iter([ADMIN_PASSWORD, ADMIN_PASSWORD + "!"])
+    monkeypatch.setattr("getpass.getpass", lambda prompt="": next(answers))
+
+    assert main(["create-admin", "--email", "me@example.test"]) == 1
+
+    assert "do not match" in capsys.readouterr().err
+    assert _users_in(migrated) == []
+
+
+def test_create_admin_refuses_a_weak_password_and_creates_nothing(
+    migrated: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", migrated)
+    monkeypatch.setattr("sys.stdin", io.StringIO("short\n"))
+
+    assert main(["create-admin", "--email", "me@example.test", "--stdin"]) == 1
+
+    assert "at least 12 characters" in capsys.readouterr().err
+    assert _users_in(migrated) == []
+
+
+def test_create_admin_refuses_an_existing_email_and_keeps_its_password(
+    migrated: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", migrated)
+    monkeypatch.setattr("sys.stdin", io.StringIO(ADMIN_PASSWORD + "\n"))
+    assert main(["create-admin", "--email", "me@example.test", "--stdin"]) == 0
+    capsys.readouterr()
+
+    monkeypatch.setattr("sys.stdin", io.StringIO("another long password\n"))
+    assert main(["create-admin", "--email", "ME@example.test", "--stdin"]) == 1
+
+    assert "already exists" in capsys.readouterr().err
+    [(_, _, _, password_hash)] = _users_in(migrated)
+    assert verify_password(password_hash, ADMIN_PASSWORD)

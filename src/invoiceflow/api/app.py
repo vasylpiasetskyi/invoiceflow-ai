@@ -8,6 +8,7 @@ from contextlib import AsyncExitStack, asynccontextmanager
 
 import httpx
 from fastapi import FastAPI
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from invoiceflow.api.routes import documents, health, me, review
 from invoiceflow.db.session import create_engine, create_sessionmaker
@@ -78,4 +79,8 @@ def create_app(
     app.include_router(documents.router)
     app.include_router(review.router)
     install_web(app)
+    # Outermost, so every part of the app sees the visitor's address, not the proxy's.
+    # The app does this itself (the image runs uvicorn with --no-proxy-headers), so it
+    # works the same under any server and in tests.
+    app.add_middleware(ProxyHeadersMiddleware, trusted_hosts=settings.forwarded_allow_ips)
     return app

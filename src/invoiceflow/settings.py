@@ -91,6 +91,12 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
 
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
+    # Addresses (or networks, e.g. 172.16.0.0/12) of the reverse proxy in front of the
+    # app. Only requests from these may set the client address with X-Forwarded-For;
+    # the sign-in limit counts by that address. Never "*" while the app's own port is
+    # reachable without the proxy: anyone could then choose their address.
+    forwarded_allow_ips: str = "127.0.0.1"
+
     # Max time for each /ready probe (DB, storage, LLM), in seconds.
     readiness_timeout_seconds: float = Field(default=2.0, gt=0, le=30)
 
@@ -112,6 +118,10 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     job_retry_max_seconds: float = Field(default=600.0, ge=0)
     # How long an idle worker waits before it looks at the queue again.
     worker_poll_seconds: float = Field(default=1.0, gt=0)
+    # Most the instance may spend on LLM calls per UTC day, in USD, over all tenants. At
+    # the cap the worker stops taking jobs until the next UTC day. Unset: no cap (local
+    # models). Needs a price for LLM_MODEL in llm/prices.toml, or the worker will not start.
+    llm_daily_spend_cap_usd: Decimal | None = Field(default=None, ge=0)
 
     # Business checks: rounding tolerance for amounts, date limits, how far an invoice
     # may exceed its PO, and the near-duplicate window.
@@ -138,6 +148,16 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     # the image sets both to its own copy.
     demo_dataset_dir: Path = Path("evals/dataset/v1")
     demo_run_file: Path = Path("evals/runs/v1-qwen3.5-9b.jsonl")
+
+    # Visitor uploads: "Try it with your own PDF" opens a sandbox tenant of its own,
+    # deleted after the retention time. Off unless turned on. Limits per sandbox, and
+    # per client address per UTC day (files over all its sandboxes, and sandboxes).
+    # Retention is at least a day, so today's sandboxes still exist to be counted.
+    demo_uploads_enabled: bool = False
+    sandbox_max_files: int = Field(default=3, gt=0)
+    sandbox_max_files_per_ip_per_day: int = Field(default=10, gt=0)
+    sandbox_max_per_ip_per_day: int = Field(default=3, gt=0)
+    sandbox_retention_hours: int = Field(default=24, ge=24, le=24 * 7)
 
     def check_settings(self) -> CheckSettings:
         return CheckSettings(

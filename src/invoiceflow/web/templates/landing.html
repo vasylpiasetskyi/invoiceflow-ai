@@ -20,9 +20,21 @@
           View demo
         </button>
       </form>
-      <a href="/login" class="rounded-md px-5 py-3 font-semibold text-ledger hover:bg-rule/50">Sign in</a>
+      {% if sandbox_enabled %}
+        <form method="post" action="/sandbox">
+          <button type="submit" class="rounded-md border border-ledger px-5 py-3 font-semibold text-ledger hover:bg-ledger/5">
+            Try it with your own PDF
+          </button>
+        </form>
+      {% else %}
+        {# With the sandbox button there is no room; the header has "Sign in" too. #}
+        <a href="/login" class="rounded-md px-5 py-3 font-semibold text-ledger hover:bg-rule/50">Sign in</a>
+      {% endif %}
     </div>
     <p class="mt-4 text-sm text-muted">The demo opens read-only on 150 sample invoices. No account needed.</p>
+    {% if sandbox_enabled %}
+      <p class="mt-1 text-sm text-muted">Your own PDF goes into a private sandbox that is deleted after {{ sandbox_hours }} hours.</p>
+    {% endif %}
   </div>
 
   {# The hero: one invoice from the synthetic dataset (inv-0007) as the checks saw it. #}
