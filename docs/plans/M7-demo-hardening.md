@@ -80,7 +80,7 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 
 ## Verification before calling M7 done
 
-- [ ] ruff, mypy, pytest green; CI green on the branch, including the prod compose job; no test calls a real LLM.
+- [x] ruff, mypy, pytest green; CI green on the branch, including the prod compose job; no test calls a real LLM.
 - [x] An integration test shows the spend cap stopping processing, and processing resuming the next day.
 - [x] Each sandbox guard has a test that refuses past its limit.
 - [x] The production compose file runs from a clean clone with only env vars changed.
