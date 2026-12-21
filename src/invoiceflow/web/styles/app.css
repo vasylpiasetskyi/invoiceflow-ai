@@ -1,5 +1,6 @@
 /* Source for static/app.css. Build with scripts/build-css.sh; commit the result. */
-@import "tailwindcss";
+/* source(none): scan only the paths below, so words in docs never become classes. */
+@import "tailwindcss" source(none);
 @source "../templates";
 @source "../rendering.py";
 
