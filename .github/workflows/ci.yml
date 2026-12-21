@@ -81,3 +81,28 @@ jobs:
         run: docker compose logs --no-color
       - if: always()
         run: docker compose down -v
+
+  prod-compose:
+    name: Production compose (Caddy over HTTPS, demo, PDF preview; no LLM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Only env values change: localhost names (Caddy's local CA), throwaway secrets.
+      # The LLM key is fake; the demo seed replays a recorded run and calls no LLM.
+      - name: Write .env.prod from the example
+        run: |
+          cp .env.prod.example .env.prod
+          sed -i \
+            -e "s/^APP_DOMAIN=.*/APP_DOMAIN=localhost/" \
+            -e "s/^FILES_DOMAIN=.*/FILES_DOMAIN=files.localhost/" \
+            -e "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" \
+            -e "s/^S3_SECRET_KEY=.*/S3_SECRET_KEY=$(openssl rand -hex 16)/" \
+            -e "s/^LLM_API_KEY=.*/LLM_API_KEY=not-a-real-key/" \
+            .env.prod
+      - run: docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+      - run: deploy/smoke-test.sh --env-file .env.prod
+      - if: failure()
+        run: docker compose -f docker-compose.prod.yml --env-file .env.prod logs --no-color
+      - if: always()
+        run: docker compose -f docker-compose.prod.yml --env-file .env.prod down -v

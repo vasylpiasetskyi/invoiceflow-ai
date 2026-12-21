@@ -1,0 +1,22 @@
+# Caddy in front of the app (docker-compose.prod.yml). Caddy gets and renews the
+# certificates itself; for "localhost" names it uses its own local CA instead.
+#
+# Caddy keeps the original Host header when it proxies. The app's same-origin check
+# needs that, and so do presigned links: they are signed for FILES_DOMAIN, and MinIO
+# checks the signature against the Host it receives.
+#
+# Caddy sets X-Forwarded-For to the real client address and drops any the client sent
+# (no trusted_proxies here), so the app's address-based limits cannot be fooled.
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy api:8000
+}
+
+# Stored files: the PDF preview and download links. With an external S3 that serves
+# its own HTTPS, FILES_DOMAIN stays unset and this site is never reached.
+{$FILES_DOMAIN} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy minio:9000
+}

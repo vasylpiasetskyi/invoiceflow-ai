@@ -1,0 +1,171 @@
+# Production stack for one machine with Docker (any VPS). Setup: docs/deploy.md.
+#
+#   cp .env.prod.example .env.prod      # then fill in every value marked CHANGE
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+#
+#   caddy         HTTPS on 80 and 443, the only published ports; certificates are automatic
+#                 APP_DOMAIN   -> api
+#                 FILES_DOMAIN -> minio (PDF preview and download links)
+#   api, worker   the app image, built from this repo (or IMAGE, a pushed image)
+#   migrate       one-off: alembic upgrade head
+#   seed-demo     one-off: loads the demo tenant if it has no documents  [profile demo]
+#   db            Postgres 16                                            [profile db]
+#   minio         S3-compatible storage, and storage-init (the bucket)   [profile minio]
+#
+# Profiles (COMPOSE_PROFILES in .env.prod, default "db,minio,demo") swap parts by env only:
+# leave out db to use an external Postgres (set DATABASE_URL), minio to use an external S3
+# (set S3_ENDPOINT_URL, S3_PUBLIC_ENDPOINT_URL and the keys), demo for an empty instance.
+# No database or storage port is published; there is no Adminer.
+
+name: invoiceflow-prod
+
+x-logging: &logging
+  # Logs go to stdout (docker compose logs); rotated so they never fill the disk.
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-app: &app
+  image: ${IMAGE:-invoiceflow:prod}
+  build: .
+  env_file: .env.prod
+  environment:
+    # Defaults for the bundled db and minio; set these in .env.prod to use external ones.
+    DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}}
+    S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-http://minio:9000}
+    # Browsers fetch PDFs here; links are signed for this host.
+    S3_PUBLIC_ENDPOINT_URL: ${S3_PUBLIC_ENDPOINT_URL:-https://${FILES_DOMAIN}}
+    # Only Caddy, on this network, may tell the app the client's address.
+    FORWARDED_ALLOW_IPS: ${APP_SUBNET:-172.28.0.0/24}
+    SESSION_COOKIE_SECURE: "true"
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  logging: *logging
+
+services:
+  caddy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN in .env.prod}
+      # Unset (external S3 that serves its own HTTPS): a local-only name, never reached.
+      FILES_DOMAIN: ${FILES_DOMAIN:-files.localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+
+  db:
+    profiles: [db]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env.prod}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.prod}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env.prod}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+    logging: *logging
+
+  minio:
+    profiles: [minio]
+    # Same image as docker-compose.yml (Chainguard's MinIO build, pinned by digest).
+    image: cgr.dev/chainguard/minio@sha256:a5d54a78afeaed84a5e8b58e68bb19257945156cecf1ed3bf463e9301a514ac4
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:?set S3_ACCESS_KEY in .env.prod}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:?set S3_SECRET_KEY in .env.prod}
+      MINIO_BROWSER: "off"
+    volumes:
+      - miniodata:/data
+    restart: unless-stopped
+    logging: *logging
+
+  storage-init:
+    <<: *app
+    profiles: [minio]
+    command: ["python", "-m", "invoiceflow.storage.ensure_bucket"]
+    depends_on:
+      - minio
+    restart: "no"
+
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false
+    restart: "no"
+
+  seed-demo:
+    <<: *app
+    profiles: [demo]
+    command: ["invoiceflow", "seed-demo"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+        required: false
+    restart: "no"
+
+  api:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+        required: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: ["invoiceflow", "worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+        required: false
+    # The current job finishes on stop: at most two LLM calls (2 x LLM_TIMEOUT_SECONDS).
+    stop_grace_period: 7m
+    restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        # Fixed, so FORWARDED_ALLOW_IPS can name it. Change APP_SUBNET if it clashes.
+        - subnet: ${APP_SUBNET:-172.28.0.0/24}
+
+volumes:
+  pgdata:
+  miniodata:
+  caddy_data:
+  caddy_config:
