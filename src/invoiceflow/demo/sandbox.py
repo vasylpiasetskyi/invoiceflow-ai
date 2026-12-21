@@ -9,20 +9,47 @@ same checks as in the demo.
 The per-address limits count over sandboxes, so two queries here read across tenants:
 how many sandboxes an address opened today, and how many files those hold. They read
 counts only, never what a tenant uploaded. A day is a UTC day, as for the spend cap.
+
+Cleanup (`delete_expired_sandboxes`, run by `invoiceflow cleanup-sandboxes` and by the
+worker once an hour) deletes an expired sandbox's stored files, then all its rows and
+the tenant. Its LLM calls stay in the ledger, so a deleted sandbox still counts toward
+the day's spend. Retention is at least 24 hours, so a sandbox opened today still exists
+for the rest of the day and the per-address count of sandboxes is exact. The file count
+is not quite: files put today into a sandbox opened yesterday stop counting once that
+sandbox is deleted, so an address can get at most one sandbox's worth of files more.
 """
 
+import logging
 import secrets
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from sqlalchemy import func, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import delete, func, select
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from invoiceflow.db.models import Document, Role, Tenant, User
+from invoiceflow.db.base import Base
+from invoiceflow.db.models import (
+    ApiKey,
+    AuditEvent,
+    Correction,
+    Document,
+    Extraction,
+    Job,
+    PurchaseOrder,
+    PurchaseOrderLine,
+    Role,
+    Supplier,
+    Tenant,
+    User,
+    WebSession,
+)
 from invoiceflow.llm.budget import day_start
 from invoiceflow.masterdata.importer import MasterData, import_master_data
 from invoiceflow.settings import Settings
+from invoiceflow.storage.base import Storage, tenant_documents_prefix
+
+logger = logging.getLogger(__name__)
 
 SANDBOX_PREFIX = "sandbox-"
 SANDBOX_EMAIL_DOMAIN = "sandbox.invalid"  # a reserved name: never a real mailbox
@@ -125,3 +152,55 @@ async def upload_refusal(
             "Try again after 00:00 UTC."
         )
     return None
+
+
+# Every table that holds a tenant's rows, children before parents. `llm_calls` is left
+# out on purpose: the spend ledger keeps a deleted sandbox's calls.
+TENANT_TABLES: tuple[type[Base], ...] = (
+    Correction,
+    AuditEvent,
+    Job,
+    Extraction,
+    Document,
+    PurchaseOrderLine,
+    PurchaseOrder,
+    Supplier,
+    WebSession,
+    ApiKey,
+    User,
+)
+
+
+async def delete_expired_sandboxes(
+    sessions: async_sessionmaker[AsyncSession], storage: Storage, *, now: datetime
+) -> list[str]:
+    """Delete every sandbox whose `expires_at` has passed; returns their names.
+
+    Per sandbox: its stored files first, then its rows and the tenant in one
+    transaction. If anything fails halfway, the tenant is still there and the next run
+    finishes the job; deleting a file that is already gone is not an error. Tenants
+    without `expires_at` (the demo, every normal tenant) are never touched.
+    """
+    async with sessions() as session:
+        expired = (
+            await session.execute(
+                select(Tenant.id, Tenant.name)
+                .where(Tenant.expires_at.is_not(None), Tenant.expires_at <= now)
+                .order_by(Tenant.expires_at)
+            )
+        ).all()
+    deleted: list[str] = []
+    for tenant_id, name in expired:
+        for stored in await storage.list_objects(tenant_documents_prefix(tenant_id)):
+            await storage.delete(stored.key)
+        async with sessions() as session:
+            for table in TENANT_TABLES:
+                tenant_column = table.__table__.c.tenant_id
+                await session.execute(delete(table).where(tenant_column == tenant_id))
+            await session.execute(
+                delete(Tenant).where(Tenant.id == tenant_id, Tenant.expires_at.is_not(None))
+            )
+            await session.commit()
+        logger.info("deleted expired sandbox", extra={"fields": {"tenant": name}})
+        deleted.append(name)
+    return deleted

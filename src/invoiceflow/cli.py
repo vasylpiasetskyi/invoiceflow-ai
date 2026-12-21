@@ -5,6 +5,7 @@ invoiceflow create-user --email admin@example.com --role admin --tenant demo
 invoiceflow set-password --email admin@example.com [--stdin]
 invoiceflow seed-demo [--reset]
 invoiceflow cleanup-orphans [--dry-run] [--older-than-minutes 60]
+invoiceflow cleanup-sandboxes
 invoiceflow worker
 invoiceflow import-master-data --tenant demo --suppliers suppliers.json --purchase-orders pos.json
 """
@@ -14,7 +15,7 @@ import asyncio
 import getpass
 import sys
 from collections.abc import Sequence
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from invoiceflow.auth.passwords import check_strength
@@ -22,6 +23,7 @@ from invoiceflow.auth.signin import UnknownUserError, set_password
 from invoiceflow.auth.users import UserExistsError, create_user
 from invoiceflow.db.models import Role
 from invoiceflow.db.session import create_engine, create_sessionmaker
+from invoiceflow.demo.sandbox import delete_expired_sandboxes
 from invoiceflow.demo.seed import DEMO_TENANT, SeedError, seed_demo
 from invoiceflow.documents.orphans import DEFAULT_GRACE, cleanup_orphans
 from invoiceflow.documents.upload import UploadLimits
@@ -151,6 +153,23 @@ async def _cleanup_orphans(grace: timedelta, *, dry_run: bool) -> int:
     return 0
 
 
+async def _cleanup_sandboxes() -> int:
+    settings = _DatabaseAndStorageSettings()  # pyright: ignore[reportCallIssue]  # from env
+    engine = create_engine(settings)
+    storage = S3Storage.from_settings(settings)
+    try:
+        deleted = await delete_expired_sandboxes(
+            create_sessionmaker(engine), storage, now=datetime.now(UTC)
+        )
+    finally:
+        storage.close()
+        await engine.dispose()
+    for name in deleted:
+        print(f"deleted {name}")
+    print(f"deleted {len(deleted)} expired sandboxes")
+    return 0
+
+
 async def _import_master_data(tenant: str, suppliers: Path, purchase_orders: Path) -> int:
     data = read_master_data(suppliers, purchase_orders)
     settings = DatabaseSettings()  # pyright: ignore[reportCallIssue]  # reads DATABASE_URL
@@ -220,7 +239,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     cleanup.add_argument("--dry-run", action="store_true", help="list, do not delete")
 
-    commands.add_parser("worker", help="process queued documents until SIGTERM")
+    commands.add_parser(
+        "cleanup-sandboxes",
+        help="delete expired visitor sandboxes and their files (the worker does it hourly)",
+    )
+
+    commands.add_parser(
+        "worker", help="process queued documents until SIGTERM; delete expired sandboxes hourly"
+    )
 
     master = commands.add_parser(
         "import-master-data", help="create or update a tenant's suppliers and purchase orders"
@@ -248,6 +274,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 parser.error("--older-than-minutes must be at least 1")
             grace = timedelta(minutes=args.older_than_minutes)
             return asyncio.run(_cleanup_orphans(grace, dry_run=args.dry_run))
+        if args.command == "cleanup-sandboxes":
+            return asyncio.run(_cleanup_sandboxes())
         if args.command == "import-master-data":
             return asyncio.run(
                 _import_master_data(args.tenant, args.suppliers, args.purchase_orders)

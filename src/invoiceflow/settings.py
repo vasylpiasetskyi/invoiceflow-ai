@@ -152,11 +152,12 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
     # Visitor uploads: "Try it with your own PDF" opens a sandbox tenant of its own,
     # deleted after the retention time. Off unless turned on. Limits per sandbox, and
     # per client address per UTC day (files over all its sandboxes, and sandboxes).
+    # Retention is at least a day, so today's sandboxes still exist to be counted.
     demo_uploads_enabled: bool = False
     sandbox_max_files: int = Field(default=3, gt=0)
     sandbox_max_files_per_ip_per_day: int = Field(default=10, gt=0)
     sandbox_max_per_ip_per_day: int = Field(default=3, gt=0)
-    sandbox_retention_hours: int = Field(default=24, gt=0, le=24 * 7)
+    sandbox_retention_hours: int = Field(default=24, ge=24, le=24 * 7)
 
     def check_settings(self) -> CheckSettings:
         return CheckSettings(

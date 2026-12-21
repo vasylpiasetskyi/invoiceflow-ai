@@ -138,10 +138,12 @@ async def test_a_visitor_gets_a_private_tenant_an_admin_session_and_the_master_d
 async def test_the_session_ends_no_later_than_the_sandbox(
     settings: Settings, sessionmaker: Sessions, storage: MemoryStorage
 ) -> None:
-    with make_client(settings, sessionmaker, storage, sandbox_retention_hours=1) as client:
+    with make_client(
+        settings, sessionmaker, storage, session_max_age_hours=48, sandbox_retention_hours=24
+    ) as client:
         response = open_sandbox(client)
 
-    assert "Max-Age=3600" in response.headers["set-cookie"]
+    assert "Max-Age=86400" in response.headers["set-cookie"]
 
 
 async def test_opening_a_sandbox_needs_a_request_from_this_site(

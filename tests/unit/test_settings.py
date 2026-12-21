@@ -28,6 +28,7 @@ OPTIONAL_ENV = [
     "CHECK_MAX_INVOICE_AGE_DAYS",
     "CHECK_MAX_PAYMENT_TERM_DAYS",
     "LLM_DAILY_SPEND_CAP_USD",
+    "SANDBOX_RETENTION_HOURS",
 ]
 
 
@@ -67,6 +68,17 @@ def test_the_daily_spend_cap_is_an_exact_amount(monkeypatch: pytest.MonkeyPatch)
 
     monkeypatch.setenv("LLM_DAILY_SPEND_CAP_USD", "-1")
     with pytest.raises(ValidationError):
+        load()
+
+
+@pytest.mark.parametrize("value", ["0", "23", "169"])
+def test_sandbox_retention_is_one_to_seven_days(
+    monkeypatch: pytest.MonkeyPatch, value: str
+) -> None:
+    # Under a day, cleanup would delete today's sandboxes and reset the per-address count.
+    monkeypatch.setenv("SANDBOX_RETENTION_HOURS", value)
+
+    with pytest.raises(ValidationError, match="sandbox_retention_hours"):
         load()
 
 
