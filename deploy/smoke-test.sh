@@ -38,8 +38,26 @@ get() { curl "${curl_args[@]}" "$@"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
 ok() { echo "ok: $*"; }
 
-# The demo seed is a one-off; wait for it to finish (it is quick: no LLM calls).
-"${compose[@]}" wait seed-demo >/dev/null || fail "seed-demo did not finish successfully"
+# The demo seed is a one-off; wait for it to finish (it is quick: no LLM calls). Found by
+# its labels with plain docker, not `docker compose wait`: some Compose versions see
+# only running containers, and the seed may already have exited.
+project="$("${compose[@]}" config --format json |
+  python3 -c 'import json, sys; print(json.load(sys.stdin)["name"])')"
+seed_state=""
+for _ in $(seq 120); do
+  seed_state="$(docker ps -a \
+    --filter "label=com.docker.compose.project=$project" \
+    --filter "label=com.docker.compose.service=seed-demo" \
+    --format '{{.State}}' | head -n 1)"
+  [[ "$seed_state" == exited ]] && break
+  sleep 1
+done
+[[ "$seed_state" == exited ]] || fail "seed-demo did not finish (state: ${seed_state:-no container})"
+seed_id="$(docker ps -aq \
+  --filter "label=com.docker.compose.project=$project" \
+  --filter "label=com.docker.compose.service=seed-demo" | head -n 1)"
+seed_exit="$(docker inspect --format '{{.State.ExitCode}}' "$seed_id")"
+[[ "$seed_exit" == 0 ]] || fail "seed-demo exited with code $seed_exit"
 ok "seed-demo finished"
 
 code="$(get -o /dev/null -w '%{http_code}' "http://$APP_DOMAIN/health")"
