@@ -4,6 +4,8 @@ A service that extracts structured data from supplier invoice PDFs with an LLM, 
 
 > **Status: reference implementation, in progress.** A demo system with synthetic data, not used in production. Built so far: extraction with local LLMs and a measured quality report, and a JSON API around it: API keys, PDF upload to S3-compatible storage, a Postgres job queue with a worker, document list, detail, download and export, with a Postman collection, business checks on every extracted invoice, review routing with a human review API and an audit log, and a server-rendered web app on the same service layer: sign-in, a read-only demo, upload, the document list and detail with the PDF, and review in the browser. The roadmap is in [docs/PLAN.md](docs/PLAN.md).
 
+**Try it on your machine:** [docs/try-it.md](docs/try-it.md) takes you from `docker compose up` to the demo, then to your own uploads with a local or hosted model. To host it: [docs/deploy.md](docs/deploy.md).
+
 ![An invoice in review: the PDF next to the fields the model read, with the failed check that sent it to a person](docs/images/document-detail.png)
 
 ## What it does
@@ -80,6 +82,8 @@ This starts the API, the worker, Postgres and MinIO, and on the first start load
 | Database UI (Adminer) | http://localhost:8080 (system PostgreSQL, server `db`, user/password/database from `.env`) |
 
 All ports bind to `127.0.0.1` only. Data lives in Docker volumes and survives restarts; `docker compose down -v` deletes it.
+
+A step-by-step guide, with sample invoices to upload and what to expect from each, is in [docs/try-it.md](docs/try-it.md). For a server with HTTPS (Caddy), the production compose file and every setting, see [docs/deploy.md](docs/deploy.md).
 
 ### Ollama on Linux
 
