@@ -81,12 +81,12 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 ## Verification before calling M7 done
 
 - [ ] ruff, mypy, pytest green; CI green on the branch, including the prod compose job; no test calls a real LLM.
-- [ ] An integration test shows the spend cap stopping processing, and processing resuming the next day.
-- [ ] Each sandbox guard has a test that refuses past its limit.
-- [ ] The production compose file runs from a clean clone with only env vars changed.
-- [ ] A fresh clone shows the seeded demo after `docker compose up` with no other command.
-- [ ] `docs/try-it.md` steps 1 and 2 work as written from a clean clone.
-- [ ] `docs/deploy.md` covers every setting (checked by a test).
+- [x] An integration test shows the spend cap stopping processing, and processing resuming the next day.
+- [x] Each sandbox guard has a test that refuses past its limit.
+- [x] The production compose file runs from a clean clone with only env vars changed.
+- [x] A fresh clone shows the seeded demo after `docker compose up` with no other command.
+- [x] `docs/try-it.md` steps 1 and 2 work as written from a clean clone.
+- [x] `docs/deploy.md` covers every setting (checked by a test).
 
 ## Open questions
 

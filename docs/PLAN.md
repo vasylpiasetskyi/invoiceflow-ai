@@ -92,14 +92,14 @@ Done when: a visitor goes from landing page to a sample invoice's extracted data
 
 ## M7. Demo hardening and deploy readiness
 
-- [ ] Global daily LLM spend cap with a clear "demo paused" message; hard limit also set on the hosted provider account
-- [ ] Optional visitor upload behind `DEMO_UPLOADS_ENABLED` (sandbox tenant, small per-session and per-IP limits, 24 h retention, banner); each guard tested
-- [ ] `docker-compose.prod.yml` with Caddy (TLS), one image for api and worker, migrations as a one-off command
-- [ ] `docs/deploy.md`: run on any VPS with Docker; env var reference; S3 and LLM provider swap by env only
-- [ ] Deploy to whatever target is chosen at that point (if none yet, done criteria still hold locally with the prod compose file)
-- [ ] First run without extra commands: `docker compose up` seeds the demo tenant when it is empty
-- [ ] `invoiceflow create-admin`: one command that creates an admin with a password for the web sign-in
-- [ ] `docs/try-it.md`, linked from the README: look around with no LLM; upload your own PDFs with Ollama + Qwen; use a hosted model with the spend cap
+- [x] Global daily LLM spend cap with a clear "demo paused" message; hard limit also set on the hosted provider account (a manual step for whoever deploys; `docs/deploy.md` says how)
+- [x] Optional visitor upload behind `DEMO_UPLOADS_ENABLED` (sandbox tenant, small per-session and per-IP limits, 24 h retention, banner); each guard tested
+- [x] `docker-compose.prod.yml` with Caddy (TLS), one image for api and worker, migrations as a one-off command
+- [x] `docs/deploy.md`: run on any VPS with Docker; env var reference; S3 and LLM provider swap by env only
+- [x] Deploy to whatever target is chosen at that point (if none yet, done criteria still hold locally with the prod compose file). No target is chosen yet: verified locally from a clean clone with only `.env.prod` filled in
+- [x] First run without extra commands: `docker compose up` seeds the demo tenant when it is empty
+- [x] `invoiceflow create-admin`: one command that creates an admin with a password for the web sign-in
+- [x] `docs/try-it.md`, linked from the README: look around with no LLM; upload your own PDFs with Ollama + Qwen; use a hosted model with the spend cap
 
 Done when: the prod compose file runs from a clean machine with only env vars changed, the spend cap stops processing in a test, and a fresh clone shows the seeded demo after `docker compose up` with no other command.
 
