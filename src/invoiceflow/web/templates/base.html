@@ -37,6 +37,15 @@
     </div>
   </header>
 
+  {% if budget_paused %}
+    <div class="border-b border-bad/30 bg-bad-wash text-bad" role="status">
+      <p class="mx-auto max-w-6xl px-5 py-2.5 text-sm sm:px-8">
+        <strong class="font-semibold">Processing is paused until 00:00 UTC.</strong>
+        Today's LLM budget is used up. Uploaded invoices wait in the queue and are processed then.
+      </p>
+    </div>
+  {% endif %}
+
   <main id="main" class="flex-1">
     {% block main %}{% endblock %}
   </main>

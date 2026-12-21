@@ -9,6 +9,13 @@
     The worker reads, checks and routes each one; the results below update by themselves.
   </p>
 
+  {% if budget_paused %}
+    <p data-budget-note class="mt-6 max-w-3xl rounded-lg border border-bad/30 bg-bad-wash px-5 py-4 text-bad">
+      <strong class="font-semibold">Uploads wait until 00:00 UTC.</strong>
+      You can still upload: each file is stored and queued now, and read, checked and routed when processing resumes.
+    </p>
+  {% endif %}
+
   {# Works as a plain form; with JavaScript, HTMX sends it in the background and
      upload.js adds drag and drop. #}
   <form method="post" action="/app/upload" enctype="multipart/form-data" data-upload

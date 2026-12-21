@@ -8,17 +8,22 @@ A day is a UTC day. Processing pauses when today's spend reaches the cap and res
 itself when the next day starts.
 """
 
+import logging
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime, time
 from decimal import Decimal
+from typing import Literal
 
 from sqlalchemy import func, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.exc import DBAPIError
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from invoiceflow.db.models import LlmCall
 from invoiceflow.llm.base import Usage
 from invoiceflow.llm.prices import Price
+
+logger = logging.getLogger(__name__)
 
 
 class UnpricedModelError(ValueError):
@@ -94,3 +99,26 @@ async def is_paused(session: AsyncSession, cap: Decimal | None, now: datetime) -
     if cap is None:
         return False
     return await spent_today(session, now) >= cap
+
+
+BudgetState = Literal["ok", "paused", "unknown"]
+
+
+async def budget_state(
+    sessions: async_sessionmaker[AsyncSession] | None, cap: Decimal | None, now: datetime
+) -> BudgetState:
+    """What the pages and /ready show: the same test the worker makes before a claim.
+
+    No cap means "ok" without a query. If the ledger cannot be read (the database is
+    down), the state is "unknown"; /ready reports the database itself.
+    """
+    if cap is None:
+        return "ok"
+    if sessions is None:
+        return "unknown"
+    try:
+        async with sessions() as session:
+            return "paused" if await is_paused(session, cap, now) else "ok"
+    except (DBAPIError, OSError):
+        logger.warning("cannot read the LLM spend ledger", exc_info=True)
+        return "unknown"

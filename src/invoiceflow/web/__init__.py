@@ -1,6 +1,6 @@
 """The browser UI: server-rendered pages on the same service layer as the JSON API."""
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from invoiceflow.web import (
@@ -13,19 +13,17 @@ from invoiceflow.web import (
     upload,
 )
 from invoiceflow.web.auth import install_sign_in_redirect
+from invoiceflow.web.budget import note_budget
 from invoiceflow.web.errors import install_error_pages
 from invoiceflow.web.rendering import STATIC_DIR
 from invoiceflow.web.security import install_security_headers
 
 
 def install_web(app: FastAPI) -> None:
-    app.include_router(pages.router)
-    app.include_router(signin.router)
-    app.include_router(app_pages.router)
-    app.include_router(documents.router)
-    app.include_router(document_detail.router)
-    app.include_router(upload.router)
-    app.include_router(review.router)
+    # Every page can show that processing is paused (the daily LLM spend cap).
+    budget = [Depends(note_budget)]
+    for module in (pages, signin, app_pages, documents, document_detail, upload, review):
+        app.include_router(module.router, dependencies=budget)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     install_error_pages(app)
     install_sign_in_redirect(app)
