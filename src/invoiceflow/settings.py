@@ -91,6 +91,12 @@ class Settings(DatabaseSettings, StorageSettings, LLMSettings):
 
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
+    # Addresses (or networks, e.g. 172.16.0.0/12) of the reverse proxy in front of the
+    # app. Only requests from these may set the client address with X-Forwarded-For;
+    # the sign-in limit counts by that address. Never "*" while the app's own port is
+    # reachable without the proxy: anyone could then choose their address.
+    forwarded_allow_ips: str = "127.0.0.1"
+
     # Max time for each /ready probe (DB, storage, LLM), in seconds.
     readiness_timeout_seconds: float = Field(default=2.0, gt=0, le=30)
 

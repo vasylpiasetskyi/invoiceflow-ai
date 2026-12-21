@@ -13,7 +13,7 @@ M7 makes the project easy to try, safe to put on the internet, and easy to host 
    - **No price, no start.** With a cap set, the worker refuses to start if the configured model has no entry in the price table, with a message that names the model. Without this, an unpriced hosted model would cost money and count as 0.
    - **Provider limit.** The cap is the app's own guard. `docs/deploy.md` also tells the operator to set a hard monthly limit in the hosted provider's account, since only the provider can enforce one; that is a manual step, not code.
 3. **"Paused" message.** While the cap is reached: a banner on the landing page and every signed-in page ("Processing is paused until 00:00 UTC: the demo's daily LLM budget is used up. Uploaded invoices wait in the queue and are processed then."); the upload page says the same before a file is chosen; `/ready` stays `200`, since the service is up, but its JSON gets `"llm_budget": "paused"`. The check reads the same sum as the worker, through one function.
-4. **Client IP behind a proxy.** The login rate limit and the sandbox limits count by client IP, which behind Caddy is Caddy's address. uvicorn runs with `--proxy-headers`, and trusts `X-Forwarded-For` only from the addresses in `FORWARDED_ALLOW_IPS` (uvicorn's own setting; default `127.0.0.1`). The production compose file publishes only Caddy's ports, so it sets the API's trusted addresses to the Compose network. `docs/deploy.md` explains why this must not be `*` when the API port is reachable directly.
+4. **Client IP behind a proxy.** The login rate limit and the sandbox limits count by client IP, which behind Caddy is Caddy's address. The app applies uvicorn's proxy headers middleware itself, trusting `X-Forwarded-For` only from the addresses or networks in `FORWARDED_ALLOW_IPS` (default `127.0.0.1`, as in uvicorn); the image runs uvicorn with `--no-proxy-headers`, so there is one place that reads the header, and tests cover it. The production compose file publishes only Caddy's ports, so it sets the API's trusted addresses to the Compose network. `docs/deploy.md` explains why this must not be `*` when the API port is reachable directly.
 5. **Visitor uploads (sandbox), only when `DEMO_UPLOADS_ENABLED=true`.**
    - On the demo, a visitor sees "Try it with your own PDF". It creates a **sandbox tenant** for that visitor: a new tenant with `expires_at` (now + `SANDBOX_RETENTION_HOURS`, default 24) and the client IP it was created from, one `admin` user with no password and no API key, and a session for that user. The demo's suppliers and purchase orders are copied in, so the dataset's invoices get the same checks as in the demo.
    - The visitor can upload, follow the status, and review, only in that sandbox. Other tenants stay out of reach by the usual tenant rule; nothing new is needed for that.
@@ -54,7 +54,7 @@ Each task is one small commit. Tests ship with the code. Integration tests use a
 - Tests: below the cap, none of them show; at the cap, all of them do; `/ready` stays `200`.
 
 ### T4. Client IP behind a proxy
-- `--proxy-headers` in the image's command; `FORWARDED_ALLOW_IPS` documented and set in the prod compose file.
+- The proxy headers middleware in the app, from `FORWARDED_ALLOW_IPS`; `--no-proxy-headers` in the image's command; the setting documented, and set in the prod compose file (T7).
 - Tests: with the proxy trusted, the login rate limit counts the forwarded address; with it untrusted, a forged `X-Forwarded-For` is ignored.
 
 ### T5. Visitor sandbox

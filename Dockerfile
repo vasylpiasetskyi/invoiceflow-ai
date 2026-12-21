@@ -48,4 +48,5 @@ WORKDIR /app
 USER app
 EXPOSE 8000
 
-CMD ["uvicorn", "invoiceflow.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+# --no-proxy-headers: the app reads X-Forwarded-For itself, from FORWARDED_ALLOW_IPS.
+CMD ["uvicorn", "invoiceflow.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
