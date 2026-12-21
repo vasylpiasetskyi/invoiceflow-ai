@@ -18,7 +18,7 @@
 {% endblock %}
 
 {% block nav %}
-  <span class="hidden text-sm text-muted md:inline" title="Tenant {{ user.tenant_name }}">{{ "Demo visitor" if is_demo and not is_admin else user.email }}</span>
+  <span class="hidden text-sm text-muted md:inline" title="Tenant {{ user.tenant_name }}">{{ "Sandbox visitor" if sandbox_expires_at else "Demo visitor" if is_demo and not is_admin else user.email }}</span>
   {% if not is_admin %}<span class="rounded bg-idle-wash px-1.5 py-0.5 text-xs font-semibold text-idle">read only</span>{% endif %}
   <form method="post" action="/logout">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -33,6 +33,15 @@
         <strong class="font-semibold">Demo.</strong>
         Synthetic invoices, read by a model in an earlier recorded run. The first invoice of each supplier was approved by the demo seed.
         {% if not is_admin %}You can look around; nothing can be changed.{% endif %}
+      </p>
+    </div>
+  {% endif %}
+  {% if sandbox_expires_at %}
+    <div class="border-b border-warn/30 bg-warn-wash text-warn">
+      <p class="mx-auto max-w-6xl px-5 py-2.5 text-sm sm:px-8">
+        <strong class="font-semibold">Your sandbox.</strong>
+        Only you can see it. It and its files are deleted on {{ sandbox_expires_at|when }} UTC.
+        Do not upload real invoices or personal data.
       </p>
     </div>
   {% endif %}

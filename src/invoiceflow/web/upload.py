@@ -2,6 +2,7 @@
 
 import logging
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -14,6 +15,7 @@ from invoiceflow.api.deps import AppSettings, SessionDep, StorageDep
 from invoiceflow.api.routes.documents import MULTIPART_OVERHEAD_BYTES
 from invoiceflow.db.models import Document
 from invoiceflow.db.repositories import DocumentRepository
+from invoiceflow.demo.sandbox import SandboxLimits, upload_refusal
 from invoiceflow.documents.upload import (
     UploadLimits,
     display_filename,
@@ -89,6 +91,7 @@ def _context(
         max_files=MAX_FILES,
         max_size=_megabytes(settings.max_upload_bytes),
         max_pages=settings.max_upload_pages,
+        sandbox_max_files=settings.sandbox_max_files,
     )
 
 
@@ -117,6 +120,14 @@ async def upload_files(
             outcome.problem = "Choose at least one PDF."
         elif len(files) > MAX_FILES:
             outcome.problem = f"Upload at most {MAX_FILES} files at a time."
+        elif (
+            signed_in.principal.in_sandbox
+            and getattr(request.state, "llm_budget", "ok") == "paused"
+        ):
+            # A visitor would wait until tomorrow for a result: refuse now instead.
+            outcome.problem = (
+                "Sandbox uploads are closed until 00:00 UTC: today's LLM budget is used up."
+            )
         else:
             for file in files:
                 await _upload_one(outcome, file, signed_in, session, storage, settings)
@@ -143,6 +154,17 @@ async def _upload_one(
     settings: AppSettings,
 ) -> None:
     name = display_filename(file.filename)
+    principal = signed_in.principal
+    if principal.in_sandbox:
+        refusal = await upload_refusal(
+            session,
+            principal.tenant_id,
+            now=datetime.now(UTC),
+            limits=SandboxLimits.from_settings(settings),
+        )
+        if refusal is not None:
+            outcome.refused.append(Refused(name, refusal))
+            return
     max_bytes = settings.max_upload_bytes
     data = await file.read(max_bytes + 1)  # one byte more tells it is too large
     if len(data) > max_bytes:
@@ -154,7 +176,6 @@ async def _upload_one(
         max_pages=settings.max_upload_pages,
         job_max_attempts=settings.job_max_attempts,
     )
-    principal = signed_in.principal
     try:
         result = await upload_document(
             session,

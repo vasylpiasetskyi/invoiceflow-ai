@@ -2,7 +2,7 @@
 
 import uuid
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -29,6 +29,12 @@ class Principal:
     tenant_name: str
     api_key_id: uuid.UUID | None = None  # set when the caller used an API key
     session_id: uuid.UUID | None = None  # set when the caller is a signed-in browser
+    # Set when the tenant is a visitor's sandbox: when it and its files are deleted.
+    tenant_expires_at: datetime | None = None
+
+    @property
+    def in_sandbox(self) -> bool:
+        return self.tenant_expires_at is not None
 
     @property
     def is_admin(self) -> bool:

@@ -20,7 +20,7 @@ from invoiceflow.web.rendering import render
 router = APIRouter(include_in_schema=False)
 
 
-def _client_ip(request: Request) -> str:
+def client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
@@ -58,7 +58,7 @@ async def sign_in_form(
     )
     try:
         user, tenant_name = await sign_in(
-            session, email=email, password=password, client_ip=_client_ip(request), limits=limits
+            session, email=email, password=password, client_ip=client_ip(request), limits=limits
         )
     except SignInError as error:
         await session.commit()  # keep the failed attempt
@@ -72,7 +72,7 @@ async def sign_in_form(
         )
 
     new = await _new_session(request, session, settings, user, tenant_name)
-    return _signed_in(new, settings, safe_next(next))
+    return signed_in_response(new, settings, safe_next(next))
 
 
 @router.post("/demo", dependencies=[SameOrigin])
@@ -85,7 +85,7 @@ async def view_demo(request: Request, session: SessionDep, settings: AppSettings
             detail="The demo is not loaded yet. An admin loads it with: invoiceflow seed-demo",
         )
     new = await _new_session(request, session, settings, visitor, DEMO_TENANT)
-    return _signed_in(new, settings, HOME)
+    return signed_in_response(new, settings, HOME)
 
 
 async def _new_session(
@@ -100,12 +100,16 @@ async def _new_session(
     return new
 
 
-def _signed_in(new: NewSession, settings: Settings, location: str) -> Response:
+def signed_in_response(
+    new: NewSession, settings: Settings, location: str, *, max_age: timedelta | None = None
+) -> Response:
+    """A redirect that sets the session cookie, for as long as the session lasts."""
+    lasts = max_age or timedelta(hours=settings.session_max_age_hours)
     response = RedirectResponse(location, status_code=status.HTTP_303_SEE_OTHER)
     response.set_cookie(
         COOKIE,
         new.token,
-        max_age=settings.session_max_age_hours * 3600,
+        max_age=int(lasts.total_seconds()),
         path="/",
         secure=settings.session_cookie_secure,
         httponly=True,

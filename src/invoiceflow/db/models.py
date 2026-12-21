@@ -92,6 +92,10 @@ class Tenant(Base):
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     name: Mapped[str] = mapped_column(String(100), unique=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
+    # Set only for a visitor's sandbox: when it is deleted, and the address that opened
+    # it (for the per-address limits). Normal tenants and the demo have neither.
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    created_from_ip: Mapped[str | None] = mapped_column(String(64), index=True)
 
 
 class User(Base):

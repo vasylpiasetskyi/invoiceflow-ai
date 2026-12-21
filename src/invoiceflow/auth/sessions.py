@@ -4,7 +4,7 @@ import hashlib
 import secrets
 import uuid
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -34,7 +34,12 @@ class SignedIn:
 
 
 async def start_session(
-    session: AsyncSession, user: User, tenant_name: str, *, max_age: timedelta
+    session: AsyncSession,
+    user: User,
+    tenant_name: str,
+    *,
+    max_age: timedelta,
+    tenant_expires_at: datetime | None = None,
 ) -> NewSession:
     """A new session for the user. Expired sessions of every user are removed on the way.
     The caller commits."""
@@ -56,6 +61,7 @@ async def start_session(
         tenant_id=user.tenant_id,
         tenant_name=tenant_name,
         session_id=row.id,
+        tenant_expires_at=tenant_expires_at,
     )
     return NewSession(token=token, principal=principal, csrf_token=row.csrf_token)
 
@@ -64,7 +70,7 @@ async def resolve_session(session: AsyncSession, token: str) -> SignedIn | None:
     """The signed-in user behind a cookie token, or None if it is unknown or expired."""
     row = (
         await session.execute(
-            select(WebSession.id, WebSession.csrf_token, User, Tenant.name)
+            select(WebSession.id, WebSession.csrf_token, User, Tenant.name, Tenant.expires_at)
             .join(User, (User.id == WebSession.user_id) & (User.tenant_id == WebSession.tenant_id))
             .join(Tenant, Tenant.id == WebSession.tenant_id)
             .where(WebSession.token_hash == _hash(token), WebSession.expires_at > func.now())
@@ -72,7 +78,7 @@ async def resolve_session(session: AsyncSession, token: str) -> SignedIn | None:
     ).one_or_none()
     if row is None:
         return None
-    session_id, csrf_token, user, tenant_name = row
+    session_id, csrf_token, user, tenant_name, tenant_expires_at = row
     principal = Principal(
         user_id=user.id,
         email=user.email,
@@ -80,6 +86,7 @@ async def resolve_session(session: AsyncSession, token: str) -> SignedIn | None:
         tenant_id=user.tenant_id,
         tenant_name=tenant_name,
         session_id=session_id,
+        tenant_expires_at=tenant_expires_at,
     )
     return SignedIn(principal=principal, csrf_token=csrf_token)
 

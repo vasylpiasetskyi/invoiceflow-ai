@@ -19,6 +19,7 @@ def page_context(signed_in: SignedIn, **values: Any) -> dict[str, Any]:
         "user": signed_in.principal,
         "is_admin": signed_in.principal.role is Role.ADMIN,
         "is_demo": signed_in.principal.tenant_name == DEMO_TENANT,
+        "sandbox_expires_at": signed_in.principal.tenant_expires_at,
         "csrf_token": signed_in.csrf_token,
         **values,
     }
