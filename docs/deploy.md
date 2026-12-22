@@ -2,7 +2,7 @@
 
 How to run the hosted demo on one machine with Docker: a small VPS from any provider is enough. Nothing here depends on a vendor: Docker, Compose, Caddy for HTTPS, and the S3 API. To try the app on your own machine instead, see [try-it.md](try-it.md).
 
-This is a portfolio reference implementation. The setup below is what a public demo needs; [What it does not cover](#what-it-does-not-cover) lists what a real production deployment would add.
+This repository is a public reference implementation, separate from any client deployment. The setup below is what a public demo needs; [What it does not cover](#what-it-does-not-cover) lists what a real production deployment would add.
 
 ## What runs
 

@@ -1,6 +1,6 @@
 # InvoiceFlow AI
 
-Portfolio project. Shared rules (honest wording, confidentiality, evals, quality bar) are in `../CLAUDE.md` and apply here. The milestone plan is in `docs/PLAN.md`; work through it in order.
+Public reference implementation: a from-scratch rebuild of an invoice-processing service, separate from any client deployment and sharing no code or data with it. Shared rules (honest wording, confidentiality, evals, quality bar) are in `../CLAUDE.md` and apply here. The milestone plan is in `docs/PLAN.md`; work through it in order.
 
 ## What it is
 
@@ -90,7 +90,7 @@ uv run python -m evals.run --dataset v1 --predictions <file.jsonl>   # writes ev
 ## Do not
 
 - Claim accuracy numbers that are not in a committed report.
-- Call the project production-ready. It is a portfolio reference implementation; the README has a "What production would add" section.
+- Call the project production-ready. It is a public reference implementation; the README has a "What production would add" section.
 - Call a real LLM in unit tests or in default CI.
 - Add Kafka, Celery, Redis, LangChain, a vector DB, or a JS framework without an ADR that justifies it.
 - Write a query on tenant data that does not filter by `tenant_id`.
